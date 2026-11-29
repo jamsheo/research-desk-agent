@@ -1,0 +1,13 @@
+{
+  "_note": "SYNTHETIC indicative rate card for a fictional insights team. Not real vendor pricing.",
+  "approval_threshold_cad": 25000,
+  "methods": {
+    "online_survey": {"setup_cad": 4000, "per_complete_cad": {"general_population": 6, "niche": 18, "hard_to_reach": 35}, "cost_per_extra_minute_pct": 0.04, "base_minutes": 10, "weeks": 4},
+    "tracker_addon_question": {"setup_cad": 1500, "per_question_per_wave_cad": 900, "weeks": "next wave"},
+    "qualitative_interviews": {"setup_cad": 5000, "per_interview_cad": 650, "weeks": 5},
+    "focus_groups": {"setup_cad": 6000, "per_group_cad": 7500, "weeks": 6},
+    "concept_test": {"setup_cad": 6000, "per_concept_cad": 3500, "per_complete_cad": {"general_population": 6, "niche": 18, "hard_to_reach": 35}, "weeks": 4}
+  },
+  "french_language_uplift_pct": 0.10,
+  "analysis_and_reporting_cad": 3500
+}
