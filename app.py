@@ -196,7 +196,7 @@ html, body { overflow-x: hidden; }
     border-color: #12304d !important; box-shadow: 0 0 0 3px rgba(18,48,77,0.1) !important;
 }
 .stSelectbox > div > div { border: 1px solid #dde3e7 !important; border-radius: 10px !important; background: #fff !important; }
-h1:not(.td-title):not(.cfg-band-title), h2 { color: #14202b !important; letter-spacing: -0.02em !important; }
+h1:not([class*="td-title"]):not([class*="cfg-band-title"]), h2 { color: #14202b !important; letter-spacing: -0.02em !important; }
 h3 { color: #14202b !important; font-size: 1rem !important; }
 hr { border-color: #dde3e7 !important; }
 .stSpinner > div { border-top-color: #12304d !important; }
@@ -215,12 +215,12 @@ hr { border-color: #dde3e7 !important; }
 /* ── Shared band / page / table classes (About, Report, Settings, Canvas) ── */
 .td-band { background:#12304d;color:#fff;border-radius:10px;padding:20px 24px 16px;margin:12px 0 22px; }
 .td-k { margin:0 0 5px !important;font-size:12px !important;text-transform:uppercase !important;letter-spacing:0.08em !important;color:#cfe0ea !important; }
-.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(20px,2.2vw,28px) !important;line-height:1.2 !important;color:#fff !important; }
+h1.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(20px,2.2vw,28px) !important;line-height:1.2 !important;color:#fff !important; }
 .td-to { margin:0 0 10px !important;font-size:13px !important;color:#d6e2ea !important; }
 .td-team { display:flex !important;flex-wrap:wrap !important;gap:4px 18px !important;margin:0 !important;padding-top:10px !important;border-top:1px solid rgba(255,255,255,0.22) !important;font-size:13px !important;font-weight:600 !important;color:#fff !important; }
 .td-team span { color:rgba(255,255,255,0.72) !important;font-weight:400 !important; }
 .td-page { max-width:820px !important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif !important;color:#14202b !important; }
-.td-page h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#12304d !important;border-left:4px solid #12304d !important;padding-left:12px !important;margin:32px 0 10px !important;line-height:1.3 !important; }
+.td-page h2, .stMarkdown .td-page h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#12304d !important;border-left:4px solid #12304d !important;padding-left:12px !important;margin:32px 0 10px !important;line-height:1.3 !important; }
 .td-page p { font-size:15px !important;line-height:1.78 !important;margin:0 0 14px !important;color:#14202b !important; }
 .td-page ul { font-size:15px !important;line-height:1.78 !important;margin:0 0 14px !important;padding-left:22px !important; }
 .td-page li { margin-bottom:8px !important;color:#14202b !important; }
@@ -241,7 +241,7 @@ hr { border-color: #dde3e7 !important; }
 /* Settings */
 .cfg-band { background:#12304d !important;border-radius:10px !important;padding:18px 24px 14px !important;margin:12px 0 24px !important; }
 .cfg-band-label { font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.08em !important;color:#cfe0ea !important;margin:0 0 4px !important; }
-.cfg-band-title { margin:0 !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(18px,2vw,24px) !important;line-height:1.2 !important;color:#fff !important; }
+h1.cfg-band-title { margin:0 !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(18px,2vw,24px) !important;line-height:1.2 !important;color:#fff !important; }
 .cfg-card { background:#fff !important;border:1px solid #e5e7eb !important;border-radius:10px !important;padding:20px 24px !important;margin-bottom:16px !important; }
 .cfg-card-header { display:flex !important;align-items:center !important;gap:10px !important;margin-bottom:10px !important; }
 .cfg-card-icon { width:32px !important;height:32px !important;border-radius:8px !important;background:#eef3f7 !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:16px !important;flex-shrink:0 !important; }
