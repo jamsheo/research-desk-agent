@@ -132,7 +132,9 @@ html, body { overflow-x: hidden; }
 .rbc-topbar-title { font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: -0.01em; }
 .rbc-topbar-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.2); display: inline-block; margin: 0 4px; }
 .rbc-topbar-sub { font-size: 13px; color: rgba(255,255,255,0.55); }
-.stTabs [data-baseweb="tab-list"] {
+.stTabs [data-baseweb="tab-list"],
+.stTabs > div[role="tablist"],
+.stTabs > div:first-child {
     background: #12304d !important; border-bottom: 1px solid rgba(255,255,255,0.08) !important;
     gap: 2px !important; padding: 0 24px !important;
     margin-left: calc(-50vw + 50%) !important; margin-right: calc(-50vw + 50%) !important;
@@ -1425,7 +1427,7 @@ with tab_report:
 </style>
 
 <div class="td-band">
-  <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project Report &middot; Fall 2026</p>
+  <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project Report &middot; December 2026</p>
   <h1 class="td-title">Research Desk Agent</h1>
   <p class="td-to">
      <strong style="color:rgba(255,255,255,0.6);font-weight:500;">Instructor:</strong> Murray Lei &nbsp;&middot;&nbsp;
@@ -1729,7 +1731,7 @@ commitment before launch.</p>
 </div>
 
 <div class="td-footer">
-  MMA 865 Generative AI for Business &mdash; Fall 2026 &mdash; Smith School of Business, Queen&#8217;s University
+  MMA 865 Generative AI for Business &mdash; December 2026 &mdash; Smith School of Business, Queen&#8217;s University
 </div>
 
 </div>
