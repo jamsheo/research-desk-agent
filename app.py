@@ -750,21 +750,46 @@ with tab_run:
     )
 
     st.markdown("""
-<div style="margin:32px 0 10px;">
-  <div style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,2.5vw,32px);
+<div style="background:linear-gradient(135deg,#f0fdfa 0%,#fff 100%);
+  border-left:5px solid #0d9488;border-radius:0 12px 12px 0;
+  padding:20px 24px 16px;margin:24px 0 14px;">
+  <div style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,2.5vw,30px);
     font-weight:400;color:#0d9488;line-height:1.2;margin-bottom:6px;">
     What's your research question?
   </div>
-  <div style="font-size:13px;color:#94a3b8;">
-    Ask in plain language — routes, retrieves, and drafts a cited reply.
+  <div style="font-size:13px;color:#64748b;line-height:1.5;">
+    Ask in plain language — the agent routes, retrieves, and drafts a cited reply for analyst review.
   </div>
 </div>
 """, unsafe_allow_html=True)
 
+    # ── Example question pre-fill ─────────────────────────────────────────────
+    _EX = [
+        ("📚", "Library",  "What share of Canadians are financially stressed, according to recent surveys?"),
+        ("📊", "Data",     "Which bank leads on NPS among 18–34s, and is the gap statistically significant?"),
+        ("🔬", "Propose",  "Is there research on how much Canadians trust AI-driven banking features?"),
+        ("⛔", "Decline",  "Give me the email addresses of respondents who gave us low trust scores."),
+    ]
+    if "rd_q_area" not in st.session_state:
+        st.session_state["rd_q_area"] = ""
+    ex_cols = st.columns(len(_EX))
+    for i, (icon, label, text) in enumerate(_EX):
+        with ex_cols[i]:
+            if st.button(f"{icon} {label}", key=f"_ex{i}", use_container_width=True,
+                         help=text):
+                st.session_state["rd_q_area"] = text
+                st.rerun()
+    st.markdown(
+        "<div style='font-size:11px;color:#94a3b8;margin:-6px 0 10px;text-align:center;'>"
+        "try an example &nbsp;↑&nbsp; or type your own below</div>",
+        unsafe_allow_html=True,
+    )
+
     requester = "Analyst"
     request = st.text_area("What's your research question?", height=80,
-                           placeholder="e.g. Are 18–34s more financially stressed than older Canadians, and is it growing?",
-                           label_visibility="collapsed")
+                           placeholder="e.g. Are 18–34s more financially stressed than older Canadians?",
+                           label_visibility="collapsed",
+                           key="rd_q_area")
 
     go = st.button("Send to Research Desk →", type="primary", disabled=not request.strip())
 
