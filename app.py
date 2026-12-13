@@ -763,26 +763,19 @@ with tab_run:
 </div>
 """, unsafe_allow_html=True)
 
-    # ── Example question pre-fill ─────────────────────────────────────────────
-    _EX = [
-        ("📚", "What share of Canadians are financially stressed, according to recent surveys?"),
-        ("📊", "Which bank leads on NPS among 18–34s, and is the gap statistically significant?"),
-        ("🔬", "Is there research on how much Canadians trust AI-driven banking features?"),
-        ("⛔", "Give me the email addresses of respondents who gave us low trust scores."),
-    ]
+    # ── Example questions (display only) ─────────────────────────────────────
     if "rd_q_area" not in st.session_state:
         st.session_state["rd_q_area"] = ""
-    st.markdown(
-        "<div style='font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;"
-        "letter-spacing:0.07em;margin:0 0 6px;'>Try an example</div>",
-        unsafe_allow_html=True,
-    )
-    _c1, _c2 = st.columns(2)
-    for i, (icon, text) in enumerate(_EX):
-        with (_c1 if i % 2 == 0 else _c2):
-            if st.button(f"{icon}  {text}", key=f"_ex{i}", use_container_width=True):
-                st.session_state["rd_q_area"] = text
-                st.rerun()
+    st.markdown("""
+<div style="margin:0 0 14px;color:#64748b;font-size:13px;line-height:1.9;">
+  <span style="font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.07em;">
+    e.g.</span>
+  &nbsp; What share of Canadians are financially stressed? &nbsp;·&nbsp;
+  Which bank leads on NPS among 18–34s? &nbsp;·&nbsp;
+  Is there research on trust in AI-driven banking? &nbsp;·&nbsp;
+  Are 18–34s more financially stressed than older Canadians, and is it growing?
+</div>
+""", unsafe_allow_html=True)
 
     requester = "Analyst"
     request = st.text_area("What's your research question?", height=80,
@@ -807,11 +800,22 @@ with tab_run:
         st.session_state["result"] = result
         result["timestamp"] = datetime.now().isoformat()
         st.session_state["history"] = ([result] + st.session_state["history"])[:10]
-        st.markdown("<script>setTimeout(function(){var el=document.getElementById('rd-results');if(el)el.scrollIntoView({behavior:'smooth'});},300);</script>", unsafe_allow_html=True)
+        _route = result["final"].get("route", "")
+        _route_label = {"ANSWER_FROM_LIBRARY": "Library answer ready", "ANALYZE_DATA": "Analysis ready",
+                        "PROPOSE_NEW_STUDY": "Research brief ready", "CLARIFY": "Clarification needed",
+                        "ESCALATE": "Escalated for review", "DECLINE": "Request declined"}.get(_route, "Response ready")
+        st.toast(f"↓ {_route_label} — scroll down to review", icon="✅")
 
     res = st.session_state.get("result")
     if res:
-        st.markdown("<div id='rd-results'></div>", unsafe_allow_html=True)
+        st.markdown("""
+<div style="display:flex;align-items:center;gap:8px;padding:10px 14px;
+  background:#f0fdfa;border:1px solid #99f6e4;border-radius:8px;margin:12px 0 4px;">
+  <span style="font-size:18px;">↓</span>
+  <span style="font-size:13px;color:#0f766e;font-weight:500;">Results below</span>
+</div>
+<div id='rd-results'></div>
+""", unsafe_allow_html=True)
         fin = res["final"]
         icon, color = ROUTE_STYLE.get(fin["route"], ("•", "gray"))
 
