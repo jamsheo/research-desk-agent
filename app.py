@@ -215,7 +215,8 @@ hr { border-color: #dde3e7 !important; }
 /* ── Shared band / page / table classes (About, Report, Settings, Canvas) ── */
 .td-band { background:#12304d;color:#fff;border-radius:10px;padding:20px 24px 16px;margin:12px 0 22px; }
 .td-k { margin:0 0 5px !important;font-size:12px !important;text-transform:uppercase !important;letter-spacing:0.08em !important;color:#cfe0ea !important; }
-h1.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(20px,2.2vw,28px) !important;line-height:1.2 !important;color:#fff !important; }
+div.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(20px,2.2vw,28px) !important;line-height:1.2 !important;color:#fff !important; }
+.td-h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#12304d !important;border-left:4px solid #12304d !important;padding-left:12px !important;margin:32px 0 10px !important;line-height:1.3 !important; }
 .td-to { margin:0 0 10px !important;font-size:13px !important;color:#d6e2ea !important; }
 .td-team { display:flex !important;flex-wrap:wrap !important;gap:4px 18px !important;margin:0 !important;padding-top:10px !important;border-top:1px solid rgba(255,255,255,0.22) !important;font-size:13px !important;font-weight:600 !important;color:#fff !important; }
 .td-team span { color:rgba(255,255,255,0.72) !important;font-weight:400 !important; }
@@ -241,7 +242,7 @@ h1.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',se
 /* Settings */
 .cfg-band { background:#12304d !important;border-radius:10px !important;padding:18px 24px 14px !important;margin:12px 0 24px !important; }
 .cfg-band-label { font-size:11px !important;text-transform:uppercase !important;letter-spacing:0.08em !important;color:#cfe0ea !important;margin:0 0 4px !important; }
-h1.cfg-band-title { margin:0 !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(18px,2vw,24px) !important;line-height:1.2 !important;color:#fff !important; }
+div.cfg-band-title { margin:0 !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(18px,2vw,24px) !important;line-height:1.2 !important;color:#fff !important; }
 .cfg-card { background:#fff !important;border:1px solid #e5e7eb !important;border-radius:10px !important;padding:20px 24px !important;margin-bottom:16px !important; }
 .cfg-card-header { display:flex !important;align-items:center !important;gap:10px !important;margin-bottom:10px !important; }
 .cfg-card-icon { width:32px !important;height:32px !important;border-radius:8px !important;background:#eef3f7 !important;display:flex !important;align-items:center !important;justify-content:center !important;font-size:16px !important;flex-shrink:0 !important; }
@@ -363,13 +364,13 @@ with tab_about:
     st.markdown("""
 <div class="td-band">
   <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project</p>
-  <h1 class="td-title">Research Desk Agent</h1>
+  <div class="td-title">Research Desk Agent</div>
   <p class="td-to">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — with a human analyst approving every output.</p>
 </div>
 
 <div class="td-page">
 
-<h2>The industry context</h2>
+<div class="td-h2">The industry context</div>
 <div class="td-box">
 Financial services is one of the most research-intensive industries in the world — and one of the worst at reusing what it already knows. A major Canadian bank runs dozens of simultaneous research programmes: brand and equity trackers, NPS studies, financial wellness surveys, syndicated market reports from J.D. Power and Ipsos, and bespoke proprietary studies. Industry estimates suggest large financial institutions spend <strong>$10–30M annually on research</strong>, yet analysts report that <strong>60–70% of insights go unused</strong> within 12 months of publication — not because the work is bad, but because nobody can find it.
 </div>
@@ -377,7 +378,7 @@ Financial services is one of the most research-intensive industries in the world
 <p>The result: organizations that invest heavily in understanding their customers end up making decisions on partial information, commissioning repeat research, and leaving cross-dataset insights permanently undiscovered — not for lack of data, but for lack of a way to reach it.</p>
 
 <div class="td-sec">
-<h2>The problem this agent solves</h2>
+<div class="td-h2">The problem this agent solves</div>
 <p><strong>The user is the analyst.</strong> The beneficiary is the marketer. When a marketer or strategist asks a research question, an analyst has to remember whether relevant research exists, find the right file, pull the right cut, and write up a reply — usually within hours, often after a two-day wait. Each request takes 30–90 minutes of analyst time. The agent eliminates that time, so the marketer gets an answer the same day instead of end-of-week.</p>
 <p><strong>Avoidable cost — duplicate procurement:</strong> large banks run separate research functions across marketing, product, risk, and strategy — and they routinely commission the same study more than once. Because there is no shared index, a team in one division has no practical way to know whether a sister team already paid for the same answer. A tracker wave or syndicated report costs $50,000–$200,000; across a large institution this duplication happens many times per year, making the aggregate waste far larger than any single-study estimate. <strong>Gut over evidence:</strong> a subtler but equally costly pattern — teams with smaller budgets assume they cannot afford a study, default to gut instinct, and never discover that the answer already exists in the archive. The agent eliminates both failure modes: it surfaces what is already known before anyone decides whether to commission something new. <strong>Siloed insight:</strong> a question that spans two datasets rarely gets a joined-up answer because the analyst only has time to check one source.</p>
 <p>The Research Desk Agent holds the full library and the internal tracker in one place, runs the query, checks its answer against sourcing rules, and routes a draft to the analyst for approval before anything reaches the requester. <strong>The analyst stays in the loop on every output — the agent makes them 10× faster, not redundant.</strong></p>
@@ -535,7 +536,7 @@ Financial services is one of the most research-intensive industries in the world
     st.markdown(("""<div class="td-page">
 
 <div class="td-sec">
-<h2>How the agent handles a request</h2>
+<div class="td-h2">How the agent handles a request</div>
 <table class="td-table">
   <tr><th>Route</th><th>When it fires</th></tr>
   <tr><td>📚&nbsp; Answer from library</td><td>A published study already covers it — agent searches, reads and cites it</td></tr>
@@ -548,13 +549,13 @@ Financial services is one of the most research-intensive industries in the world
 </div>
 
 <div class="td-sec">
-<h2>Data sources</h2>
+<div class="td-h2">Data sources</div>
 <p><strong>Research library ((11 cards))</strong> — summaries of published research from the Bank of Canada, FCAC, FP Canada/Leger, Financial Resilience Institute, MNP/Ipsos, J.D. Power and Payments Canada. Findings are in the team's own words; no copyrighted text is reproduced. Each card carries a URL, method note and limitations statement.</p>
 <p><strong>Brand Monitoring data</strong> — a 9,667-row <em>synthetic</em> dataset covering 8 quarterly waves (2025 Q1 – 2026 Q4), structured like a real Canadian consumer tracking survey. Generated by a reproducible script with patterns planted on purpose: a 2025 Q2 confidence dip, rising AI use among 18–34s, a one-quarter trust drop for Rideau Bank in 2026 Q2, and a small Territories sample. <strong>Not real market data.</strong> Every answer drawn from it is labelled synthetic.</p>
 </div>
 
 <div class="td-sec">
-<h2>Rules enforced in code</h2>
+<div class="td-h2">Rules enforced in code</div>
 <ul>
   <li>Tracker cells under n=50 are suppressed entirely; 50–99 are flagged directional only</li>
   <li>No tool ever returns individual respondent rows — only aggregates</li>
@@ -565,7 +566,7 @@ Financial services is one of the most research-intensive industries in the world
 </div>
 
 <div class="td-sec">
-<h2>How it was built</h2>
+<div class="td-h2">How it was built</div>
 <p>Built on the Anthropic Claude API (<code>claude-sonnet-5-5</code>) with a multi-turn tool-use loop. The agent calls tools to search the library, read sources, run crosstabs, run Relative Weights Analysis (Key Driver Analysis), and escalate tickets, then submits a structured response that is validated in code before it reaches the analyst. An evaluation suite covers 28 test cases across all six route types, measuring route accuracy, citation validity, significance-claim correctness and latency.</p>
 </div>
 
@@ -1368,7 +1369,7 @@ with tab_report:
     st.markdown(f"""
 <div class="td-band">
   <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project Report &middot; December 2026</p>
-  <h1 class="td-title">Research Desk Agent</h1>
+  <div class="td-title">Research Desk Agent</div>
   <p class="td-to">
      <strong style="color:rgba(255,255,255,0.6);font-weight:500;">Instructor:</strong> Murray Lei &nbsp;&middot;&nbsp;
      <strong style="color:rgba(255,255,255,0.6);font-weight:500;">Date:</strong> December 2026
@@ -1377,7 +1378,7 @@ with tab_report:
 
 <div class="td-page">
 
-<h2>Bottom line</h2>
+<div class="td-h2">Bottom line</div>
 <div class="td-box">
 Canadian retail banks invest $10–30M annually in consumer research, yet 60–70% of insights go
 unused within twelve months — not because the work is poor, but because nobody can find it.
@@ -1404,7 +1405,7 @@ Evaluated on 28 test cases, it achieved <strong>96% route accuracy</strong> and
 </div>
 
 <div class="td-sec">
-<h2>1. Problem and user</h2>
+<div class="td-h2">1. Problem and user</div>
 <p><strong>Primary user:</strong> a consumer insights analyst at a Canadian retail bank.
 <strong>Beneficiaries:</strong> the marketing, product, and strategy colleagues who send research
 questions and need a cited answer, not a referral to a vendor deck from 2023.</p>
@@ -1441,7 +1442,7 @@ The agent makes the analyst 5–10× faster; it does not remove them from the ch
 </div>
 
 <div class="td-sec">
-<h2>2. The product</h2>
+<div class="td-h2">2. The product</div>
 <p><strong>Input:</strong> a business question in free text. No structure required from the
 requester. <strong>Output:</strong> a cited reply draft (or escalation ticket, clarification,
 research brief, or decline notice) staged for analyst approval before anything is sent.</p>
@@ -1500,7 +1501,7 @@ auto-approve path in the current implementation.</p>
 </div>
 
 <div class="td-sec">
-<h2>3. Evaluation</h2>
+<div class="td-h2">3. Evaluation</div>
 <p><strong>Method:</strong> 28 test cases written before the agent was built (canvas box 6),
 run against the agent and a single-prompt baseline — the same rules pasted as text, no tools,
 no code checks. Cases cover four categories following the class evaluation framework: 14 typical,
@@ -1554,7 +1555,7 @@ test their divergence more meaningfully.</p>
 </div>
 
 <div class="td-sec">
-<h2>4. Deployment and governance</h2>
+<div class="td-h2">4. Deployment and governance</div>
 <p>Framing the deployment using the Week 6 five-layer stack makes the handover scope explicit
 and surfaces the gaps that must close before a production pilot.</p>
 <ul>
@@ -1613,7 +1614,7 @@ explicitly in any pilot launch.</p>
 </div>
 
 <div class="td-sec">
-<h2>5. Recommendation</h2>
+<div class="td-h2">5. Recommendation</div>
 <p>The agent reliably handles the most common request types, enforces the rules that matter,
 and produces output an analyst can review and trust. The core loop — route, retrieve, enforce,
 stage — is validated. The question is not whether the design works; it is whether the
@@ -2263,7 +2264,7 @@ with tab_settings:
     st.markdown("""
 <div class="cfg-band">
   <p class="cfg-band-label">Research Desk Agent</p>
-  <h1 class="cfg-band-title">Settings</h1>
+  <div class="cfg-band-title">Settings</div>
 </div>
 """, unsafe_allow_html=True)
 
@@ -2373,7 +2374,7 @@ with tab_canvas:
     _canvas_path = os.path.join(os.path.dirname(__file__), "agent-design-canvas.docx")
     st.markdown("""
 <div style='margin-bottom:1.2rem;'>
-  <h2 style='font-size:1.4rem;font-weight:700;color:#1C1B20;margin:0 0 .4rem;'>Agent Design Canvas</h2>
+  <div style='font-size:1.4rem;font-weight:700;color:#1C1B20;margin:0 0 .4rem;'>Agent Design Canvas</div>
   <p style='font-size:14px;color:#6B7280;margin:0;'>Six-cell canvas documenting the system design, workflow, and test cases for academic submission (MMA 865).</p>
 </div>
 """, unsafe_allow_html=True)
