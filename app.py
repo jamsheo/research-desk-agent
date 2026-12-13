@@ -393,145 +393,165 @@ Financial services is one of the most research-intensive industries in the world
         "color:#5b6670;margin:8px 0 6px;'>How the agent handles a request</p>",
         unsafe_allow_html=True,
     )
-    _components.html("""<!DOCTYPE html><html><head><style>
-    body{margin:0;padding:0;background:transparent;overflow:hidden;}
-    </style></head><body>
-    <svg viewBox="0 0 1110 430" xmlns="http://www.w3.org/2000/svg"
-         style="width:100%;max-width:1110px;display:block;"
-         font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
-      <defs>
-        <marker id="arr"    markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#9CA3AF"/></marker>
-        <marker id="arr-b"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#3366cc"/></marker>
-        <marker id="arr-p"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#7c3aed"/></marker>
-        <marker id="arr-gr" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#059669"/></marker>
-        <marker id="arr-o"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#d97706"/></marker>
-        <marker id="arr-s"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#6F8FA6"/></marker>
-        <marker id="arr-r"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#c0392b"/></marker>
-        <marker id="arr-g"  markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#059669"/></marker>
-        <marker id="arr-cv" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#059669"/></marker>
-        <marker id="arr-dec" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#6B7280"/></marker>
-      </defs>
-      <rect x="0" y="0" width="1110" height="430" rx="14" fill="#f7f9fa"/>
+    st.markdown("""
+<svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg"
+     style="width:100%;max-width:980px;display:block;border-radius:14px;"
+     font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="a1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#94a3b8"/></marker>
+    <marker id="a2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#0d9488"/></marker>
+    <marker id="a3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#6366f1"/></marker>
+    <marker id="a4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#f59e0b"/></marker>
+    <marker id="a5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#ef4444"/></marker>
+    <marker id="a6" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#0d9488"/></marker>
+  </defs>
 
-      <!-- Route rows: Library=62, Analyze=118, Propose=174, Clarify=230, Escalate=286, Decline=342 -->
+  <!-- Background -->
+  <rect width="980" height="360" rx="14" fill="#f8fafc"/>
 
-      <!-- Research Question → Agent -->
-      <path d="M 148 160 L 171 160" stroke="#9CA3AF" stroke-width="1.5" fill="none" marker-end="url(#arr)"/>
+  <!-- ── INPUT ── -->
+  <rect x="12" y="148" width="110" height="64" rx="10" fill="#0d9488"/>
+  <text x="67" y="173" text-anchor="middle" fill="white" font-size="12" font-weight="700">Research</text>
+  <text x="67" y="189" text-anchor="middle" fill="white" font-size="12" font-weight="700">Question</text>
+  <text x="67" y="205" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">from colleague</text>
+  <path d="M122 180 L148 180" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
 
-      <!-- Agent → Routes -->
-      <path d="M 376 160 C 402 160,404 62,431 62"   stroke="#3366cc" stroke-width="1.5" fill="none" marker-end="url(#arr-b)"/>
-      <path d="M 376 160 C 402 160,404 118,431 118"  stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#arr-p)"/>
-      <path d="M 376 160 C 402 160,404 174,431 174"  stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#arr-gr)"/>
-      <path d="M 376 160 C 402 160,404 230,431 230"  stroke="#d97706" stroke-width="1.5" fill="none" marker-end="url(#arr-o)"/>
-      <path d="M 376 160 C 402 160,404 286,431 286"  stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#arr-r)"/>
-      <path d="M 376 160 C 402 160,404 342,431 342"  stroke="#6B7280" stroke-width="1.5" fill="none" marker-end="url(#arr-dec)"/>
+  <!-- ── AGENT LOOP BOX ── -->
+  <rect x="150" y="10" width="210" height="340" rx="14" fill="#1e293b"/>
+  <text x="255" y="36" text-anchor="middle" fill="white" font-size="13" font-weight="700" letter-spacing="0.01em">Claude Agent</text>
+  <text x="255" y="52" text-anchor="middle" fill="#94a3b8" font-size="8.5" letter-spacing="0.1em">OBSERVE · PLAN · ACT</text>
+  <line x1="166" y1="62" x2="344" y2="62" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
 
-      <!-- Library + Analyze → Output Validation -->
-      <path d="M 602 62  L 635 62"  stroke="#3366cc" stroke-width="1.5" fill="none" marker-end="url(#arr-b)"/>
-      <path d="M 602 118 L 635 118" stroke="#7c3aed" stroke-width="1.5" fill="none" marker-end="url(#arr-p)"/>
+  <!-- Observe step -->
+  <rect x="170" y="74" width="170" height="38" rx="8" fill="rgba(255,255,255,0.07)"/>
+  <text x="180" y="89" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.09em">OBSERVE</text>
+  <text x="180" y="105" fill="rgba(255,255,255,0.8)" font-size="9.5">question · desk rules · tool results</text>
 
-      <!-- Output Validation → Analyst Review -->
-      <path d="M 798 70 C 810 70,810 62,819 62" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#arr-cv)"/>
+  <!-- Plan step -->
+  <rect x="170" y="122" width="170" height="38" rx="8" fill="rgba(13,148,136,0.25)"/>
+  <text x="180" y="137" fill="#5eead4" font-size="8" font-weight="700" letter-spacing="0.09em">PLAN</text>
+  <text x="180" y="153" fill="rgba(255,255,255,0.9)" font-size="9.5">LLM selects next action</text>
 
-      <!-- Analyst Review → Reply Sent -->
-      <path d="M 974 62 L 985 62" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#arr-g)"/>
+  <!-- Act step -->
+  <rect x="170" y="170" width="170" height="38" rx="8" fill="rgba(255,255,255,0.07)"/>
+  <text x="180" y="185" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.09em">ACT</text>
+  <text x="180" y="201" fill="rgba(255,255,255,0.8)" font-size="9.5">search · analyze · escalate</text>
 
-      <!-- Propose New Study → Analyst Review (arc) -->
-      <path d="M 602 174 C 650 174,790 174,819 90" stroke="#059669" stroke-width="1.5" fill="none" marker-end="url(#arr-g)"/>
+  <!-- Loop arrow -->
+  <path d="M 344 190 L 356 190 L 356 138 L 344 138" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#a2)"/>
+  <text x="362" y="167" fill="#0d9488" font-size="8" font-style="italic">loop</text>
 
-      <!-- Escalate → Human Review -->
-      <path d="M 602 286 C 640 286,790 286,819 240" stroke="#c0392b" stroke-width="1.5" fill="none" marker-end="url(#arr-r)"/>
+  <line x1="166" y1="218" x2="344" y2="218" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
 
-      <!-- Clarify → back to requester (dashed loop) -->
-      <path d="M 602 230 L 626 230 L 626 410 L 76 410 L 76 192" stroke="#6F8FA6" stroke-width="1.4" stroke-dasharray="5,3" fill="none" marker-end="url(#arr-s)"/>
-      <text x="350" y="422" text-anchor="middle" fill="#6F8FA6" font-size="8.5" font-style="italic">back to requester for follow-up</text>
+  <!-- Outcomes header -->
+  <text x="255" y="234" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.1em">OUTCOMES</text>
 
-      <!-- Research Question box -->
-      <rect x="12" y="134" width="136" height="52" rx="10" fill="#0d9488"/>
-      <text x="80" y="156" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Research</text>
-      <text x="80" y="172" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Question</text>
-      <text x="80" y="186" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="8.5">from colleague</text>
+  <!-- Continue pill -->
+  <rect x="170" y="244" width="50" height="20" rx="5" fill="#0d9488"/>
+  <text x="195" y="257" text-anchor="middle" fill="white" font-size="9" font-weight="700">CONTINUE</text>
 
-      <!-- Claude Agent box -->
-      <rect x="172" y="14" width="204" height="376" rx="12" fill="#6F8FA6"/>
-      <text x="274" y="38" text-anchor="middle" fill="white" font-size="13" font-weight="700">Claude Agent</text>
-      <line x1="186" y1="48" x2="362" y2="48" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-      <text x="274" y="64" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-weight="700" letter-spacing="0.1em">READS ON EVERY TURN</text>
-      <text x="274" y="80" text-anchor="middle" fill="rgba(255,255,255,0.9)" font-size="10.5">question &#183; desk rules &#183; tool results</text>
-      <line x1="186" y1="92" x2="362" y2="92" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-      <text x="274" y="107" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-weight="700" letter-spacing="0.1em">TOOL-USE LOOP</text>
-      <rect x="198" y="115" width="80" height="22" rx="5" fill="rgba(255,255,255,0.18)"/>
-      <text x="238" y="130" text-anchor="middle" fill="white" font-size="9" font-weight="600">LLM decides</text>
-      <path d="M 278 126 L 290 126 L 290 148 L 278 148" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
-      <rect x="198" y="140" width="80" height="22" rx="5" fill="rgba(255,255,255,0.18)"/>
-      <text x="238" y="155" text-anchor="middle" fill="white" font-size="9" font-weight="600">tool call</text>
-      <path d="M 198 151 L 186 151 L 186 126 L 198 126" stroke="rgba(255,255,255,0.5)" stroke-width="1.2" fill="none" marker-end="url(#arr)"/>
-      <text x="340" y="135" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="8.5" font-style="italic">&#8635; repeats</text>
-      <text x="340" y="148" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="8.5" font-style="italic">until ready</text>
-      <line x1="186" y1="170" x2="362" y2="170" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-      <text x="274" y="186" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-weight="700" letter-spacing="0.1em">TOOLS</text>
-      <text x="274" y="202" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="10">search_library &#183; read_source</text>
-      <text x="274" y="218" text-anchor="middle" fill="rgba(255,255,255,0.88)" font-size="10">run_crosstab &#183; run_kda</text>
-      <text x="274" y="234" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="10">escalate_to_human</text>
-      <line x1="186" y1="250" x2="362" y2="250" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
-      <text x="274" y="265" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="8" font-weight="700" letter-spacing="0.1em">CLASSIFIES + SUBMITS</text>
-      <text x="274" y="281" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">validates vs. desk rules</text>
-      <text x="274" y="297" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="10">picks route &#183; calls submit_response</text>
+  <!-- Stop pill -->
+  <rect x="228" y="244" width="36" height="20" rx="5" fill="#ef4444"/>
+  <text x="246" y="257" text-anchor="middle" fill="white" font-size="9" font-weight="700">STOP</text>
 
-      <!-- Route label -->
-      <text x="516" y="11" text-anchor="middle" fill="#9CA3AF" font-size="8" font-style="italic">agent selects one route per request</text>
+  <!-- Ask pill -->
+  <rect x="272" y="244" width="30" height="20" rx="5" fill="#f59e0b"/>
+  <text x="287" y="257" text-anchor="middle" fill="white" font-size="9" font-weight="700">ASK</text>
 
-      <!-- Route boxes -->
-      <rect x="432" y="40"  width="170" height="44" rx="9" fill="#3366cc"/>
-      <text x="517" y="59"  text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Library Answer</text>
-      <text x="517" y="74"  text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="9.5">search_library + read_source</text>
+  <line x1="166" y1="274" x2="344" y2="274" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
 
-      <rect x="432" y="96"  width="170" height="44" rx="9" fill="#7c3aed"/>
-      <text x="517" y="115" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Analyze Data</text>
-      <text x="517" y="130" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="9.5">run_crosstab &#183; run_kda</text>
+  <!-- Tools -->
+  <text x="255" y="291" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.1em">TOOLS</text>
+  <text x="255" y="308" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="9">search_library · run_crosstab</text>
+  <text x="255" y="323" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="9">run_kda · escalate_to_human</text>
 
-      <rect x="432" y="152" width="170" height="44" rx="9" fill="#059669"/>
-      <text x="517" y="171" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Propose New Study</text>
-      <text x="517" y="186" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="9.5">brief + cost estimate</text>
+  <!-- ── ROUTE LABEL ── -->
+  <text x="450" y="22" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-style="italic">one route per request</text>
 
-      <rect x="432" y="208" width="170" height="44" rx="9" fill="#d97706"/>
-      <text x="517" y="227" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Clarify</text>
-      <text x="517" y="242" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="9.5">asks up to 2 follow-up Qs</text>
+  <!-- Arrows Agent → Routes -->
+  <path d="M360 155 C385 155 390 76 408 76"  stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+  <path d="M360 165 C385 165 390 124 408 124" stroke="#6366f1" stroke-width="1.5" fill="none" marker-end="url(#a3)"/>
+  <path d="M360 175 C385 175 390 172 408 172" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+  <path d="M360 185 C385 185 390 220 408 220" stroke="#f59e0b" stroke-width="1.5" fill="none" marker-end="url(#a4)"/>
+  <path d="M360 195 C385 195 390 268 408 268" stroke="#ef4444" stroke-width="1.5" fill="none" marker-end="url(#a5)"/>
+  <path d="M360 205 C385 205 390 316 408 316" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
 
-      <rect x="432" y="264" width="170" height="44" rx="9" fill="#c0392b"/>
-      <text x="517" y="283" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Escalate</text>
-      <text x="517" y="298" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="9.5">escalate_to_human</text>
+  <!-- ── ROUTE BOXES ── -->
+  <!-- Library -->
+  <rect x="410" y="54" width="168" height="44" rx="9" fill="#0d9488"/>
+  <text x="494" y="73" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Library Answer</text>
+  <text x="494" y="89" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">search_library · read_source</text>
 
-      <rect x="432" y="320" width="170" height="44" rx="9" fill="#6B7280"/>
-      <text x="517" y="339" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Decline</text>
-      <text x="517" y="354" text-anchor="middle" fill="rgba(255,255,255,0.78)" font-size="9.5">out of scope / not permitted</text>
+  <!-- Analyze -->
+  <rect x="410" y="102" width="168" height="44" rx="9" fill="#6366f1"/>
+  <text x="494" y="121" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Analyze Data</text>
+  <text x="494" y="137" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">run_crosstab · run_kda</text>
 
-      <!-- Output Validation box -->
-      <rect x="636" y="14" width="162" height="120" rx="10" fill="#1E3A5F"/>
-      <text x="717" y="36"  text-anchor="middle" fill="white" font-size="11" font-weight="700">Output Validation</text>
-      <text x="717" y="50"  text-anchor="middle" fill="rgba(255,255,255,0.55)" font-size="8" font-weight="600" letter-spacing="0.08em">CODE-ENFORCED</text>
-      <line x1="648" y1="58" x2="786" y2="58" stroke="rgba(255,255,255,0.15)" stroke-width="1"/>
-      <text x="717" y="74"  text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9.5">citation exists in library?</text>
-      <text x="717" y="90"  text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9.5">base n &#8805; 50?</text>
-      <text x="717" y="106" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9.5">sig. claim gated by test?</text>
-      <text x="717" y="122" text-anchor="middle" fill="rgba(255,255,255,0.85)" font-size="9.5">synthetic label present?</text>
+  <!-- Propose -->
+  <rect x="410" y="150" width="168" height="44" rx="9" fill="#0f766e"/>
+  <text x="494" y="169" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Propose New Study</text>
+  <text x="494" y="185" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">brief · method · cost estimate</text>
 
-      <!-- Analyst Review -->
-      <rect x="820" y="34" width="154" height="56" rx="10" fill="#059669"/>
-      <text x="897" y="58"  text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Analyst Review</text>
-      <text x="897" y="76"  text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="10">approves &#183; edits &#183; rejects</text>
+  <!-- Clarify -->
+  <rect x="410" y="198" width="168" height="44" rx="9" fill="#d97706"/>
+  <text x="494" y="217" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Clarify</text>
+  <text x="494" y="233" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">asks up to 2 follow-up Qs</text>
 
-      <!-- Reply Sent -->
-      <rect x="986" y="34" width="118" height="56" rx="10" fill="#0d9488"/>
-      <text x="1045" y="58"  text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Reply Sent</text>
-      <text x="1045" y="75"  text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="10">to requester</text>
+  <!-- Escalate -->
+  <rect x="410" y="246" width="168" height="44" rx="9" fill="#dc2626"/>
+  <text x="494" y="265" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Escalate</text>
+  <text x="494" y="281" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">hard rule triggered · human reviews</text>
 
-      <!-- Human Review -->
-      <rect x="820" y="210" width="154" height="56" rx="10" fill="#991b1b"/>
-      <text x="897" y="234" text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Human Review</text>
-      <text x="897" y="252" text-anchor="middle" fill="rgba(255,255,255,0.82)" font-size="10">held for analyst team</text>
-    </svg>
-    </body></html>""", height=450, scrolling=False)
+  <!-- Decline -->
+  <rect x="410" y="294" width="168" height="44" rx="9" fill="#64748b"/>
+  <text x="494" y="313" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Decline</text>
+  <text x="494" y="329" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">out of scope · not permitted</text>
+
+  <!-- ── CONTINUE PATH (Library + Analyze + Propose → Validation → Analyst → Reply) ── -->
+  <path d="M578 76 L608 76"  stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+  <path d="M578 124 L608 124" stroke="#6366f1" stroke-width="1.5" fill="none" marker-end="url(#a6)"/>
+  <path d="M578 172 C600 172 600 124 608 124" stroke="#0f766e" stroke-width="1.5" fill="none" marker-end="url(#a6)"/>
+
+  <!-- Output Validation -->
+  <rect x="610" y="44" width="150" height="110" rx="10" fill="#1e293b"/>
+  <text x="685" y="65"  text-anchor="middle" fill="white" font-size="11" font-weight="700">Output Validation</text>
+  <text x="685" y="78"  text-anchor="middle" fill="#5eead4" font-size="7.5" letter-spacing="0.1em">CODE-ENFORCED</text>
+  <line x1="622" y1="84" x2="748" y2="84" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="685" y="99"  text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">citation in library?</text>
+  <text x="685" y="114" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">base n ≥ 50?</text>
+  <text x="685" y="129" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">sig. claim gated by p-test?</text>
+  <text x="685" y="144" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">synthetic label present?</text>
+
+  <!-- Validation → Analyst Review -->
+  <path d="M760 99 L790 99" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+
+  <!-- Analyst Review -->
+  <rect x="792" y="74" width="140" height="50" rx="10" fill="#0d9488"/>
+  <text x="862" y="96"  text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Analyst Review</text>
+  <text x="862" y="113" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">approves · edits · rejects</text>
+
+  <!-- Analyst → Reply -->
+  <path d="M862 124 L862 148" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
+
+  <!-- Reply Sent -->
+  <rect x="792" y="150" width="140" height="44" rx="10" fill="#134e4a"/>
+  <text x="862" y="170" text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Reply Sent</text>
+  <text x="862" y="186" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">to requester</text>
+
+  <!-- ── STOP PATH (Escalate → Human Queue) ── -->
+  <path d="M578 268 C600 268 780 268 790 220" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#a5)"/>
+
+  <!-- Human Queue -->
+  <rect x="792" y="204" width="140" height="44" rx="10" fill="#7f1d1d"/>
+  <text x="862" y="223" text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Analyst Queue</text>
+  <text x="862" y="239" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">held for human review</text>
+
+  <!-- ── ASK PATH (Clarify → dashed back) ── -->
+  <path d="M578 220 L598 220 L598 345 L200 345 L200 350 L180 350" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5,3" fill="none" marker-end="url(#a4)"/>
+  <text x="390" y="358" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-style="italic">back to requester for clarification</text>
+
+</svg>
+""", unsafe_allow_html=True)
 
     st.markdown(("""<div class="td-page">
 
