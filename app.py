@@ -1971,13 +1971,7 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   cursor:pointer;padding:5px 10px;border-radius:6px;transition:background 0.15s;}
 .nav-btn:hover:not(:disabled){background:#f1f5f9;}
 .nav-btn:disabled{opacity:0.3;cursor:default;}
-.nav-pages{display:flex;align-items:center;gap:3px;}
-.nav-plabel{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;
-  font-weight:700;margin-right:8px;}
-.nav-pg{width:24px;height:24px;border-radius:50%;display:flex;align-items:center;
-  justify-content:center;font-size:11px;font-weight:700;cursor:pointer;color:#94a3b8;transition:all 0.15s;}
-.nav-pg.on{background:#0d9488;color:#fff;}
-.nav-pg:hover:not(.on){background:#f1f5f9;color:#0f172a;}
+.nav-step{font-size:12px;color:#94a3b8;font-weight:500;letter-spacing:0.03em;}
 </style></head><body>
 <div class="deck">
 
@@ -2004,7 +1998,6 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)" disabled>← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg0"></div></div>
     <button class="nav-btn" onclick="go(1)">Next →</button>
   </div>
 </div>
@@ -2027,7 +2020,6 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg1"></div></div>
     <button class="nav-btn" onclick="go(1)">Next →</button>
   </div>
 </div>
@@ -2060,7 +2052,6 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg2"></div></div>
     <button class="nav-btn" onclick="go(1)">Next →</button>
   </div>
 </div>
@@ -2094,7 +2085,6 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg3"></div></div>
     <button class="nav-btn" onclick="go(1)">Next →</button>
   </div>
 </div>
@@ -2124,7 +2114,6 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg4"></div></div>
     <button class="nav-btn" onclick="go(1)">Next →</button>
   </div>
 </div>
@@ -2173,7 +2162,6 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg5"></div></div>
     <button class="nav-btn" onclick="go(1)">Next →</button>
   </div>
 </div>
@@ -2213,28 +2201,11 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
 <script>
 var N=7, cur=0;
 var slides=document.querySelectorAll('.slide');
-var pgIds=['pg0','pg1','pg2','pg3','pg4','pg5','pg6'];
 
 function go(dir){cur=Math.max(0,Math.min(N-1,cur+dir));render();}
 
-function buildPages(){
-  pgIds.forEach(function(id){
-    var el=document.getElementById(id);
-    if(!el)return;
-    el.innerHTML='';
-    for(var i=0;i<N;i++){
-      var d=document.createElement('div');
-      d.className='nav-pg'+(i===cur?' on':'');
-      d.textContent=i+1;
-      (function(ii){d.onclick=function(){cur=ii;render();};})(i);
-      el.appendChild(d);
-    }
-  });
-}
-
 function render(){
   slides.forEach(function(s,i){s.classList.toggle('active',i===cur);});
-  buildPages();
 }
 
 render();
