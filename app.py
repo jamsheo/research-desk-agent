@@ -212,6 +212,52 @@ hr { border-color: #dde3e7 !important; }
 [data-testid="stAlert"] { border-radius: 12px !important; }
 .stCaptionContainer p { color: #5b6670 !important; font-size: 0.78rem !important; }
 [data-testid="stVerticalBlockBorderWrapper"] > div { border-radius: 12px !important; border-color: #dde3e7 !important; }
+/* ── Shared band / page / table classes (About, Report, Settings, Canvas) ── */
+.td-band { background:#12304d;color:#fff;border-radius:10px;padding:20px 24px 16px;margin:12px 0 22px; }
+.td-k { margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#cfe0ea; }
+.td-title { margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1.2;color:#fff !important; }
+.td-to { margin:0 0 10px;font-size:13px;color:#d6e2ea; }
+.td-team { display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,0.22);font-size:13px;font-weight:600;color:#fff; }
+.td-team span { color:rgba(255,255,255,0.72);font-weight:400; }
+.td-page { max-width:820px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#14202b; }
+.td-page h2 { font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:20px;color:#12304d;border-left:4px solid #12304d;padding-left:12px;margin:32px 0 10px;line-height:1.3; }
+.td-page p { font-size:15px;line-height:1.78;margin:0 0 14px;color:#14202b; }
+.td-page ul { font-size:15px;line-height:1.78;margin:0 0 14px;padding-left:22px; }
+.td-page li { margin-bottom:8px;color:#14202b; }
+.td-box { background:#eaedf0;border-radius:8px;padding:14px 18px;margin:0 0 20px;font-size:15px;line-height:1.78;color:#14202b; }
+.td-sec { margin-top:36px;padding-top:20px;border-top:1px solid #dde3e7; }
+.td-stats { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:0 0 20px; }
+.td-stat { display:flex;flex-direction:column;gap:4px;padding:14px 16px;border-radius:8px;background:#f7f9fa;border:1px solid #dde3e7;border-top:4px solid #12304d; }
+.td-stat-n { font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:32px;line-height:1.1;color:#12304d; }
+.td-stat-l { font-size:13px;color:#5b6670;line-height:1.35; }
+.td-table { width:100%;border-collapse:collapse;margin:0 0 20px; }
+.td-table th { text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5b6670;border-bottom:2px solid #dde3e7;padding:7px 10px; }
+.td-table td { padding:10px 10px;border-bottom:1px solid #f0f1f3;vertical-align:top;line-height:1.6;font-size:14px; }
+.td-table tr:last-child td { border-bottom:none; }
+.td-footer { margin-top:48px;padding-top:16px;border-top:1px solid #dde3e7;font-size:13px;color:#5b6670; }
+/* Library badges */
+.lib-badge-real { display:inline-block;background:#1C1B20;color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-right:8px;vertical-align:middle; }
+.lib-badge-synthetic { display:inline-block;background:#7C3AED;color:#fff;font-size:0.65rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:2px 7px;border-radius:2px;margin-right:8px;vertical-align:middle; }
+/* Settings */
+.cfg-band { background:#12304d;border-radius:10px;padding:18px 24px 14px;margin:12px 0 24px; }
+.cfg-band-label { font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#cfe0ea;margin:0 0 4px; }
+.cfg-band-title { margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(18px,2vw,24px);line-height:1.2;color:#fff !important; }
+.cfg-card { background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px;margin-bottom:16px; }
+.cfg-card-header { display:flex;align-items:center;gap:10px;margin-bottom:10px; }
+.cfg-card-icon { width:32px;height:32px;border-radius:8px;background:#eef3f7;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0; }
+.cfg-card-title { font-size:14px;font-weight:600;color:#12304d;margin:0; }
+.cfg-card-desc { font-size:12px;color:#5b6670;margin:0;line-height:1.5; }
+.cfg-pill { display:inline-block;background:#eef3f7;border-radius:4px;padding:1px 6px;font-size:11px;font-family:monospace;color:#12304d;margin:1px 2px; }
+.cfg-hint { font-size:11px;color:#9CA3AF;margin-top:6px;line-height:1.5; }
+/* Design Canvas */
+.cv-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:1.2rem; }
+.cv-cell { background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px 22px; }
+.cv-num { font-size:11px;font-weight:700;letter-spacing:0.08em;color:#3B82F6;text-transform:uppercase;margin-bottom:4px; }
+.cv-title { font-size:15px;font-weight:700;color:#1C1B20;margin-bottom:12px; }
+.cv-body { font-size:13px;color:#374151;line-height:1.65; }
+.cv-body b { color:#1C1B20; }
+.cv-body ul { margin:6px 0 0 1.1rem;padding:0; }
+.cv-body li { margin-bottom:4px; }
 """
 
 _components.html(f"""<script>
@@ -315,25 +361,6 @@ tab_about, tab_run, tab_lib, tab_review, tab_report, tab_present, tab_settings, 
 _pub_card_count = sum(1 for v in LIBRARY.values() if v.get("type", "public") == "public")
 with tab_about:
     st.markdown("""
-<style>
-.td-band { background:#12304d;color:#fff;border-radius:10px;padding:20px 24px 16px;margin:12px 0 22px; }
-.td-k { margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#cfe0ea; }
-.td-title { margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1.2;color:#fff !important; }
-.td-to { margin:0;font-size:13px;color:#d6e2ea; }
-.td-page { max-width:820px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#14202b; }
-.td-page h2 { font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:20px;color:#12304d;border-left:4px solid #12304d;padding-left:12px;margin:32px 0 10px;line-height:1.3; }
-.td-page p { font-size:15px;line-height:1.78;margin:0 0 14px;color:#14202b; }
-.td-page ul { font-size:15px;line-height:1.78;margin:0 0 14px;padding-left:22px; }
-.td-page li { margin-bottom:8px;color:#14202b; }
-.td-box { background:#eaedf0;border-radius:8px;padding:14px 18px;margin:0 0 20px;font-size:15px;line-height:1.78;color:#14202b; }
-.td-sec { margin-top:36px;padding-top:20px;border-top:1px solid #dde3e7; }
-.td-table { width:100%;border-collapse:collapse;margin:0 0 20px; }
-.td-table th { text-align:left;font-weight:600;font-size:11px;text-transform:uppercase;letter-spacing:0.06em;color:#5b6670;border-bottom:2px solid #dde3e7;padding:7px 10px; }
-.td-table td { padding:10px 10px;border-bottom:1px solid #f0f1f3;vertical-align:top;line-height:1.6;font-size:14px; }
-.td-table tr:last-child td { border-bottom:none; }
-.td-footer { margin-top:48px;padding-top:16px;border-top:1px solid #dde3e7;font-size:13px;color:#5b6670; }
-</style>
-
 <div class="td-band">
   <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project</p>
   <h1 class="td-title">Research Desk Agent</h1>
@@ -1235,15 +1262,7 @@ with tab_lib:
     st.markdown("<br>", unsafe_allow_html=True)
     st.subheader("Research library")
     st.caption(f"{_pub_card_count} public source cards · findings summarised in our own words · click any card to read and open the original source")
-    st.markdown("""
-<style>
-.lib-badge-real { display:inline-block; background:#1C1B20; color:#fff;
-    font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-    padding:2px 7px; border-radius:2px; margin-right:8px; vertical-align:middle; }
-.lib-badge-synthetic { display:inline-block; background:#7C3AED; color:#fff;
-    font-size:0.65rem; font-weight:700; letter-spacing:0.08em; text-transform:uppercase;
-    padding:2px 7px; border-radius:2px; margin-right:8px; vertical-align:middle; }
-</style>""", unsafe_allow_html=True)
+    st.markdown("", unsafe_allow_html=True)
 
     real_cards = dict(sorted(
         ((k, v) for k, v in LIBRARY.items() if v.get("type", "public") == "public"),
@@ -1346,90 +1365,6 @@ with tab_report:
         for m, a, b, better in _rpt_metrics
     )
     st.markdown(f"""
-<style>
-.td-band {{
-  background: #12304d; color: #fff; border-radius: 10px;
-  padding: 20px 24px 16px; margin: 12px 0 22px;
-}}
-.td-k {{
-  margin: 0 0 5px; font-size: 12px; text-transform: uppercase;
-  letter-spacing: 0.08em; color: #cfe0ea;
-}}
-.td-title {{
-  margin: 0 0 8px;
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400; font-size: clamp(20px, 2.2vw, 28px);
-  line-height: 1.2; color: #fff !important;
-}}
-.td-to {{
-  margin: 0 0 10px; font-size: 13px; color: #d6e2ea;
-}}
-.td-team {{
-  display: flex; flex-wrap: wrap; gap: 4px 18px;
-  margin: 0; padding-top: 10px;
-  border-top: 1px solid rgba(255,255,255,0.22);
-  font-size: 13px; font-weight: 600; color: #fff;
-}}
-.td-team span {{ color: rgba(255,255,255,0.72); font-weight: 400; }}
-.td-page {{
-  max-width: 800px;
-  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  color: #14202b;
-}}
-.td-page h2 {{
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400; font-size: 20px; color: #12304d;
-  border-left: 4px solid #12304d; padding-left: 12px;
-  margin: 32px 0 10px; line-height: 1.3;
-}}
-.td-page p {{
-  font-size: 15px; line-height: 1.78; margin: 0 0 14px; color: #14202b;
-}}
-.td-page ul {{
-  font-size: 15px; line-height: 1.78; margin: 0 0 14px; padding-left: 22px;
-}}
-.td-page li {{ margin-bottom: 8px; color: #14202b; }}
-.td-box {{
-  background: #eaedf0; border-radius: 8px;
-  padding: 14px 18px; margin: 0 0 20px;
-  font-size: 15px; line-height: 1.78; color: #14202b;
-}}
-.td-stats {{
-  display: grid; grid-template-columns: repeat(3, 1fr);
-  gap: 12px; margin: 0 0 20px;
-}}
-.td-stat {{
-  display: flex; flex-direction: column; gap: 4px;
-  padding: 14px 16px; border-top: 4px solid #12304d;
-  border-radius: 8px; background: #f7f9fa;
-  border: 1px solid #dde3e7; border-top-color: #12304d;
-}}
-.td-stat-n {{
-  font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400; font-size: 32px; line-height: 1.1; color: #12304d;
-}}
-.td-stat-l {{ font-size: 13px; color: #5b6670; line-height: 1.35; }}
-.td-sec {{
-  margin-top: 36px; padding-top: 20px;
-  border-top: 1px solid #dde3e7;
-}}
-.td-table {{
-  width: 100%; border-collapse: collapse;
-  margin: 0 0 20px;
-}}
-.td-table th {{
-  text-align: left; font-weight: 600; font-size: 11px;
-  text-transform: uppercase; letter-spacing: 0.06em;
-  color: #5b6670; border-bottom: 2px solid #dde3e7;
-  padding: 7px 10px;
-}}
-.td-footer {{
-  margin-top: 48px; padding-top: 16px;
-  border-top: 1px solid #dde3e7;
-  font-size: 13px; color: #5b6670;
-}}
-</style>
-
 <div class="td-band">
   <p class="td-k">MMA 865 &middot; Generative AI for Business &middot; Group Project Report &middot; December 2026</p>
   <h1 class="td-title">Research Desk Agent</h1>
@@ -2315,47 +2250,6 @@ render();
 # ── SETTINGS ──────────────────────────────────────────────────────────────────
 with tab_settings:
     st.markdown("""
-<style>
-.cfg-band {
-  background: #12304d; border-radius: 10px;
-  padding: 18px 24px 14px; margin: 12px 0 24px;
-}
-.cfg-band-label {
-  font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em;
-  color: #cfe0ea; margin: 0 0 4px;
-}
-.cfg-band-title {
-  margin: 0; font-family: Georgia, 'Times New Roman', serif;
-  font-weight: 400; font-size: clamp(18px, 2vw, 24px);
-  line-height: 1.2; color: #fff !important;
-}
-.cfg-card {
-  background: #fff; border: 1px solid #e5e7eb; border-radius: 10px;
-  padding: 20px 24px; margin-bottom: 16px;
-}
-.cfg-card-header {
-  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
-}
-.cfg-card-icon {
-  width: 32px; height: 32px; border-radius: 8px; background: #eef3f7;
-  display: flex; align-items: center; justify-content: center;
-  font-size: 16px; flex-shrink: 0;
-}
-.cfg-card-title {
-  font-size: 14px; font-weight: 600; color: #12304d; margin: 0;
-}
-.cfg-card-desc {
-  font-size: 12px; color: #5b6670; margin: 0; line-height: 1.5;
-}
-.cfg-pill {
-  display: inline-block; background: #eef3f7; border-radius: 4px;
-  padding: 1px 6px; font-size: 11px; font-family: monospace; color: #12304d;
-  margin: 1px 2px;
-}
-.cfg-hint {
-  font-size: 11px; color: #9CA3AF; margin-top: 6px; line-height: 1.5;
-}
-</style>
 <div class="cfg-band">
   <p class="cfg-band-label">Research Desk Agent</p>
   <h1 class="cfg-band-title">Settings</h1>
@@ -2481,16 +2375,6 @@ with tab_canvas:
                 mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document",
             )
     st.markdown("""
-<style>
-.cv-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:1.2rem;}
-.cv-cell{background:#fff;border:1px solid #E5E7EB;border-radius:10px;padding:20px 22px;}
-.cv-num{font-size:11px;font-weight:700;letter-spacing:0.08em;color:#3B82F6;text-transform:uppercase;margin-bottom:4px;}
-.cv-title{font-size:15px;font-weight:700;color:#1C1B20;margin-bottom:12px;}
-.cv-body{font-size:13px;color:#374151;line-height:1.65;}
-.cv-body b{color:#1C1B20;}
-.cv-body ul{margin:6px 0 0 1.1rem;padding:0;}
-.cv-body li{margin-bottom:4px;}
-</style>
 <div class="cv-grid">
 
 <div class="cv-cell">
