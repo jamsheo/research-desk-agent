@@ -1966,7 +1966,7 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
 
 /* Navigation */
 .sl-nav{padding:9px 40px;display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;border-top:1px solid #f1f5f9;}
+  flex-shrink:0;border-top:1px solid #f1f5f9;min-height:44px;}
 .nav-btn{background:none;border:none;color:#0f172a;font-size:13px;font-weight:500;
   cursor:pointer;padding:5px 10px;border-radius:6px;transition:background 0.15s;}
 .nav-btn:hover:not(:disabled){background:#f1f5f9;}
@@ -2118,9 +2118,9 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
         <div class="sl-box-item"><span>Attempted fix</span><span class="sl-box-val"><span class="sl-pill warn">Prompt</span></span></div>
         <div class="sl-box-item"><span>Actual fix</span><span class="sl-box-val"><span class="sl-pill pass">Code</span></span></div>
         <div class="sl-hl" style="margin-top:10px;font-size:12px;">Post-processor <strong>auto-replaces the phrase</strong>. The constraint cannot be reasoned around by the model.</div>
+        <div style="font-size:11px;color:#64748b;margin-top:10px;font-style:italic;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
       </div>
     </div>
-    <div class="sl-hl">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
