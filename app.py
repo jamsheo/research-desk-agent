@@ -368,21 +368,42 @@ with tab_about:
   <p class="td-to">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — with a human analyst approving every output.</p>
 </div>
 
+<div style="display:flex;gap:14px;margin:20px 0 4px;flex-wrap:wrap;">
+  <div class="td-stat">
+    <div class="td-stat-n">$10–30M</div>
+    <div class="td-stat-l">annual research spend<br>at a major Canadian bank</div>
+  </div>
+  <div class="td-stat">
+    <div class="td-stat-n">60–70%</div>
+    <div class="td-stat-l">of insights go unused<br>within 12 months</div>
+  </div>
+  <div class="td-stat">
+    <div class="td-stat-n">$50–200K</div>
+    <div class="td-stat-l">per study re-commissioned<br>when the data already exists</div>
+  </div>
+  <div class="td-stat">
+    <div class="td-stat-n">30–90 min</div>
+    <div class="td-stat-l">analyst time per request<br>the agent eliminates</div>
+  </div>
+</div>
+
 <div class="td-page">
 
-<div class="td-h2">The industry context</div>
+<div class="td-h2">The financial case</div>
 <div class="td-box">
-Financial services is one of the most research-intensive industries in the world — and one of the worst at reusing what it already knows. A major Canadian bank runs dozens of simultaneous research programmes: brand and equity trackers, NPS studies, financial wellness surveys, syndicated market reports from J.D. Power and Ipsos, and bespoke proprietary studies. Industry estimates suggest large financial institutions spend <strong>$10–30M annually on research</strong>, yet analysts report that <strong>60–70% of insights go unused</strong> within 12 months of publication — not because the work is bad, but because nobody can find it.
+Large banks run separate research functions across marketing, product, risk, and strategy — and they routinely commission the same study more than once. A tracker wave or syndicated report costs <strong>$50,000–$200,000</strong>; because there is no shared index, one division has no practical way to know whether a sister team already paid for the same answer. Across a large institution, this duplication happens many times per year. Add the teams that <em>assume</em> they cannot afford a study and default to gut instinct — never discovering the answer already exists in the archive — and the aggregate waste runs into the millions annually. The Research Desk Agent eliminates both failure modes: it surfaces what is already known before anyone decides whether to commission something new.
 </div>
-<p>The core problem is structural. Each programme lives in its own silo: a PowerPoint deck emailed by a vendor, a flat CSV on a shared drive, a PDF buried in a SharePoint folder with no index. There is no single place to ask a question across all of it. When a marketer needs to know whether financial stress is rising among young Canadians, an analyst has to <em>remember</em> which study touched that topic, locate the file, find the right cut, and write up an interpretation — usually under time pressure, often duplicating work someone else did six months ago.</p>
-<p>The result: organizations that invest heavily in understanding their customers end up making decisions on partial information, commissioning repeat research, and leaving cross-dataset insights permanently undiscovered — not for lack of data, but for lack of a way to reach it.</p>
 
 <div class="td-sec">
-<div class="td-h2">The problem this agent solves</div>
-<p><strong>The user is the analyst.</strong> The beneficiary is the marketer. When a marketer or strategist asks a research question, an analyst has to remember whether relevant research exists, find the right file, pull the right cut, and write up a reply — usually within hours, often after a two-day wait. Each request takes 30–90 minutes of analyst time. The agent eliminates that time, so the marketer gets an answer the same day instead of end-of-week.</p>
-<p><strong>Avoidable cost — duplicate procurement:</strong> large banks run separate research functions across marketing, product, risk, and strategy — and they routinely commission the same study more than once. Because there is no shared index, a team in one division has no practical way to know whether a sister team already paid for the same answer. A tracker wave or syndicated report costs $50,000–$200,000; across a large institution this duplication happens many times per year, making the aggregate waste far larger than any single-study estimate. <strong>Gut over evidence:</strong> a subtler but equally costly pattern — teams with smaller budgets assume they cannot afford a study, default to gut instinct, and never discover that the answer already exists in the archive. The agent eliminates both failure modes: it surfaces what is already known before anyone decides whether to commission something new. <strong>Siloed insight:</strong> a question that spans two datasets rarely gets a joined-up answer because the analyst only has time to check one source.</p>
-<p>The Research Desk Agent holds the full library and the internal tracker in one place, runs the query, checks its answer against sourcing rules, and routes a draft to the analyst for approval before anything reaches the requester. <strong>The analyst stays in the loop on every output — the agent makes them 10× faster, not redundant.</strong></p>
-<p><strong>The library grows with the team.</strong> Any syndicated study, third-party report, or vendor deliverable — J.D. Power, Ipsos, Environics, FCAC, or any bespoke supplier — can be loaded into the agent's library directly through the Settings tab. The research team converts a report to a structured knowledge card once; from that point, every question that touches that research is answered instantly, across every team in the organization, without anyone having to find the original file. The library becomes the organization's living index of what it already knows.</p>
+<div class="td-h2">The industry context</div>
+<p>Financial services is one of the most research-intensive industries in the world — and one of the worst at reusing what it already knows. A major Canadian bank runs dozens of simultaneous research programmes: brand and equity trackers, NPS studies, financial wellness surveys, syndicated market reports from J.D. Power and Ipsos, and bespoke proprietary studies. Yet 60–70% of insights go unused within 12 months of publication — not because the work is bad, but because nobody can find it.</p>
+<p>Each programme lives in its own silo: a PowerPoint deck emailed by a vendor, a flat CSV on a shared drive, a PDF buried in a SharePoint folder with no index. There is no single place to ask a question across all of it. The result: organizations that invest heavily in understanding their customers end up making decisions on partial information, commissioning repeat research, and leaving cross-dataset insights permanently undiscovered — not for lack of data, but for lack of a way to reach it.</p>
+</div>
+
+<div class="td-sec">
+<div class="td-h2">What the agent does</div>
+<p><strong>The user is the analyst. The beneficiary is the marketer.</strong> When a marketer or strategist asks a research question, an analyst has to remember whether relevant research exists, find the right file, pull the right cut, and write up a reply — usually within hours, often after a two-day wait. The agent holds the full library and the internal tracker in one place, runs the query, checks its answer against sourcing rules, and routes a draft to the analyst for approval. <strong>The analyst stays in the loop on every output — the agent makes them 10× faster, not redundant.</strong></p>
+<p><strong>The library grows with the team.</strong> Any syndicated study, third-party report, or vendor deliverable — J.D. Power, Ipsos, Environics, FCAC, or any bespoke supplier — can be loaded through the Settings tab. The research team converts a report to a structured knowledge card once; from that point, every question that touches that research is answered instantly, across every team in the organization. The library becomes the organization's living index of what it already knows.</p>
 </div>
 
 </div>
