@@ -212,6 +212,17 @@ _components.html(
     "var s=p.getElementById('rd-css');"
     "if(!s){s=p.createElement('style');s.id='rd-css';p.head.appendChild(s);}"
     "s.textContent=" + _json.dumps(_CSS) + ";"
+    # MutationObserver: reapply tab-bar bg whenever Streamlit re-renders
+    "function applyTabBar(){"
+    "  var tl=p.querySelector('[data-baseweb=\"tab-list\"]');"
+    "  if(tl){tl.style.setProperty('background','#12304d','important');"
+    "  tl.style.setProperty('background-color','#12304d','important');}"
+    "  p.querySelectorAll('[data-baseweb=\"tab\"]').forEach(function(t){"
+    "    t.style.setProperty('color','rgba(255,255,255,0.75)','important');});"
+    "}"
+    "applyTabBar();"
+    "var ob=new MutationObserver(applyTabBar);"
+    "ob.observe(p.body,{childList:true,subtree:true,attributes:true,attributeFilter:['style','class']});"
     "})()</script>",
     height=0,
 )
