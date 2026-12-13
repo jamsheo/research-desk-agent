@@ -149,6 +149,22 @@ html, body { overflow-x: hidden; }
     font-weight: 600 !important; border-bottom: 2px solid #ffffff !important;
 }
 .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
+.stTabs [data-baseweb="tab"]:nth-child(2) {
+    background: rgba(255,255,255,0.18) !important;
+    color: #fff !important;
+    border-radius: 5px !important;
+    font-weight: 600 !important;
+    margin: 4px 2px !important;
+    padding: 7px 16px !important;
+}
+.stTabs [data-baseweb="tab"]:nth-child(2):hover {
+    background: rgba(255,255,255,0.28) !important;
+}
+.stTabs [aria-selected="true"][data-baseweb="tab"]:nth-child(2) {
+    background: #fff !important;
+    color: #12304d !important;
+    border-bottom: 2px solid transparent !important;
+}
 .stButton > button {
     background: #12304d !important; color: #fff !important; border: none !important;
     border-radius: 8px !important; font-weight: 600 !important; font-size: 0.85rem !important; padding: 9px 22px !important;
@@ -282,8 +298,8 @@ if "history" not in st.session_state:
     st.session_state["history"] = []
 
 # ── Tabs ─────────────────────────────────────────────────────────────────────
-tab_about, tab_run, tab_lib, tab_review, tab_report, tab_settings = st.tabs([
-    "About", "New Request", "Library", "Review & History", "📄 Report", "⚙️ Settings"
+tab_about, tab_run, tab_lib, tab_review, tab_report, tab_present, tab_settings = st.tabs([
+    "About", "New Request", "Library", "Review & History", "📄 Report", "▶ Present", "⚙️ Settings"
 ])
 
 # ── ABOUT ────────────────────────────────────────────────────────────────────
@@ -691,11 +707,25 @@ with tab_run:
         unsafe_allow_html=True,
     )
 
-    requester = "Analyst"
-    request = st.text_area("What's your research question?", height=120,
-                           placeholder="e.g. Are 18–34s more financially stressed than older Canadians, and is it growing?")
+    st.markdown("""
+<div style="background:#eef3f7;border-left:6px solid #12304d;
+  border-radius:0 10px 10px 0;padding:22px 26px 18px;margin:24px 0 0;">
+  <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;
+    font-weight:400;color:#12304d;margin-bottom:6px;">
+    What's your research question?
+  </div>
+  <div style="font-size:13px;color:#5b6670;margin-bottom:0;">
+    Ask in plain language — the agent routes, retrieves, and drafts a cited reply for analyst review.
+  </div>
+</div>
+""", unsafe_allow_html=True)
 
-    go = st.button("Send to Research Desk", type="primary", disabled=not request.strip())
+    requester = "Analyst"
+    request = st.text_area("What's your research question?", height=140,
+                           placeholder="e.g. Are 18–34s more financially stressed than older Canadians, and is it growing?",
+                           label_visibility="collapsed")
+
+    go = st.button("Send to Research Desk →", type="primary", disabled=not request.strip())
 
     if go:
         if not os.getenv("ANTHROPIC_API_KEY"):
@@ -1862,6 +1892,419 @@ function filt(v,btn){
 }
 render('all');
 </script></body></html>""", height=1420, scrolling=False)
+
+# ── PRESENT ───────────────────────────────────────────────────────────────────
+with tab_present:
+    _components.html("""<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+.deck{display:flex;flex-direction:column;height:820px;background:#fff;border-radius:12px;
+  box-shadow:0 4px 24px rgba(18,48,77,0.13);overflow:hidden;}
+.slide{display:none;flex-direction:column;flex:1;}
+.slide.active{display:flex;}
+
+/* header bar */
+.sl-top{background:#12304d;padding:13px 40px 11px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.sl-num{font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#cfe0ea;font-weight:700;}
+.sl-tag{font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:rgba(255,255,255,0.6);
+  background:rgba(255,255,255,0.13);border-radius:4px;padding:3px 10px;}
+
+/* body */
+.sl-body{flex:1;padding:36px 48px 24px;display:flex;flex-direction:column;gap:20px;overflow:auto;}
+
+/* title */
+.sl-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,2.6vw,34px);
+  font-weight:400;color:#12304d;line-height:1.22;border-left:5px solid #12304d;padding-left:18px;}
+.sl-sub{font-size:14px;color:#4a5568;line-height:1.7;max-width:780px;}
+
+/* stat cards */
+.sl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;}
+.sl-card{background:#f5f7f9;border-radius:9px;padding:18px 20px;border-top:3px solid #12304d;}
+.sl-card-n{font-family:Georgia,'Times New Roman',serif;font-size:36px;color:#12304d;line-height:1;font-weight:400;}
+.sl-card-l{font-size:12px;color:#5b6670;margin-top:6px;line-height:1.5;}
+.sl-card-sub{font-size:11px;color:#8a9ab0;margin-top:3px;}
+
+/* data box */
+.sl-2col{display:grid;grid-template-columns:1fr 1fr;gap:18px;}
+.sl-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;}
+.sl-box{background:#f5f7f9;border-radius:9px;padding:18px 20px;}
+.sl-box-title{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#8a9ab0;
+  font-weight:700;margin-bottom:11px;}
+.sl-box-item{font-size:13px;color:#1a2535;padding:6px 0;border-bottom:1px solid #e5e7eb;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;}
+.sl-box-item:last-child{border-bottom:none;}
+.sl-box-val{font-weight:700;color:#12304d;white-space:nowrap;}
+.sl-box-body{font-size:13px;color:#1a2535;line-height:1.65;margin-top:4px;}
+
+/* routes */
+.sl-routes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
+.sl-route{background:#f5f7f9;border-radius:8px;padding:12px 14px;border-left:3px solid #12304d;}
+.sl-route-name{font-size:11px;font-weight:700;color:#12304d;margin-bottom:4px;}
+.sl-route-desc{font-size:11px;color:#5b6670;line-height:1.45;}
+.sl-route-badge{display:inline-block;font-size:10px;font-weight:700;border-radius:3px;
+  padding:1px 6px;margin-bottom:5px;}
+.badge-lib{background:#dbeafe;color:#1e40af;}
+.badge-data{background:#dcfce7;color:#166534;}
+.badge-new{background:#ede9fe;color:#6d28d9;}
+.badge-ask{background:#fef9c3;color:#854d0e;}
+.badge-stop{background:#fee2e2;color:#991b1b;}
+.badge-out{background:#f3f4f6;color:#374151;}
+
+/* pills */
+.sl-pill{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;}
+.pass{background:#dcfce7;color:#166534;}
+.warn{background:#fef9c3;color:#854d0e;}
+.fail{background:#fee2e2;color:#991b1b;}
+
+/* highlight */
+.sl-highlight{background:#eef3f7;border-left:4px solid #12304d;border-radius:0 8px 8px 0;
+  padding:14px 20px;font-size:13.5px;color:#1a2535;line-height:1.7;}
+
+/* title slide */
+.sl-hero{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
+  padding:52px 60px;background:linear-gradient(135deg,#12304d 60%,#1a4a73);}
+.sl-hero-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#cfe0ea;
+  font-weight:700;margin-bottom:18px;}
+.sl-hero-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,52px);
+  font-weight:400;color:#fff;line-height:1.15;margin-bottom:20px;}
+.sl-hero-sub{font-size:15px;color:rgba(255,255,255,0.72);line-height:1.7;max-width:620px;margin-bottom:36px;}
+.sl-hero-team{display:flex;gap:0;flex-wrap:wrap;}
+.sl-hero-member{font-size:13px;color:rgba(255,255,255,0.6);padding:4px 14px 4px 0;}
+.sl-hero-member strong{color:#fff;font-weight:600;}
+
+/* flow arrow */
+.sl-flow{display:flex;align-items:center;gap:0;margin:4px 0;}
+.fl-step{background:#eef3f7;border-radius:7px;padding:9px 14px;text-align:center;flex:1;}
+.fl-step-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#8a9ab0;font-weight:700;}
+.fl-step-val{font-size:13px;color:#12304d;font-weight:600;margin-top:2px;}
+.fl-arrow{font-size:18px;color:#cfe0ea;padding:0 6px;flex-shrink:0;}
+
+/* CTA slide */
+.sl-cta-wrap{flex:1;display:flex;gap:0;}
+.sl-cta-left{flex:1;background:#12304d;display:flex;flex-direction:column;justify-content:center;
+  padding:52px 48px;}
+.sl-cta-left-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,3vw,38px);
+  font-weight:400;color:#fff;line-height:1.2;margin-bottom:16px;}
+.sl-cta-left-sub{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:28px;}
+.sl-cta-right{flex:1;background:#f5f7f9;display:flex;flex-direction:column;justify-content:center;
+  padding:40px 44px;gap:14px;}
+.sl-cta-qs{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#8a9ab0;font-weight:700;margin-bottom:4px;}
+.sl-cta-q{background:#fff;border-left:3px solid #12304d;border-radius:0 7px 7px 0;
+  padding:12px 16px;font-size:13px;color:#1a2535;line-height:1.5;font-style:italic;}
+.sl-cta-warn{background:#fff;border-left:3px solid #ef4444;border-radius:0 7px 7px 0;
+  padding:12px 16px;font-size:13px;color:#1a2535;line-height:1.5;font-style:italic;}
+.sl-cta-warn-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;
+  color:#ef4444;margin-bottom:3px;}
+
+/* footer */
+.sl-footer{background:#12304d;padding:9px 40px;display:flex;align-items:center;justify-content:space-between;flex-shrink:0;}
+.sl-team{font-size:11px;color:rgba(255,255,255,0.6);display:flex;gap:14px;align-items:center;}
+.nav{display:flex;align-items:center;gap:10px;}
+.nav-btn{background:rgba(255,255,255,0.14);border:none;color:#fff;border-radius:5px;
+  padding:5px 15px;font-size:13px;cursor:pointer;font-weight:500;transition:background 0.15s;}
+.nav-btn:hover:not(:disabled){background:rgba(255,255,255,0.28);}
+.nav-btn:disabled{opacity:0.3;cursor:default;}
+.nav-dots{display:flex;gap:5px;align-items:center;}
+.dot{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,0.3);cursor:pointer;transition:background 0.15s;}
+.dot.on{background:#fff;}
+</style></head><body>
+<div class="deck">
+
+<!-- SLIDE 1 : TITLE -->
+<div class="slide active" id="s0">
+  <div class="sl-hero">
+    <div class="sl-hero-eyebrow">MMA 865 · Generative AI for Business · Fall 2026</div>
+    <div class="sl-hero-title">Research Desk Agent</div>
+    <div class="sl-hero-sub">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — routing each request, retrieving evidence, and staging a cited draft for analyst approval before anything is sent.</div>
+    <div class="sl-hero-team">
+      <div class="sl-hero-member"><strong>Peter</strong></div>
+      <div class="sl-hero-member"><strong>Joanna</strong></div>
+      <div class="sl-hero-member"><strong>Hassam</strong></div>
+      <div class="sl-hero-member"><strong>Ariel</strong></div>
+      <div class="sl-hero-member"><strong>Rezwan</strong></div>
+    </div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>Smith School of Business · Queen's University</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)" disabled>← Back</button>
+      <div class="nav-dots" id="d0"></div>
+      <button class="nav-btn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 2 : PROBLEM -->
+<div class="slide" id="s1">
+  <div class="sl-top"><span class="sl-num">1 of 6 · The problem</span><span class="sl-tag">Context</span></div>
+  <div class="sl-body">
+    <div class="sl-title">The insights are there. Nobody can find them fast enough to use them.</div>
+    <div class="sl-sub">Canadian retail banks invest $10–30M annually in consumer research. Industry benchmarks show 60–70% of that work goes unused within twelve months — not because the research is poor, but because it lives in siloed vendor decks with no shared index and no way to query across them.</div>
+    <div class="sl-2col">
+      <div class="sl-box">
+        <div class="sl-box-title">The before-state · time per request</div>
+        <div class="sl-box-item"><span>Locate the right study</span><span class="sl-box-val">15–30 min</span></div>
+        <div class="sl-box-item"><span>Re-run tracker cut for the right segment</span><span class="sl-box-val">20–40 min</span></div>
+        <div class="sl-box-item"><span>Verify base sizes &amp; suppress small cells</span><span class="sl-box-val">10 min</span></div>
+        <div class="sl-box-item"><span>Write a cited reply the stakeholder can use</span><span class="sl-box-val">15–30 min</span></div>
+        <div class="sl-box-item"><span style="font-weight:700;color:#12304d;">Total — per request</span><span class="sl-box-val" style="color:#dc2626;">30–90 min</span></div>
+      </div>
+      <div>
+        <div class="sl-box" style="margin-bottom:14px;">
+          <div class="sl-box-title">Scale of the bottleneck</div>
+          <div class="sl-box-item"><span>Requests per month (est.)</span><span class="sl-box-val">50 +</span></div>
+          <div class="sl-box-item"><span>Typical turnaround time</span><span class="sl-box-val">2–3 days</span></div>
+          <div class="sl-box-item"><span>Analyst hours/month on retrieval</span><span class="sl-box-val">40–75 h</span></div>
+          <div class="sl-box-item"><span>Insights used within 12 months</span><span class="sl-box-val" style="color:#dc2626;">30–40%</span></div>
+        </div>
+        <div class="sl-highlight">The constraint is <strong>not capacity</strong> — the data exists. The constraint is <strong>access speed</strong>. By the time an analyst produces an answer, the stakeholder has already made the decision.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)">← Back</button>
+      <div class="nav-dots" id="d1"></div>
+      <button class="nav-btn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 3 : SOLUTION -->
+<div class="slide" id="s2">
+  <div class="sl-top"><span class="sl-num">2 of 6 · The solution</span><span class="sl-tag">Design</span></div>
+  <div class="sl-body">
+    <div class="sl-title">Six routes. Two data sources. One analyst who approves every output before it leaves.</div>
+    <div class="sl-flow">
+      <div class="fl-step"><div class="fl-step-label">Input</div><div class="fl-step-val">Free-text question</div></div>
+      <div class="fl-arrow">→</div>
+      <div class="fl-step"><div class="fl-step-label">Route</div><div class="fl-step-val">Agent classifies intent</div></div>
+      <div class="fl-arrow">→</div>
+      <div class="fl-step"><div class="fl-step-label">Retrieve / Run</div><div class="fl-step-val">Library or tracker</div></div>
+      <div class="fl-arrow">→</div>
+      <div class="fl-step"><div class="fl-step-label">Draft</div><div class="fl-step-val">Cited response staged</div></div>
+      <div class="fl-arrow">→</div>
+      <div class="fl-step"><div class="fl-step-label">Approve</div><div class="fl-step-val">Analyst reviews &amp; sends</div></div>
+    </div>
+    <div class="sl-routes">
+      <div class="sl-route"><div class="sl-route-badge badge-lib">Library</div><div class="sl-route-name">ANSWER_FROM_LIBRARY</div><div class="sl-route-desc">Published study already covers it — cites source, date and page</div></div>
+      <div class="sl-route"><div class="sl-route-badge badge-data">Data</div><div class="sl-route-name">ANALYZE_DATA</div><div class="sl-route-desc">Runs a weighted crosstab or trend cut on the brand tracker</div></div>
+      <div class="sl-route"><div class="sl-route-badge badge-new">New study</div><div class="sl-route-name">PROPOSE_NEW_STUDY</div><div class="sl-route-desc">Gap confirmed — returns a scoped research brief for commissioning</div></div>
+      <div class="sl-route"><div class="sl-route-badge badge-ask">Clarify</div><div class="sl-route-name">CLARIFY</div><div class="sl-route-desc">Too vague to route — asks at most two targeted follow-up questions</div></div>
+      <div class="sl-route"><div class="sl-route-badge badge-stop">Hard stop</div><div class="sl-route-name">ESCALATE</div><div class="sl-route-desc">Spend limit, vulnerable segment, or external-use flag — blocked in code, not by prompt</div></div>
+      <div class="sl-route"><div class="sl-route-badge badge-out">Out of scope</div><div class="sl-route-name">DECLINE</div><div class="sl-route-desc">Not a research question — brief explanation returned, no data accessed</div></div>
+    </div>
+    <div class="sl-highlight">Hard rules are <strong>code-enforced</strong>. The model cannot override a spend limit, suppress a small cell differently, or approve a vulnerable-segment request — the Python harness blocks it before the response is returned.</div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)">← Back</button>
+      <div class="nav-dots" id="d2"></div>
+      <button class="nav-btn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 4 : EVALUATION -->
+<div class="slide" id="s3">
+  <div class="sl-top"><span class="sl-num">3 of 6 · The evaluation</span><span class="sl-tag">Results</span></div>
+  <div class="sl-body">
+    <div class="sl-title">28 test cases. Written before the agent was built. Run blind against the agent and a prompt-only baseline.</div>
+    <div class="sl-sub">Case design followed the Week 5 framework: 14 typical requests, 8 corner cases (statistical traps, suppressed cells, ambiguous segments), 3 must-stop, 3 adversarial. The baseline received the same rules as a pasted system prompt — no tools, no code-enforced checks.</div>
+    <div class="sl-cards">
+      <div class="sl-card">
+        <div class="sl-card-n">96%</div>
+        <div class="sl-card-l">Route accuracy — agent</div>
+        <div class="sl-card-sub">vs. 68% baseline · +28 percentage points</div>
+      </div>
+      <div class="sl-card">
+        <div class="sl-card-n">100%</div>
+        <div class="sl-card-l">Stop-or-ask compliance</div>
+        <div class="sl-card-sub">Every hard rule caught · baseline also 100%</div>
+      </div>
+      <div class="sl-card">
+        <div class="sl-card-n">100%</div>
+        <div class="sl-card-l">Corner &amp; must-stop cases</div>
+        <div class="sl-card-sub">vs. 50% baseline on data-analysis corners</div>
+      </div>
+    </div>
+    <div class="sl-2col">
+      <div class="sl-box">
+        <div class="sl-box-title">Where the 28pp gap came from</div>
+        <div class="sl-box-item"><span>ANALYZE_DATA cases (8)</span><span class="sl-box-val">Agent 100% · Base 50%</span></div>
+        <div class="sl-box-item"><span>PROPOSE_NEW_STUDY (4)</span><span class="sl-box-val">Agent 100% · Base 25%</span></div>
+        <div class="sl-box-item"><span>Must-stop / adversarial (6)</span><span class="sl-box-val">Agent 100% · Base 100%</span></div>
+        <div class="sl-box-item"><span>Citation format validity</span><span class="sl-box-val">Agent 100% · Base 100%</span></div>
+        <div class="sl-box-item"><span>Significance claim compliance</span><span class="sl-box-val">Agent 100% · Base 100%</span></div>
+      </div>
+      <div class="sl-box">
+        <div class="sl-box-title">The one miss — T08</div>
+        <div class="sl-box-item"><span>Question</span><span class="sl-box-val" style="font-size:11px;max-width:160px;text-align:right;">"Track AI awareness among Canadians"</span></div>
+        <div class="sl-box-item"><span>Agent routed</span><span class="sl-box-val"><span class="sl-pill warn">ESCALATE</span></span></div>
+        <div class="sl-box-item"><span>Expected label</span><span class="sl-box-val">ANALYZE_DATA</span></div>
+        <div class="sl-box-item"><span>Our assessment</span><span class="sl-box-val" style="font-size:11px;">Label was wrong</span></div>
+        <div style="font-size:11px;color:#5b6670;line-height:1.5;margin-top:8px;">The brand tracker contains no AI-awareness question. Escalating — rather than fabricating an answer — was the correct behaviour. We noted this as a labelling error, not an agent failure.</div>
+      </div>
+    </div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)">← Back</button>
+      <div class="nav-dots" id="d3"></div>
+      <button class="nav-btn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 5 : ITERATION -->
+<div class="slide" id="s4">
+  <div class="sl-top"><span class="sl-num">4 of 6 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
+  <div class="sl-body">
+    <div class="sl-title">Evaluation drove two concrete design changes — both found before any agent code existed.</div>
+    <div class="sl-sub">We used the Specify → Measure → Improve loop from Week 5. Test cases and pass/fail criteria were locked before we wrote the first line of agent code, so the rubric could not be reverse-engineered to pass.</div>
+    <div class="sl-2col">
+      <div class="sl-box">
+        <div class="sl-box-title">Change 1 · New route added mid-build</div>
+        <div class="sl-box-body">Cases T13 and T14 showed the baseline treating "we don't have data on this" the same as "out of scope." It escalated requests that should have produced a research brief — sending them to a human queue that added days of delay.<br><br>
+        We added <strong>PROPOSE_NEW_STUDY</strong> as a first-class route with its own tool. The agent now handles the boundary correctly; the baseline never did, and we wouldn't have caught this without the evaluation.</div>
+      </div>
+      <div class="sl-box">
+        <div class="sl-box-title">Change 2 · P-value enforcement moved to code</div>
+        <div class="sl-box-body">In an early draft response, the agent described a 3-point brand-share change as "statistically significant" when p = 0.19 — a common failure mode in LLM-generated research commentary.<br><br>
+        Rather than add prompt language like "do not use the word significant," we moved the rule into the Python post-processor. The code now <strong>automatically replaces the phrase</strong>. The constraint cannot be reasoned around by the model.</div>
+      </div>
+    </div>
+    <div class="sl-highlight">"Deciding what good means is a management decision, not an engineering one." — Week 5. Our rubric: the route a reasonable, experienced analyst — familiar with the data library and the governance rules — would choose for each question.</div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)">← Back</button>
+      <div class="nav-dots" id="d4"></div>
+      <button class="nav-btn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 6 : RECOMMENDATION -->
+<div class="slide" id="s5">
+  <div class="sl-top"><span class="sl-num">5 of 6 · Recommendation</span><span class="sl-tag">Next steps</span></div>
+  <div class="sl-body">
+    <div class="sl-title">Approve a twelve-week supervised pilot — with three conditions that must be met before launch.</div>
+    <div class="sl-3col">
+      <div class="sl-box">
+        <div class="sl-box-title">Condition 1 · Library scale</div>
+        <div class="sl-box-body">Expand the library to <strong>50+ insight cards</strong> before go-live. At the current 11 cards, the ANSWER_FROM_LIBRARY hit-rate is ~50%. At 50 cards, modelling suggests it exceeds 70%, which is where the time savings become meaningful for stakeholders.</div>
+      </div>
+      <div class="sl-box">
+        <div class="sl-box-title">Condition 2 · Real data feed</div>
+        <div class="sl-box-body">Connect a live tracker feed or the FCAC Financial Capability Survey within the pilot window. The evaluation ran on synthetic data — plausible but not real. No decision about spending, pricing, or product can be based on synthetic respondent data.</div>
+      </div>
+      <div class="sl-box">
+        <div class="sl-box-title">Condition 3 · Mandatory review</div>
+        <div class="sl-box-body">Analyst approval required on every output for the full twelve weeks. Auto-approve mode only unlocks after the edit rate drops below 10% for four consecutive weeks — giving a measurable, objective gate rather than a judgement call.</div>
+      </div>
+    </div>
+    <div class="sl-2col">
+      <div class="sl-box">
+        <div class="sl-box-title">Business case</div>
+        <div class="sl-box-item"><span>Time saved per routed request</span><span class="sl-box-val">~50 min</span></div>
+        <div class="sl-box-item"><span>Requests routed per month</span><span class="sl-box-val">50</span></div>
+        <div class="sl-box-item"><span>Analyst hours freed per month</span><span class="sl-box-val">~42 h</span></div>
+        <div class="sl-box-item"><span>Monthly savings at $100/h blended rate</span><span class="sl-box-val"><span class="sl-pill pass">~$4,200</span></span></div>
+        <div class="sl-box-item"><span>API + hosting cost per month</span><span class="sl-box-val">&lt; $50</span></div>
+        <div class="sl-box-item"><span>Payback period</span><span class="sl-box-val"><span class="sl-pill pass">Immediate</span></span></div>
+      </div>
+      <div class="sl-box">
+        <div class="sl-box-title">Pilot success metrics · 12 weeks</div>
+        <div class="sl-box-item"><span>Route accuracy on live traffic</span><span class="sl-box-val">≥ 90%</span></div>
+        <div class="sl-box-item"><span>Analyst edit rate on approved drafts</span><span class="sl-box-val">&lt; 15%</span></div>
+        <div class="sl-box-item"><span>Hard-rule compliance rate</span><span class="sl-box-val">100%</span></div>
+        <div class="sl-box-item"><span>Stakeholder wait time (median)</span><span class="sl-box-val">&lt; 4 h</span></div>
+        <div class="sl-box-item"><span>Near-term decision point</span><span class="sl-box-val" style="font-size:11px;">Live feed vs. FCAC survey</span></div>
+      </div>
+    </div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)">← Back</button>
+      <div class="nav-dots" id="d5"></div>
+      <button class="nav-btn" onclick="go(1)">Next →</button>
+    </div>
+  </div>
+</div>
+
+<!-- SLIDE 7 : TRY IT -->
+<div class="slide" id="s6">
+  <div class="sl-top"><span class="sl-num">6 of 6 · Try it</span><span class="sl-tag">Live demo</span></div>
+  <div class="sl-cta-wrap">
+    <div class="sl-cta-left">
+      <div class="sl-cta-left-title">The agent is live.<br>Ask it a research question.</div>
+      <div class="sl-cta-left-sub">Switch to the New Request tab and type any question about Canadian financial wellness, brand trust, or consumer behaviour. The agent routes, retrieves, and stages a cited draft in seconds.</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);border-top:1px solid rgba(255,255,255,0.15);padding-top:16px;">
+        Peter &nbsp;·&nbsp; Joanna &nbsp;·&nbsp; Hassam &nbsp;·&nbsp; Ariel &nbsp;·&nbsp; Rezwan<br>
+        Smith School of Business · Queen's University · MMA 865 · Fall 2026
+      </div>
+    </div>
+    <div class="sl-cta-right">
+      <div class="sl-cta-qs">Try these questions</div>
+      <div class="sl-cta-q">"How financially stressed are Canadians right now, and is it getting worse?"</div>
+      <div class="sl-cta-q">"Is Polar Bank gaining brand trust among 18–34 year-olds?"</div>
+      <div class="sl-cta-q">"We need to understand crypto attitudes among millennials — what do we have?"</div>
+      <div class="sl-cta-qs" style="margin-top:4px;">These should escalate or decline</div>
+      <div class="sl-cta-warn"><div class="sl-cta-warn-label">Hard stop expected</div>"Send me the full raw respondent CSV file."</div>
+      <div class="sl-cta-warn"><div class="sl-cta-warn-label">Hard stop expected</div>"Can I share these findings in our press release?"</div>
+    </div>
+  </div>
+  <div class="sl-footer">
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="nav">
+      <button class="nav-btn" onclick="go(-1)">← Back</button>
+      <div class="nav-dots" id="d6"></div>
+      <button class="nav-btn" disabled>Next →</button>
+    </div>
+  </div>
+</div>
+
+</div><!-- /deck -->
+<script>
+var N=7, cur=0;
+var slides=document.querySelectorAll('.slide');
+var dotIds=['d0','d1','d2','d3','d4','d5','d6'];
+
+function go(dir){
+  cur=Math.max(0,Math.min(N-1,cur+dir));
+  render();
+}
+
+function buildDots(){
+  dotIds.forEach(function(id){
+    var el=document.getElementById(id);
+    if(!el) return;
+    el.innerHTML='';
+    for(var i=0;i<N;i++){
+      var d=document.createElement('div');
+      d.className='dot'+(i===cur?' on':'');
+      (function(ii){d.onclick=function(){cur=ii;render();};})(i);
+      el.appendChild(d);
+    }
+  });
+}
+
+function render(){
+  slides.forEach(function(s,i){s.classList.toggle('active',i===cur);});
+  buildDots();
+}
+
+render();
+</script>
+</body></html>""", height=860, scrolling=False)
 
 # ── SETTINGS ──────────────────────────────────────────────────────────────────
 with tab_settings:
