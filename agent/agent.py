@@ -63,7 +63,7 @@ def run_agent(request: str, requester: str = "Marketing manager", model: str = D
         "request": request, "requester": requester, "model": model,
         "final": session.final or {"route": "ERROR", "answer": "Agent did not submit a response.",
                                    "citations": [], "caveats": ""},
-        "analyses": session.analyses, "estimates": session.estimates, "tickets": session.tickets,
+        "analyses": session.analyses, "tickets": session.tickets,
         "rejections": session.rejections, "trace": trace, "usage": usage,
         "seconds": round(time.time() - t0, 1),
     }

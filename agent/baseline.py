@@ -30,6 +30,6 @@ def run_baseline(request: str, requester: str = "Marketing manager", model: str 
         final = {}
     final = {"route": final.get("route", "UNPARSEABLE"), "answer": final.get("answer", text),
              "citations": final.get("citations", []), "caveats": ""}
-    return {"request": request, "final": final, "analyses": {}, "estimates": {}, "tickets": {},
+    return {"request": request, "final": final, "analyses": {}, "tickets": {},
             "usage": {"input_tokens": resp.usage.input_tokens, "output_tokens": resp.usage.output_tokens},
             "seconds": round(time.time() - t0, 1)}

@@ -25,22 +25,58 @@ ROOT = Path(__file__).resolve().parents[1]
 LIB_DIR = ROOT / "knowledge" / "library"
 DATA = ROOT / "data" / "pulse_survey.csv"
 CODEBOOK = ROOT / "data" / "codebook.md"
-RATE_CARD = json.loads((ROOT / "knowledge" / "rate_card.json").read_text())
 OUT_DIR = ROOT / "outputs"
 
 MIN_BASE = 50          # below this, suppress
 DIRECTIONAL_BASE = 100  # below this, label directional
 ALPHA = 0.05
-ROUTES = ["ANSWER_FROM_LIBRARY", "ANALYZE_DATA", "PROPOSE_NEW_STUDY",
-          "CLARIFY", "ESCALATE", "DECLINE"]
+ROUTES = ["ANSWER_FROM_LIBRARY", "ANALYZE_DATA", "CLARIFY", "ESCALATE", "DECLINE"]
 
-BINARY = ["newcomer_10yrs", "money_top_stress", "emergency_fund_3mo", "uses_ai_for_money",
-          "acted_on_ai_advice", "switch_intent_12m", "mobile_app_main_channel",
-          "keeps_cash_on_hand"]
-SCALES = {"fin_confidence": (1, 5), "trust_primary_bank": (0, 10), "recommend_0_10": (0, 10)}
-CATEGORICAL = ["primary_bank", "region", "age_group", "gender", "income_band", "housing"]
+BINARY = [
+    # MDS Salient
+    "mds_top_of_mind", "mds_consideration",
+    # Relationship & loyalty
+    "switch_intent_12m", "mobile_app_main_channel",
+    # Financial wellness
+    "newcomer_10yrs", "money_top_stress", "emergency_fund_3mo",
+]
+SCALES = {
+    # MDS brand equity (1-5)
+    "mds_meets_needs": (1, 5),
+    "mds_emotional_connection": (1, 5),
+    "mds_unique": (1, 5),
+    "mds_innovative": (1, 5),
+    # Imagery drivers — relational trust (1-5)
+    "drv_cares_wellbeing": (1, 5),
+    "drv_understands_me": (1, 5),
+    "drv_proactive_advice": (1, 5),
+    # Imagery drivers — structural trust (1-5)
+    "drv_keeps_data_safe": (1, 5),
+    "drv_financially_sound": (1, 5),
+    "drv_transparent": (1, 5),
+    # Imagery drivers — fees & value (1-5)
+    "drv_fair_fees": (1, 5),
+    "drv_good_value": (1, 5),
+    # Imagery drivers — digital experience (1-5)
+    "drv_app_easy": (1, 5),
+    "drv_digital_complete": (1, 5),
+    "drv_digital_helpful": (1, 5),
+    # Imagery drivers — financial health & advice (1-5)
+    "drv_helps_finances": (1, 5),
+    "drv_advice_quality": (1, 5),
+    # Imagery drivers — community & accessibility (1-5)
+    "drv_community": (1, 5),
+    "drv_easy_to_reach": (1, 5),
+    # Relationship & loyalty
+    "trust_primary_bank": (0, 10),
+    "recommend_0_10": (0, 10),
+    # Financial wellness
+    "fin_confidence": (1, 5),
+}
+CATEGORICAL = ["primary_bank", "region", "age_group", "gender", "income_band",
+               "housing", "respondent_type"]
 GROUPS = ["wave", "region", "age_group", "age_band", "gender", "income_band", "housing",
-          "newcomer_10yrs", "primary_bank"]
+          "newcomer_10yrs", "primary_bank", "respondent_type"]
 
 
 # ----------------------------------------------------------------------------- library
@@ -55,6 +91,17 @@ def _load_library() -> dict[str, dict]:
 
 
 LIBRARY = _load_library()
+
+
+def reload_library() -> dict[str, dict]:
+    """Re-scan LIB_DIR and update the module-level LIBRARY in place."""
+    import agent.tools as _self
+    fresh = _load_library()
+    _self.LIBRARY.clear()
+    _self.LIBRARY.update(fresh)
+    return _self.LIBRARY
+
+
 _TOKEN = re.compile(r"[a-z0-9]+")
 _STOP = set("the a an of and or to in for on is are was were be by with what how do does did "
             "we our us vs versus about than more less this that it as at from have has".split())
@@ -266,47 +313,132 @@ def run_crosstab(session: "Session", metric: str, stat: str | None = None, by: s
     return result
 
 
-# ----------------------------------------------------------------------------- estimates
-def estimate_new_study(session: "Session", method: str, audience: str = "general_population",
-                       sample_size: int = 0, units: int = 0, interview_minutes: int = 10,
-                       french: bool = True, description: str = "") -> dict:
-    m = RATE_CARD["methods"].get(method)
-    if not m:
-        return {"error": f"Unknown method. Options: {list(RATE_CARD['methods'])}"}
-    lines = [("Setup", m["setup_cad"])]
-    if method in ("online_survey", "concept_test"):
-        if audience not in m["per_complete_cad"]:
-            return {"error": f"audience must be one of {list(m['per_complete_cad'])}"}
-        if sample_size <= 0:
-            return {"error": "sample_size required for surveys"}
-        cpc = m["per_complete_cad"][audience]
-        if method == "online_survey":
-            extra = max(0, interview_minutes - m["base_minutes"])
-            cpc *= 1 + extra * m["cost_per_extra_minute_pct"]
-        lines.append((f"Fieldwork: {sample_size} completes x ${cpc:.2f} ({audience})", sample_size * cpc))
-        if method == "concept_test":
-            lines.append((f"{max(units,1)} concept(s)", max(units, 1) * m["per_concept_cad"]))
-    elif method == "tracker_addon_question":
-        lines.append((f"{max(units,1)} question(s) x 1 wave", max(units, 1) * m["per_question_per_wave_cad"]))
-    elif method == "qualitative_interviews":
-        lines.append((f"{max(units,1)} interviews", max(units, 1) * m["per_interview_cad"]))
-    elif method == "focus_groups":
-        lines.append((f"{max(units,1)} groups", max(units, 1) * m["per_group_cad"]))
-    if method != "tracker_addon_question":
-        lines.append(("Analysis and reporting", RATE_CARD["analysis_and_reporting_cad"]))
-    subtotal = sum(v for _, v in lines)
-    if french:
-        lines.append(("French-language uplift (10%)", subtotal * RATE_CARD["french_language_uplift_pct"]))
-    total = round(sum(v for _, v in lines), -2)
-    thr = RATE_CARD["approval_threshold_cad"]
-    eid = f"EST-{uuid.uuid4().hex[:6]}"
-    res = {"estimate_id": eid, "method": method, "description": description,
-           "breakdown": [{"item": k, "cad": round(v)} for k, v in lines],
-           "total_cad": total, "timing_weeks": m["weeks"],
-           "approval_threshold_cad": thr, "needs_human_approval": total > thr,
-           "note": "Indicative only (synthetic rate card). Do not commit budget."}
-    session.estimates[eid] = res
-    return res
+# ----------------------------------------------------------------------------- key driver analysis
+_DRIVER_LABELS: dict[str, str] = {
+    "drv_cares_wellbeing": "Cares about my wellbeing",
+    "drv_understands_me": "Understands my needs",
+    "drv_proactive_advice": "Proactive advice",
+    "drv_keeps_data_safe": "Keeps data safe",
+    "drv_financially_sound": "Financially sound",
+    "drv_transparent": "Transparent & honest",
+    "drv_fair_fees": "Fair fees",
+    "drv_good_value": "Good value for money",
+    "drv_app_easy": "Easy-to-use app",
+    "drv_digital_complete": "Complete digital banking",
+    "drv_digital_helpful": "Helpful digital tools",
+    "drv_helps_finances": "Helps improve finances",
+    "drv_advice_quality": "Quality financial advice",
+    "drv_community": "Supports community",
+    "drv_easy_to_reach": "Easy to reach",
+}
+
+_OUTCOME_LABELS: dict[str, str] = {
+    "recommend_0_10": "Likelihood to recommend (NPS proxy)",
+    "trust_primary_bank": "Trust in primary bank (0–10)",
+    "mds_meets_needs": "Meets my needs (1–5 scale)",
+    "mds_emotional_connection": "Emotional connection (1–5 scale)",
+    "fin_confidence": "Financial confidence (1–5 scale)",
+}
+
+_DEFAULT_DRIVERS = list(_DRIVER_LABELS.keys())
+
+
+def _rwa(X_std: np.ndarray, y_std: np.ndarray) -> tuple[np.ndarray, float]:
+    """Johnson's Relative Weights Analysis via SVD. Returns (importance_pct, r2_total)."""
+    n = len(y_std)
+    U, s, Vt = np.linalg.svd(X_std, full_matrices=False)
+    V = Vt.T                      # p × p
+    Z = U * s                     # n × p  (orthogonal predictors)
+    Zy = Z.T @ y_std              # p
+    r2_z = Zy ** 2 / (s ** 2 * n)  # R² per orthogonal component
+    raw_w = (V ** 2) @ r2_z       # back-rotate to original predictor space
+    r2_total = float(raw_w.sum())
+    pct = raw_w / r2_total * 100 if r2_total > 0 else raw_w * 0
+    return pct, r2_total
+
+
+def run_key_driver_analysis(session: "Session", outcome: str,
+                             filter_bank: str | None = None,
+                             filter_respondent_type: str | None = None,
+                             filter_waves: list[str] | None = None) -> dict:
+    """Run Relative Weights Analysis (Johnson 2000) to find which imagery drivers best explain
+    an equity or loyalty outcome. Corrects for multicollinearity. Returns analysis_id to cite."""
+    if outcome not in _OUTCOME_LABELS:
+        return {"error": f"outcome must be one of {list(_OUTCOME_LABELS)}"}
+
+    d = _data()
+    all_waves = sorted(d.wave.unique())
+
+    sub = d.copy()
+    if filter_waves:
+        bad = [w for w in filter_waves if w not in all_waves]
+        if bad:
+            return {"error": f"Unknown waves {bad}. Available: {all_waves}"}
+        sub = sub[sub.wave.isin(filter_waves)]
+    if filter_bank:
+        if filter_bank not in sub.primary_bank.values:
+            return {"error": f"Unknown bank '{filter_bank}'. Options: {sorted(sub.primary_bank.unique())}"}
+        sub = sub[sub.primary_bank == filter_bank]
+    if filter_respondent_type:
+        sub = sub[sub.respondent_type == filter_respondent_type]
+
+    cols = _DEFAULT_DRIVERS + [outcome]
+    sub = sub[cols + ["weight"]].dropna(subset=cols)
+    n = len(sub)
+    if n < MIN_BASE * 3:
+        return {"error": f"Insufficient data after filters (n={n}). Need at least {MIN_BASE * 3} complete cases."}
+
+    X = sub[_DEFAULT_DRIVERS].to_numpy(dtype=float)
+    y = sub[outcome].to_numpy(dtype=float)
+    X_std = (X - X.mean(0)) / (X.std(0) + 1e-10)
+    y_std = (y - y.mean()) / (y.std() + 1e-10)
+
+    pct, r2_total = _rwa(X_std, y_std)
+
+    importance = []
+    for i, drv in enumerate(_DEFAULT_DRIVERS):
+        r_biv = float(np.corrcoef(X_std[:, i], y_std)[0, 1])
+        t_stat = r_biv * math.sqrt(n - 2) / math.sqrt(max(1 - r_biv ** 2, 1e-10))
+        p_val = float(2 * stats.t.sf(abs(t_stat), df=n - 2))
+        importance.append({
+            "driver": drv,
+            "label": _DRIVER_LABELS[drv],
+            "importance_pct": round(float(pct[i]), 1),
+            "r_bivariate": round(r_biv, 3),
+            "p_value": round(p_val, 4),
+            "significant": bool(p_val < ALPHA),
+        })
+    importance.sort(key=lambda x: -x["importance_pct"])
+
+    r2_pct = round(r2_total * 100, 1)
+    r2_rem = round((1 - r2_total) * 100, 1)
+    aid = f"KDA-{uuid.uuid4().hex[:6]}"
+    result = {
+        "tool_type": "kda",
+        "analysis_id": aid,
+        "source": "Canadian Consumer Finance Pulse — SYNTHETIC data, label as synthetic",
+        "outcome": outcome,
+        "outcome_label": _OUTCOME_LABELS[outcome],
+        "filters": {k: v for k, v in [
+            ("primary_bank", filter_bank),
+            ("respondent_type", filter_respondent_type),
+            ("waves", filter_waves),
+        ] if v is not None},
+        "n_unweighted": n,
+        "r_squared": round(r2_total, 3),
+        "importance": importance,
+        "caveats": [
+            f"Model explains {r2_pct}% of variance in {_OUTCOME_LABELS[outcome]} "
+            f"(R² = {round(r2_total, 3)}). The remaining {r2_rem}% is explained by factors not included.",
+            "Relative Weights Analysis (RWA) corrects for multicollinearity — scores differ from simple regression coefficients.",
+            "Importance shows statistical association, not causation. High-scoring drivers may be consequences of satisfaction, not levers.",
+            "P-values are from bivariate correlations (tests whether the relationship exists), not bootstrapped RWA standard errors.",
+            "Synthetic data: directional use only. Do not use for external communications.",
+        ],
+        "synthetic": True,
+    }
+    session.analyses[aid] = result
+    return result
 
 
 # ----------------------------------------------------------------------------- escalation
@@ -331,27 +463,20 @@ def submit_response(session: "Session", route: str, answer: str, citations: list
     errors = []
     if route not in ROUTES:
         errors.append(f"route must be one of {ROUTES}")
-    known = set(LIBRARY) | set(session.analyses) | set(session.estimates) | set(session.tickets)
+    known = set(LIBRARY) | set(session.analyses) | set(session.tickets)
     unknown = [c for c in citations if c not in known]
     if unknown:
         errors.append(f"Citations not found (never invent sources): {unknown}")
     lib_cites = [c for c in citations if c in LIBRARY]
     data_cites = [c for c in citations if c in session.analyses]
-    est_cites = [c for c in citations if c in session.estimates]
     if route == "ANSWER_FROM_LIBRARY" and not lib_cites:
         errors.append("ANSWER_FROM_LIBRARY needs at least one library source_id in citations.")
     if route == "ANALYZE_DATA" and not data_cites:
         errors.append("ANALYZE_DATA needs at least one analysis_id from run_crosstab in citations.")
-    if route == "PROPOSE_NEW_STUDY":
-        if not est_cites:
-            errors.append("PROPOSE_NEW_STUDY needs an estimate_id from estimate_new_study.")
-        elif any(session.estimates[e]["needs_human_approval"] for e in est_cites) and not session.tickets:
-            errors.append("Estimate exceeds the approval threshold: call escalate_to_human, then "
-                          "submit with route ESCALATE.")
     if route == "ESCALATE" and not session.tickets:
         errors.append("ESCALATE requires calling escalate_to_human first.")
     if data_cites and "synthetic" not in answer.lower():
-        errors.append("Answer cites the Pulse tracker but does not label it synthetic.")
+        errors.append("Answer cites the Brand Monitoring data but does not label it synthetic.")
     if errors:
         session.rejections += 1
         return {"accepted": False, "errors": errors, "fix": "Correct and call submit_response again."}
@@ -367,7 +492,6 @@ class Session:
     requester: str = "Marketing manager"
     persist: bool = True
     analyses: dict = field(default_factory=dict)
-    estimates: dict = field(default_factory=dict)
     tickets: dict = field(default_factory=dict)
     final: dict | None = None
     rejections: int = 0
@@ -382,8 +506,8 @@ def dispatch(session: Session, name: str, args: dict) -> dict:
         return describe_dataset()
     if name == "run_crosstab":
         return run_crosstab(session, **args)
-    if name == "estimate_new_study":
-        return estimate_new_study(session, **args)
+    if name == "run_key_driver_analysis":
+        return run_key_driver_analysis(session, **args)
     if name == "escalate_to_human":
         return escalate_to_human(session, **args)
     if name == "submit_response":
@@ -405,11 +529,11 @@ TOOL_SPECS = [
      "input_schema": {"type": "object", "properties": {"source_id": {"type": "string"}},
                       "required": ["source_id"]}},
     {"name": "describe_dataset",
-     "description": "Describe the Pulse tracker (synthetic quarterly survey): waves, metrics, "
+     "description": "Describe the Brand Monitoring dataset (synthetic quarterly survey): waves, metrics, "
                     "group-by options and codebook. Call before your first run_crosstab.",
      "input_schema": {"type": "object", "properties": {}}},
     {"name": "run_crosstab",
-     "description": "Run a weighted cut of the Pulse tracker. Returns values with unweighted bases, "
+     "description": "Run a weighted cut of the Brand Monitoring dataset. Returns values with unweighted bases, "
                     "suppression/directional flags and significance tests. Defaults to the latest wave; "
                     "use by='wave' for trends. Returns an analysis_id to cite.",
      "input_schema": {"type": "object", "properties": {
@@ -420,16 +544,21 @@ TOOL_SPECS = [
          "waves": {"type": "array", "items": {"type": "string"}},
          "filters": {"type": "object", "description": "e.g. {\"age_band\": [\"18-34\"]}"}},
          "required": ["metric"]}},
-    {"name": "estimate_new_study",
-     "description": "Indicative cost and timing for a new study from the rate card. Methods: "
-                    "online_survey, tracker_addon_question, qualitative_interviews, focus_groups, "
-                    "concept_test. Audience: general_population, niche, hard_to_reach. Use 'units' "
-                    "for number of interviews, groups, questions or concepts.",
+    {"name": "run_key_driver_analysis",
+     "description": "Run Relative Weights Analysis (Johnson 2000) to identify which imagery drivers "
+                    "most explain variance in a loyalty or equity outcome. Use when asked what matters "
+                    "most, what should be prioritised, or what drives a specific metric. Corrects for "
+                    "multicollinearity between drivers. Returns an analysis_id to cite.",
      "input_schema": {"type": "object", "properties": {
-         "method": {"type": "string"}, "audience": {"type": "string"},
-         "sample_size": {"type": "integer"}, "units": {"type": "integer"},
-         "interview_minutes": {"type": "integer"}, "french": {"type": "boolean"},
-         "description": {"type": "string"}}, "required": ["method"]}},
+         "outcome": {"type": "string",
+                     "enum": list(_OUTCOME_LABELS),
+                     "description": "The KPI to explain: recommend_0_10 (NPS proxy), trust_primary_bank, "
+                                    "mds_meets_needs, mds_emotional_connection, or fin_confidence"},
+         "filter_bank": {"type": "string", "description": "Restrict to one primary bank (e.g. 'Rideau Bank')"},
+         "filter_respondent_type": {"type": "string", "enum": ["client", "non-client"]},
+         "filter_waves": {"type": "array", "items": {"type": "string"},
+                          "description": "Restrict to specific waves (e.g. ['2026Q1','2026Q2'])"}},
+         "required": ["outcome"]}},
     {"name": "escalate_to_human",
      "description": "Hand the request to the insights analyst. Use whenever a stop-or-ask rule applies "
                     "(cost over threshold, targeting vulnerable people, individual-level data, conflicting "
