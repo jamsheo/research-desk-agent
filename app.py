@@ -355,7 +355,7 @@ if "history" not in st.session_state:
 
 # ── Tabs ─────────────────────────────────────────────────────────────────────
 tab_about, tab_run, tab_lib, tab_review, tab_report, tab_present, tab_settings, tab_canvas = st.tabs([
-    "About", "New Request", "Library", "Review & History", "📄 Report", "▶ Present", "⚙️ Settings", "🎨 Design Canvas"
+    "About", "New Request", "Library", "⚠️ Analyst Queue", "📄 Report", "▶ Present", "⚙️ Settings", "🎨 Design Canvas"
 ])
 
 # ── ABOUT ────────────────────────────────────────────────────────────────────
@@ -1188,7 +1188,7 @@ with tab_run:
 # ── REVIEW & HISTORY ──────────────────────────────────────────────────────────
 with tab_review:
     st.markdown("<br>", unsafe_allow_html=True)
-    st.subheader("Review & History")
+    st.subheader("⚠️ Analyst Queue")
 
     # ── Flagged section ───────────────────────────────────────────────────────
     q = OUT_DIR / "review_queue.jsonl"
@@ -1227,38 +1227,6 @@ with tab_review:
         st.markdown("**Flagged requests**")
         st.caption("No flagged requests yet this session.")
 
-    # ── Session activity ──────────────────────────────────────────────────────
-    st.markdown("---")
-    st.markdown("**Session activity**")
-    history = st.session_state.get("history", [])
-    shown = [h for h in history if h["final"]["route"] != "ESCALATE"]
-    if not shown:
-        st.caption("No questions answered yet — submit one in New Request.")
-    else:
-        for h in shown:
-            fin   = h["final"]
-            route = fin["route"]
-            icon, _ = ROUTE_STYLE.get(route, ("•", "gray"))
-            border  = ROUTE_COLOR.get(route, "#6F8FA6")
-            ts      = h.get("timestamp", "")[:16].replace("T", " ")
-            req     = h.get("requester", "")
-            q_text  = h.get("request", "")
-            # First substantive sentence of the answer, strip markdown bold markers
-            import re as _re
-            answer_clean = _re.sub(r"\*\*.*?\*\*\s*", "", fin.get("answer", "")).strip()
-            preview = answer_clean[:200] + ("…" if len(answer_clean) > 200 else "")
-            n_cites = len(fin.get("citations", []))
-            st.markdown(f"""
-<div style="border:1px solid #f0f1f3;border-radius:14px;padding:18px 22px;margin-bottom:10px;
-     background:#fff;box-shadow:0 1px 6px rgba(0,0,0,0.06);">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-    <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:{border};flex-shrink:0;"></span>
-    <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.03em;color:{border};">{icon} {route.replace("_"," ").title()}</span>
-    <span style="margin-left:auto;font-size:0.72rem;color:#9CA3AF;">{ts} · {req} · {n_cites} source(s)</span>
-  </div>
-  <div style="font-size:0.9rem;color:#1C1B20;font-weight:600;margin-bottom:5px;">{q_text[:120]}{"…" if len(q_text)>120 else ""}</div>
-  <div style="font-size:0.84rem;color:#6B7280;line-height:1.6;">{preview}</div>
-</div>""", unsafe_allow_html=True)
 
 # ── LIBRARY ───────────────────────────────────────────────────────────────────
 with tab_lib:
