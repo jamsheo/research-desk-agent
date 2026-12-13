@@ -215,7 +215,7 @@ hr { border-color: #dde3e7 !important; }
 /* ── Shared band / page / table classes (About, Report, Settings, Canvas) ── */
 .td-band { background:#12304d;color:#fff;border-radius:10px;padding:20px 24px 16px;margin:12px 0 22px; }
 .td-k { margin:0 0 5px;font-size:12px;text-transform:uppercase;letter-spacing:0.08em;color:#cfe0ea; }
-.td-title { margin:0 0 8px;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(20px,2.2vw,28px);line-height:1.2;color:#fff !important; }
+.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(20px,2.2vw,28px) !important;line-height:1.2 !important;color:#fff !important; }
 .td-to { margin:0 0 10px;font-size:13px;color:#d6e2ea; }
 .td-team { display:flex;flex-wrap:wrap;gap:4px 18px;margin:0;padding-top:10px;border-top:1px solid rgba(255,255,255,0.22);font-size:13px;font-weight:600;color:#fff; }
 .td-team span { color:rgba(255,255,255,0.72);font-weight:400; }
