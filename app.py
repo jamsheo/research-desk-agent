@@ -393,7 +393,7 @@ Financial services is one of the most research-intensive industries in the world
         "color:#5b6670;margin:8px 0 6px;'>How the agent handles a request</p>",
         unsafe_allow_html=True,
     )
-    st.markdown("""
+    _components.html("""<!DOCTYPE html><html><head><style>body{margin:0;padding:0;background:transparent;overflow:hidden;}</style></head><body>
 <svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg"
      style="width:100%;max-width:980px;display:block;border-radius:14px;"
      font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
@@ -551,7 +551,8 @@ Financial services is one of the most research-intensive industries in the world
   <text x="390" y="358" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-style="italic">back to requester for clarification</text>
 
 </svg>
-""", unsafe_allow_html=True)
+
+</body></html>""", height=380, scrolling=False)
 
     st.markdown(("""<div class="td-page">
 
