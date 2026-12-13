@@ -139,11 +139,11 @@ html, body { overflow-x: hidden; }
     width: 100vw !important; padding-left: 24px !important; padding-right: 24px !important;
 }
 .stTabs [data-baseweb="tab"] {
-    background: transparent !important; color: rgba(255,255,255,0.5) !important;
+    background: transparent !important; color: rgba(255,255,255,0.75) !important;
     border: none !important; border-radius: 0 !important; padding: 11px 18px !important;
     font-size: 14px !important; font-weight: 500 !important; border-bottom: 2px solid transparent !important;
 }
-.stTabs [data-baseweb="tab"]:hover { color: rgba(255,255,255,0.8) !important; background: transparent !important; }
+.stTabs [data-baseweb="tab"]:hover { color: #fff !important; background: transparent !important; }
 .stTabs [aria-selected="true"] {
     background: transparent !important; color: #ffffff !important;
     font-weight: 600 !important; border-bottom: 2px solid #ffffff !important;
@@ -220,7 +220,7 @@ st.markdown("""
   <div class="rbc-logo-mark"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M3 3v18h18"/><circle cx="9" cy="9" r="2"/><circle cx="13" cy="6" r="2"/><circle cx="17" cy="12" r="2"/><circle cx="12" cy="17" r="2"/></svg></div>
   <span class="rbc-topbar-title">Research Desk</span>
   <span class="rbc-topbar-sep"></span>
-  <span class="rbc-topbar-sub">Joanna McFarlane &nbsp;·&nbsp; MMA 865</span>
+  <span class="rbc-topbar-sub">Joanna &nbsp;·&nbsp; Jordan &nbsp;·&nbsp; Owais &nbsp;·&nbsp; Seda &nbsp;·&nbsp; Sherry &nbsp;·&nbsp; Sreekanth &nbsp;·&nbsp; MMA 865 Generative AI for Business</span>
 </div>
 """, unsafe_allow_html=True)
 
@@ -1900,7 +1900,7 @@ with tab_present:
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
 html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
-.deck{display:flex;flex-direction:column;height:820px;background:#fff;border-radius:12px;
+.deck{display:flex;flex-direction:column;height:680px;background:#fff;border-radius:12px;
   box-shadow:0 4px 24px rgba(18,48,77,0.13);overflow:hidden;}
 .slide{display:none;flex-direction:column;flex:1;}
 .slide.active{display:flex;}
@@ -1912,7 +1912,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
   background:rgba(255,255,255,0.13);border-radius:4px;padding:3px 10px;}
 
 /* body */
-.sl-body{flex:1;padding:36px 48px 24px;display:flex;flex-direction:column;gap:20px;overflow:auto;}
+.sl-body{flex:1;padding:24px 44px 18px;display:flex;flex-direction:column;gap:14px;overflow:auto;}
 
 /* title */
 .sl-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(21px,2.6vw,34px);
@@ -1964,7 +1964,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
 
 /* title slide */
 .sl-hero{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;
-  padding:52px 60px;background:linear-gradient(135deg,#12304d 60%,#1a4a73);}
+  padding:36px 56px;background:linear-gradient(135deg,#12304d 60%,#1a4a73);}
 .sl-hero-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#cfe0ea;
   font-weight:700;margin-bottom:18px;}
 .sl-hero-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(28px,4vw,52px);
@@ -1984,12 +1984,12 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
 /* CTA slide */
 .sl-cta-wrap{flex:1;display:flex;gap:0;}
 .sl-cta-left{flex:1;background:#12304d;display:flex;flex-direction:column;justify-content:center;
-  padding:52px 48px;}
+  padding:36px 44px;}
 .sl-cta-left-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,3vw,38px);
   font-weight:400;color:#fff;line-height:1.2;margin-bottom:16px;}
 .sl-cta-left-sub{font-size:14px;color:rgba(255,255,255,0.72);line-height:1.7;margin-bottom:28px;}
 .sl-cta-right{flex:1;background:#f5f7f9;display:flex;flex-direction:column;justify-content:center;
-  padding:40px 44px;gap:14px;}
+  padding:28px 40px;gap:10px;}
 .sl-cta-qs{font-size:11px;text-transform:uppercase;letter-spacing:0.1em;color:#8a9ab0;font-weight:700;margin-bottom:4px;}
 .sl-cta-q{background:#fff;border-left:3px solid #12304d;border-radius:0 7px 7px 0;
   padding:12px 16px;font-size:13px;color:#1a2535;line-height:1.5;font-style:italic;}
@@ -2015,15 +2015,16 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
 <!-- SLIDE 1 : TITLE -->
 <div class="slide active" id="s0">
   <div class="sl-hero">
-    <div class="sl-hero-eyebrow">MMA 865 · Generative AI for Business · Fall 2026</div>
+    <div class="sl-hero-eyebrow">MMA 865 · Generative AI for Business · December 2026</div>
     <div class="sl-hero-title">Research Desk Agent</div>
     <div class="sl-hero-sub">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — routing each request, retrieving evidence, and staging a cited draft for analyst approval before anything is sent.</div>
     <div class="sl-hero-team">
-      <div class="sl-hero-member"><strong>Peter</strong></div>
       <div class="sl-hero-member"><strong>Joanna</strong></div>
-      <div class="sl-hero-member"><strong>Hassam</strong></div>
-      <div class="sl-hero-member"><strong>Ariel</strong></div>
-      <div class="sl-hero-member"><strong>Rezwan</strong></div>
+      <div class="sl-hero-member"><strong>Jordan</strong></div>
+      <div class="sl-hero-member"><strong>Owais</strong></div>
+      <div class="sl-hero-member"><strong>Seda</strong></div>
+      <div class="sl-hero-member"><strong>Sherry</strong></div>
+      <div class="sl-hero-member"><strong>Sreekanth</strong></div>
     </div>
   </div>
   <div class="sl-footer">
@@ -2064,7 +2065,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
     </div>
   </div>
   <div class="sl-footer">
-    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · December 2026</span></div>
     <div class="nav">
       <button class="nav-btn" onclick="go(-1)">← Back</button>
       <div class="nav-dots" id="d1"></div>
@@ -2100,7 +2101,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
     <div class="sl-highlight">Hard rules are <strong>code-enforced</strong>. The model cannot override a spend limit, suppress a small cell differently, or approve a vulnerable-segment request — the Python harness blocks it before the response is returned.</div>
   </div>
   <div class="sl-footer">
-    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · December 2026</span></div>
     <div class="nav">
       <button class="nav-btn" onclick="go(-1)">← Back</button>
       <div class="nav-dots" id="d2"></div>
@@ -2152,7 +2153,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
     </div>
   </div>
   <div class="sl-footer">
-    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · December 2026</span></div>
     <div class="nav">
       <button class="nav-btn" onclick="go(-1)">← Back</button>
       <div class="nav-dots" id="d3"></div>
@@ -2182,7 +2183,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
     <div class="sl-highlight">"Deciding what good means is a management decision, not an engineering one." — Week 5. Our rubric: the route a reasonable, experienced analyst — familiar with the data library and the governance rules — would choose for each question.</div>
   </div>
   <div class="sl-footer">
-    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · December 2026</span></div>
     <div class="nav">
       <button class="nav-btn" onclick="go(-1)">← Back</button>
       <div class="nav-dots" id="d4"></div>
@@ -2231,7 +2232,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
     </div>
   </div>
   <div class="sl-footer">
-    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · December 2026</span></div>
     <div class="nav">
       <button class="nav-btn" onclick="go(-1)">← Back</button>
       <div class="nav-dots" id="d5"></div>
@@ -2248,8 +2249,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
       <div class="sl-cta-left-title">The agent is live.<br>Ask it a research question.</div>
       <div class="sl-cta-left-sub">Switch to the New Request tab and type any question about Canadian financial wellness, brand trust, or consumer behaviour. The agent routes, retrieves, and stages a cited draft in seconds.</div>
       <div style="font-size:12px;color:rgba(255,255,255,0.5);border-top:1px solid rgba(255,255,255,0.15);padding-top:16px;">
-        Peter &nbsp;·&nbsp; Joanna &nbsp;·&nbsp; Hassam &nbsp;·&nbsp; Ariel &nbsp;·&nbsp; Rezwan<br>
-        Smith School of Business · Queen's University · MMA 865 · Fall 2026
+        Smith School of Business · Queen's University · MMA 865 · December 2026
       </div>
     </div>
     <div class="sl-cta-right">
@@ -2263,7 +2263,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
     </div>
   </div>
   <div class="sl-footer">
-    <div class="sl-team"><span>MMA 865 · Generative AI for Business · Fall 2026</span></div>
+    <div class="sl-team"><span>MMA 865 · Generative AI for Business · December 2026</span></div>
     <div class="nav">
       <button class="nav-btn" onclick="go(-1)">← Back</button>
       <div class="nav-dots" id="d6"></div>
@@ -2304,7 +2304,7 @@ function render(){
 
 render();
 </script>
-</body></html>""", height=860, scrolling=False)
+</body></html>""", height=720, scrolling=False)
 
 # ── SETTINGS ──────────────────────────────────────────────────────────────────
 with tab_settings:
