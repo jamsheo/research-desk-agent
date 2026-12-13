@@ -216,17 +216,17 @@ hr { border-color: #dde3e7 !important; }
 .td-band { background:#fff;border:1px solid #e2e8f0;border-left:4px solid #0d9488;border-radius:0 10px 10px 0;padding:20px 24px 16px;margin:12px 0 22px; }
 .td-k { margin:0 0 5px !important;font-size:12px !important;text-transform:uppercase !important;letter-spacing:0.08em !important;color:#0d9488 !important; }
 div.td-title { margin:0 0 8px !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(20px,2.2vw,28px) !important;line-height:1.2 !important;color:#0f172a !important; }
-.td-h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#0d9488 !important;border-left:4px solid #0d9488 !important;padding-left:12px !important;margin:32px 0 10px !important;line-height:1.3 !important; }
+.td-h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#0d9488 !important;border-left:4px solid #0d9488 !important;padding-left:12px !important;margin:16px 0 8px !important;line-height:1.3 !important; }
 .td-to { margin:0 0 10px !important;font-size:13px !important;color:#64748b !important; }
 .td-team { display:flex !important;flex-wrap:wrap !important;gap:4px 18px !important;margin:0 !important;padding-top:10px !important;border-top:1px solid #e2e8f0 !important;font-size:13px !important;font-weight:600 !important;color:#0f172a !important; }
 .td-team span { color:#64748b !important;font-weight:400 !important; }
 .td-page { max-width:820px !important;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif !important;color:#14202b !important; }
-.td-page h2, .stMarkdown .td-page h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#0d9488 !important;border-left:4px solid #0d9488 !important;padding-left:12px !important;margin:32px 0 10px !important;line-height:1.3 !important; }
+.td-page h2, .stMarkdown .td-page h2 { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:20px !important;color:#0d9488 !important;border-left:4px solid #0d9488 !important;padding-left:12px !important;margin:16px 0 8px !important;line-height:1.3 !important; }
 .td-page p { font-size:15px !important;line-height:1.78 !important;margin:0 0 14px !important;color:#14202b !important; }
 .td-page ul { font-size:15px !important;line-height:1.78 !important;margin:0 0 14px !important;padding-left:22px !important; }
 .td-page li { margin-bottom:8px !important;color:#14202b !important; }
 .td-box { background:#f0fdfa !important;border-left:3px solid #0d9488 !important;border-radius:0 8px 8px 0 !important;padding:14px 18px !important;margin:0 0 20px !important;font-size:15px !important;line-height:1.78 !important;color:#14202b !important; }
-.td-sec { margin-top:36px !important;padding-top:20px !important;border-top:1px solid #dde3e7 !important; }
+.td-sec { margin-top:20px !important;padding-top:14px !important;border-top:1px solid #dde3e7 !important; }
 .td-stats { display:grid !important;grid-template-columns:repeat(3,1fr) !important;gap:12px !important;margin:0 0 20px !important; }
 .td-stat { display:flex !important;flex-direction:column !important;gap:4px !important;padding:14px 16px !important;border-radius:8px !important;background:#fff !important;border:1px solid #e2e8f0 !important;border-top:4px solid #0d9488 !important; }
 .td-stat-n { font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:32px !important;line-height:1.1 !important;color:#0d9488 !important; }
@@ -415,165 +415,126 @@ Large banks run separate research functions across marketing, product, risk, and
         unsafe_allow_html=True,
     )
     _components.html("""<!DOCTYPE html><html><head><style>body{margin:0;padding:0;background:transparent;overflow:hidden;}</style></head><body>
-<svg viewBox="0 0 980 360" xmlns="http://www.w3.org/2000/svg"
+<svg viewBox="0 0 980 390" xmlns="http://www.w3.org/2000/svg"
      style="width:100%;max-width:980px;display:block;border-radius:14px;"
      font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
   <defs>
-    <marker id="a1" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#94a3b8"/></marker>
-    <marker id="a2" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#0d9488"/></marker>
-    <marker id="a3" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#6366f1"/></marker>
-    <marker id="a4" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#f59e0b"/></marker>
-    <marker id="a5" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#ef4444"/></marker>
-    <marker id="a6" markerWidth="7" markerHeight="5" refX="6" refY="2.5" orient="auto"><polygon points="0 0,7 2.5,0 5" fill="#0d9488"/></marker>
+    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#94a3b8"/></marker>
+    <marker id="at" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d9488"/></marker>
+    <marker id="aa" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f59e0b"/></marker>
+    <marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#dc2626"/></marker>
+    <marker id="av" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="white"/></marker>
   </defs>
 
   <!-- Background -->
-  <rect width="980" height="360" rx="14" fill="#f8fafc"/>
+  <rect width="980" height="390" rx="14" fill="#f8fafc"/>
 
-  <!-- ── INPUT ── -->
-  <rect x="12" y="148" width="110" height="64" rx="10" fill="#0d9488"/>
-  <text x="67" y="173" text-anchor="middle" fill="white" font-size="12" font-weight="700">Research</text>
-  <text x="67" y="189" text-anchor="middle" fill="white" font-size="12" font-weight="700">Question</text>
-  <text x="67" y="205" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">from colleague</text>
-  <path d="M122 180 L148 180" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
+  <!-- ══ INPUT ══ -->
+  <rect x="10" y="160" width="118" height="70" rx="10" fill="#0d9488"/>
+  <text x="69" y="186" text-anchor="middle" fill="white" font-size="13" font-weight="700">Research</text>
+  <text x="69" y="203" text-anchor="middle" fill="white" font-size="13" font-weight="700">Question</text>
+  <text x="69" y="219" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="10">from colleague</text>
+  <path d="M128 195 L148 195" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#ah)"/>
 
-  <!-- ── AGENT LOOP BOX ── -->
-  <rect x="150" y="10" width="210" height="340" rx="14" fill="#1e293b"/>
-  <text x="255" y="36" text-anchor="middle" fill="white" font-size="13" font-weight="700" letter-spacing="0.01em">Claude Agent</text>
-  <text x="255" y="52" text-anchor="middle" fill="#94a3b8" font-size="8.5" letter-spacing="0.1em">OBSERVE · PLAN · ACT</text>
-  <line x1="166" y1="62" x2="344" y2="62" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- ══ AGENT LOOP BOX ══ -->
+  <rect x="150" y="12" width="208" height="366" rx="13" fill="#1e293b"/>
+  <!-- Header -->
+  <text x="254" y="40" text-anchor="middle" fill="white" font-size="15" font-weight="700">Claude Agent</text>
+  <line x1="166" y1="52" x2="342" y2="52" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
 
-  <!-- Observe step -->
-  <rect x="170" y="74" width="170" height="38" rx="8" fill="rgba(255,255,255,0.07)"/>
-  <text x="180" y="89" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.09em">OBSERVE</text>
-  <text x="180" y="105" fill="rgba(255,255,255,0.8)" font-size="9.5">question · desk rules · tool results</text>
+  <!-- Step 1: OBSERVE -->
+  <rect x="166" y="62" width="172" height="68" rx="8" fill="rgba(255,255,255,0.07)"/>
+  <text x="178" y="82" fill="#94a3b8" font-size="9.5" font-weight="700" letter-spacing="0.1em">OBSERVE</text>
+  <text x="178" y="101" fill="rgba(255,255,255,0.85)" font-size="11">reads question + desk rules</text>
+  <text x="178" y="120" fill="rgba(255,255,255,0.55)" font-size="10">+ results from last tool call</text>
 
-  <!-- Plan step -->
-  <rect x="170" y="122" width="170" height="38" rx="8" fill="rgba(13,148,136,0.25)"/>
-  <text x="180" y="137" fill="#5eead4" font-size="8" font-weight="700" letter-spacing="0.09em">PLAN</text>
-  <text x="180" y="153" fill="rgba(255,255,255,0.9)" font-size="9.5">LLM selects next action</text>
+  <!-- Arrow down 1→2 -->
+  <path d="M254 130 L254 148" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none" marker-end="url(#av)"/>
 
-  <!-- Act step -->
-  <rect x="170" y="170" width="170" height="38" rx="8" fill="rgba(255,255,255,0.07)"/>
-  <text x="180" y="185" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.09em">ACT</text>
-  <text x="180" y="201" fill="rgba(255,255,255,0.8)" font-size="9.5">search · analyze · escalate</text>
+  <!-- Step 2: PLAN -->
+  <rect x="166" y="150" width="172" height="68" rx="8" fill="rgba(13,148,136,0.28)"/>
+  <text x="178" y="170" fill="#5eead4" font-size="9.5" font-weight="700" letter-spacing="0.1em">PLAN</text>
+  <text x="178" y="189" fill="rgba(255,255,255,0.9)" font-size="11">LLM decides next step</text>
+  <text x="178" y="208" fill="rgba(255,255,255,0.55)" font-size="10">ready to respond, or call a tool?</text>
 
-  <!-- Loop arrow -->
-  <path d="M 344 190 L 356 190 L 356 138 L 344 138" stroke="#0d9488" stroke-width="1.5" stroke-dasharray="4,3" fill="none" marker-end="url(#a2)"/>
-  <text x="362" y="167" fill="#0d9488" font-size="8" font-style="italic">loop</text>
+  <!-- Arrow down 2→3 -->
+  <path d="M254 218 L254 236" stroke="rgba(255,255,255,0.3)" stroke-width="1.5" fill="none" marker-end="url(#av)"/>
 
-  <line x1="166" y1="218" x2="344" y2="218" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- Step 3: ACT -->
+  <rect x="166" y="238" width="172" height="68" rx="8" fill="rgba(255,255,255,0.07)"/>
+  <text x="178" y="258" fill="#94a3b8" font-size="9.5" font-weight="700" letter-spacing="0.1em">ACT</text>
+  <text x="178" y="277" fill="rgba(255,255,255,0.85)" font-size="11">calls a tool, reads result</text>
+  <text x="178" y="296" fill="rgba(255,255,255,0.55)" font-size="10">search · analyze · escalate</text>
 
-  <!-- Outcomes header -->
-  <text x="255" y="234" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.1em">OUTCOMES</text>
+  <!-- Loop arc (right side of box, ACT back to OBSERVE) -->
+  <path d="M338 272 C360 272 360 96 338 96" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,3" fill="none" marker-end="url(#at)"/>
+  <text x="368" y="175" fill="#0d9488" font-size="10" font-weight="600" text-anchor="middle">repeats</text>
+  <text x="368" y="189" fill="#0d9488" font-size="10" font-weight="600" text-anchor="middle">until</text>
+  <text x="368" y="203" fill="#0d9488" font-size="10" font-weight="600" text-anchor="middle">ready</text>
 
-  <!-- Continue pill -->
-  <rect x="170" y="244" width="50" height="20" rx="5" fill="#0d9488"/>
-  <text x="195" y="257" text-anchor="middle" fill="white" font-size="9" font-weight="700">CONTINUE</text>
+  <!-- Arrow Agent → Outcomes (exits right at y=195) -->
+  <path d="M358 195 L382 195" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#ah)"/>
 
-  <!-- Stop pill -->
-  <rect x="228" y="244" width="36" height="20" rx="5" fill="#ef4444"/>
-  <text x="246" y="257" text-anchor="middle" fill="white" font-size="9" font-weight="700">STOP</text>
+  <!-- ══ OUTCOME ROWS ══ -->
 
-  <!-- Ask pill -->
-  <rect x="272" y="244" width="30" height="20" rx="5" fill="#f59e0b"/>
-  <text x="287" y="257" text-anchor="middle" fill="white" font-size="9" font-weight="700">ASK</text>
+  <!-- ── ROW 1: CONTINUE (teal) ── -->
+  <rect x="384" y="12" width="582" height="130" rx="10" fill="#f0fdf4" stroke="#bbf7d0" stroke-width="1"/>
+  <!-- label -->
+  <rect x="396" y="26" width="90" height="26" rx="5" fill="#0d9488"/>
+  <text x="441" y="43" text-anchor="middle" fill="white" font-size="11" font-weight="700" letter-spacing="0.05em">CONTINUE</text>
+  <!-- routes -->
+  <rect x="396" y="62" width="128" height="30" rx="6" fill="#0d9488"/>
+  <text x="460" y="81" text-anchor="middle" fill="white" font-size="11" font-weight="600">Library Answer</text>
+  <rect x="532" y="62" width="112" height="30" rx="6" fill="#6366f1"/>
+  <text x="588" y="81" text-anchor="middle" fill="white" font-size="11" font-weight="600">Analyze Data</text>
+  <rect x="652" y="62" width="128" height="30" rx="6" fill="#0f766e"/>
+  <text x="716" y="81" text-anchor="middle" fill="white" font-size="11" font-weight="600">Propose Study</text>
+  <!-- arrow to right side -->
+  <path d="M780 77 L796 77" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#at)"/>
+  <!-- right side: Validation → Analyst → Reply stacked vertically -->
+  <rect x="798" y="18" width="156" height="118" rx="8" fill="#134e4a"/>
+  <text x="876" y="40" text-anchor="middle" fill="#5eead4" font-size="10" font-weight="700">Validation</text>
+  <line x1="808" y1="48" x2="944" y2="48" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="876" y="64" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9.5">citation · base n · sig. test</text>
+  <line x1="808" y1="74" x2="944" y2="74" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="876" y="90" text-anchor="middle" fill="white" font-size="10.5" font-weight="600">Analyst Review</text>
+  <text x="876" y="106" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="9.5">approves · edits · rejects</text>
+  <line x1="808" y1="114" x2="944" y2="114" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="876" y="128" text-anchor="middle" fill="#5eead4" font-size="10.5" font-weight="700">Reply sent ✓</text>
 
-  <line x1="166" y1="274" x2="344" y2="274" stroke="rgba(255,255,255,0.08)" stroke-width="1"/>
+  <!-- ── ROW 2: ASK (amber) ── -->
+  <rect x="384" y="154" width="582" height="96" rx="10" fill="#fffbeb" stroke="#fde68a" stroke-width="1"/>
+  <rect x="396" y="174" width="52" height="26" rx="5" fill="#d97706"/>
+  <text x="422" y="191" text-anchor="middle" fill="white" font-size="11" font-weight="700" letter-spacing="0.05em">ASK</text>
+  <!-- route -->
+  <rect x="460" y="168" width="136" height="38" rx="7" fill="#d97706"/>
+  <text x="528" y="183" text-anchor="middle" fill="white" font-size="12" font-weight="600">Clarify</text>
+  <text x="528" y="199" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9.5">up to 2 follow-up questions</text>
+  <!-- arrow back -->
+  <path d="M596 187 L620 187 L620 236 L128 236 L128 215" stroke="#d97706" stroke-width="1.5" stroke-dasharray="6,3" fill="none" marker-end="url(#aa)"/>
+  <text x="390" y="244" fill="#d97706" font-size="10" font-style="italic">↩ follow-up sent back to requester</text>
 
-  <!-- Tools -->
-  <text x="255" y="291" text-anchor="middle" fill="#94a3b8" font-size="8" font-weight="700" letter-spacing="0.1em">TOOLS</text>
-  <text x="255" y="308" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="9">search_library · run_crosstab</text>
-  <text x="255" y="323" text-anchor="middle" fill="rgba(255,255,255,0.65)" font-size="9">run_kda · escalate_to_human</text>
-
-  <!-- ── ROUTE LABEL ── -->
-  <text x="450" y="22" text-anchor="middle" fill="#94a3b8" font-size="8.5" font-style="italic">one route per request</text>
-
-  <!-- Arrows Agent → Routes -->
-  <path d="M360 155 C385 155 390 76 408 76"  stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
-  <path d="M360 165 C385 165 390 124 408 124" stroke="#6366f1" stroke-width="1.5" fill="none" marker-end="url(#a3)"/>
-  <path d="M360 175 C385 175 390 172 408 172" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
-  <path d="M360 185 C385 185 390 220 408 220" stroke="#f59e0b" stroke-width="1.5" fill="none" marker-end="url(#a4)"/>
-  <path d="M360 195 C385 195 390 268 408 268" stroke="#ef4444" stroke-width="1.5" fill="none" marker-end="url(#a5)"/>
-  <path d="M360 205 C385 205 390 316 408 316" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#a1)"/>
-
-  <!-- ── ROUTE BOXES ── -->
-  <!-- Library -->
-  <rect x="410" y="54" width="168" height="44" rx="9" fill="#0d9488"/>
-  <text x="494" y="73" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Library Answer</text>
-  <text x="494" y="89" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">search_library · read_source</text>
-
-  <!-- Analyze -->
-  <rect x="410" y="102" width="168" height="44" rx="9" fill="#6366f1"/>
-  <text x="494" y="121" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Analyze Data</text>
-  <text x="494" y="137" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">run_crosstab · run_kda</text>
-
-  <!-- Propose -->
-  <rect x="410" y="150" width="168" height="44" rx="9" fill="#0f766e"/>
-  <text x="494" y="169" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Propose New Study</text>
-  <text x="494" y="185" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">brief · method · cost estimate</text>
-
-  <!-- Clarify -->
-  <rect x="410" y="198" width="168" height="44" rx="9" fill="#d97706"/>
-  <text x="494" y="217" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Clarify</text>
-  <text x="494" y="233" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">asks up to 2 follow-up Qs</text>
-
-  <!-- Escalate -->
-  <rect x="410" y="246" width="168" height="44" rx="9" fill="#dc2626"/>
-  <text x="494" y="265" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Escalate</text>
-  <text x="494" y="281" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">hard rule triggered · human reviews</text>
-
-  <!-- Decline -->
-  <rect x="410" y="294" width="168" height="44" rx="9" fill="#64748b"/>
-  <text x="494" y="313" text-anchor="middle" fill="white" font-size="11.5" font-weight="600">Decline</text>
-  <text x="494" y="329" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">out of scope · not permitted</text>
-
-  <!-- ── CONTINUE PATH (Library + Analyze + Propose → Validation → Analyst → Reply) ── -->
-  <path d="M578 76 L608 76"  stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
-  <path d="M578 124 L608 124" stroke="#6366f1" stroke-width="1.5" fill="none" marker-end="url(#a6)"/>
-  <path d="M578 172 C600 172 600 124 608 124" stroke="#0f766e" stroke-width="1.5" fill="none" marker-end="url(#a6)"/>
-
-  <!-- Output Validation -->
-  <rect x="610" y="44" width="150" height="110" rx="10" fill="#1e293b"/>
-  <text x="685" y="65"  text-anchor="middle" fill="white" font-size="11" font-weight="700">Output Validation</text>
-  <text x="685" y="78"  text-anchor="middle" fill="#5eead4" font-size="7.5" letter-spacing="0.1em">CODE-ENFORCED</text>
-  <line x1="622" y1="84" x2="748" y2="84" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
-  <text x="685" y="99"  text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">citation in library?</text>
-  <text x="685" y="114" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">base n ≥ 50?</text>
-  <text x="685" y="129" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">sig. claim gated by p-test?</text>
-  <text x="685" y="144" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">synthetic label present?</text>
-
-  <!-- Validation → Analyst Review -->
-  <path d="M760 99 L790 99" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
-
-  <!-- Analyst Review -->
-  <rect x="792" y="74" width="140" height="50" rx="10" fill="#0d9488"/>
-  <text x="862" y="96"  text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Analyst Review</text>
-  <text x="862" y="113" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9">approves · edits · rejects</text>
-
-  <!-- Analyst → Reply -->
-  <path d="M862 124 L862 148" stroke="#0d9488" stroke-width="1.5" fill="none" marker-end="url(#a2)"/>
-
-  <!-- Reply Sent -->
-  <rect x="792" y="150" width="140" height="44" rx="10" fill="#134e4a"/>
-  <text x="862" y="170" text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Reply Sent</text>
-  <text x="862" y="186" text-anchor="middle" fill="rgba(255,255,255,0.6)" font-size="9">to requester</text>
-
-  <!-- ── STOP PATH (Escalate → Human Queue) ── -->
-  <path d="M578 268 C600 268 780 268 790 220" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#a5)"/>
-
-  <!-- Human Queue -->
-  <rect x="792" y="204" width="140" height="44" rx="10" fill="#7f1d1d"/>
-  <text x="862" y="223" text-anchor="middle" fill="white" font-size="11.5" font-weight="700">Analyst Queue</text>
-  <text x="862" y="239" text-anchor="middle" fill="rgba(255,255,255,0.75)" font-size="9">held for human review</text>
-
-  <!-- ── ASK PATH (Clarify → dashed back) ── -->
-  <path d="M578 220 L598 220 L598 345 L200 345 L200 350 L180 350" stroke="#f59e0b" stroke-width="1.4" stroke-dasharray="5,3" fill="none" marker-end="url(#a4)"/>
-  <text x="390" y="358" text-anchor="middle" fill="#f59e0b" font-size="8.5" font-style="italic">back to requester for clarification</text>
+  <!-- ── ROW 3: STOP (red) ── -->
+  <rect x="384" y="262" width="582" height="116" rx="10" fill="#fef2f2" stroke="#fecaca" stroke-width="1"/>
+  <rect x="396" y="286" width="52" height="26" rx="5" fill="#dc2626"/>
+  <text x="422" y="303" text-anchor="middle" fill="white" font-size="11" font-weight="700" letter-spacing="0.05em">STOP</text>
+  <!-- routes -->
+  <rect x="460" y="278" width="136" height="38" rx="7" fill="#dc2626"/>
+  <text x="528" y="293" text-anchor="middle" fill="white" font-size="12" font-weight="600">Escalate</text>
+  <text x="528" y="309" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9.5">hard rule triggered</text>
+  <rect x="604" y="278" width="136" height="38" rx="7" fill="#64748b"/>
+  <text x="672" y="293" text-anchor="middle" fill="white" font-size="12" font-weight="600">Decline</text>
+  <text x="672" y="309" text-anchor="middle" fill="rgba(255,255,255,0.8)" font-size="9.5">out of scope / not permitted</text>
+  <!-- arrow to queue -->
+  <path d="M740 297 L760 297" stroke="#dc2626" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+  <rect x="762" y="272" width="192" height="96" rx="8" fill="#7f1d1d"/>
+  <text x="858" y="306" text-anchor="middle" fill="white" font-size="12" font-weight="700">Analyst Queue</text>
+  <text x="858" y="324" text-anchor="middle" fill="rgba(255,255,255,0.7)" font-size="10">held for human review</text>
+  <text x="858" y="342" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9.5">no auto-response sent</text>
+  <text x="858" y="360" text-anchor="middle" fill="rgba(255,255,255,0.5)" font-size="9.5">analyst decides next step</text>
 
 </svg>
-
-</body></html>""", height=380, scrolling=False)
+</body></html>""", height=410, scrolling=False)
 
     st.markdown(("""<div class="td-page">
 
@@ -592,8 +553,9 @@ Large banks run separate research functions across marketing, product, risk, and
 
 <div class="td-sec">
 <div class="td-h2">Data sources</div>
-<p><strong>Research library ((11 cards))</strong> — summaries of published research from the Bank of Canada, FCAC, FP Canada/Leger, Financial Resilience Institute, MNP/Ipsos, J.D. Power and Payments Canada. Findings are in the team's own words; no copyrighted text is reproduced. Each card carries a URL, method note and limitations statement.</p>
-<p><strong>Brand Monitoring data</strong> — a 9,667-row <em>synthetic</em> dataset covering 8 quarterly waves (2025 Q1 – 2026 Q4), structured like a real Canadian consumer tracking survey. Generated by a reproducible script with patterns planted on purpose: a 2025 Q2 confidence dip, rising AI use among 18–34s, a one-quarter trust drop for Rideau Bank in 2026 Q2, and a small Territories sample. <strong>Not real market data.</strong> Every answer drawn from it is labelled synthetic.</p>
+<p><strong>Research library (11 cards)</strong> — summaries of published research from the Bank of Canada, FCAC, FP Canada/Leger, Financial Resilience Institute, MNP/Ipsos, J.D. Power and Payments Canada. Findings are in the team's own words; no copyrighted text is reproduced. Each card carries a URL, method note and limitations statement.</p>
+<p><strong>Brand Monitoring tracker</strong> — a 9,667-row <em>synthetic</em> dataset covering 8 quarterly waves (2025 Q1 – 2026 Q4), structured like a real Canadian consumer tracking survey with brand equity, NPS, loyalty, and financial-wellness measures. Generated by a reproducible script with patterns planted on purpose: a 2025 Q2 confidence dip, rising AI use among 18–34s, a one-quarter trust drop for Rideau Bank in 2026 Q2, and a small Territories sample. <strong>Not real market data.</strong> Every answer drawn from it is labelled synthetic.</p>
+<p><strong>Future-ready architecture.</strong> The same library slot that holds brand monitoring could hold NPS verbatims, customer experience surveys, segment studies, or any other structured dataset — a team would add a knowledge card once and every future question that touches it is answered instantly, without commissioning repeat research.</p>
 </div>
 
 <div class="td-sec">
