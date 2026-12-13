@@ -746,20 +746,19 @@ with tab_run:
     )
 
     st.markdown("""
-<div style="background:#f0fdfa;border-left:6px solid #0d9488;
-  border-radius:0 10px 10px 0;padding:22px 26px 18px;margin:24px 0 0;">
-  <div style="font-family:Georgia,'Times New Roman',serif;font-size:22px;
-    font-weight:400;color:#0d9488;margin-bottom:6px;">
+<div style="margin:32px 0 10px;">
+  <div style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,2.5vw,32px);
+    font-weight:400;color:#0d9488;line-height:1.2;margin-bottom:6px;">
     What's your research question?
   </div>
-  <div style="font-size:13px;color:#5b6670;margin-bottom:0;">
-    Ask in plain language — the agent routes, retrieves, and drafts a cited reply for analyst review.
+  <div style="font-size:13px;color:#94a3b8;">
+    Ask in plain language — routes, retrieves, and drafts a cited reply.
   </div>
 </div>
 """, unsafe_allow_html=True)
 
     requester = "Analyst"
-    request = st.text_area("What's your research question?", height=140,
+    request = st.text_area("What's your research question?", height=80,
                            placeholder="e.g. Are 18–34s more financially stressed than older Canadians, and is it growing?",
                            label_visibility="collapsed")
 
@@ -780,9 +779,11 @@ with tab_run:
         st.session_state["result"] = result
         result["timestamp"] = datetime.now().isoformat()
         st.session_state["history"] = ([result] + st.session_state["history"])[:10]
+        st.markdown("<script>setTimeout(function(){var el=document.getElementById('rd-results');if(el)el.scrollIntoView({behavior:'smooth'});},300);</script>", unsafe_allow_html=True)
 
     res = st.session_state.get("result")
     if res:
+        st.markdown("<div id='rd-results'></div>", unsafe_allow_html=True)
         fin = res["final"]
         icon, color = ROUTE_STYLE.get(fin["route"], ("•", "gray"))
 
