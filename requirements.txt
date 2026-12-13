@@ -2,5 +2,5 @@ anthropic>=0.40,<1.0
 pandas>=2.0
 numpy>=1.26
 scipy>=1.11
-streamlit==1.51.0
+streamlit>=1.40,<2.0
 tabulate>=0.9
