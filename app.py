@@ -2014,6 +2014,7 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
           <div class="sl-box-item"><span>Insights used within 12 months</span><span class="sl-box-val" style="color:#dc2626;">30–40%</span></div>
         </div>
         <div class="sl-highlight">The constraint is <strong>not capacity</strong> — the data exists. The constraint is <strong>access speed</strong>. By the time an analyst produces an answer, the stakeholder has already made the decision.</div>
+        <div class="sl-highlight" style="margin-top:10px;">Two further failure modes compound the cost. <strong>Duplicate procurement:</strong> separate teams across marketing, product, risk, and strategy commission the same study independently — a tracker wave costs $50k–$200k and no shared index stops the repeat. <strong>Gut-over-evidence:</strong> budget-constrained teams assume they can't afford a study and never discover the answer already exists in the archive.</div>
       </div>
     </div>
   </div>
@@ -2173,6 +2174,9 @@ html,body{height:100%;background:#eef3f7;font-family:-apple-system,BlinkMacSyste
         <div class="sl-box-item"><span>Monthly savings at $100/h blended rate</span><span class="sl-box-val"><span class="sl-pill pass">~$4,200</span></span></div>
         <div class="sl-box-item"><span>API + hosting cost per month</span><span class="sl-box-val">&lt; $50</span></div>
         <div class="sl-box-item"><span>Payback period</span><span class="sl-box-val"><span class="sl-pill pass">Immediate</span></span></div>
+        <div style="font-size:11px;color:#555;border-top:1px solid #e5e7eb;margin-top:8px;padding-top:8px;">
+          <strong>Larger opportunity:</strong> one avoided duplicate procurement ($50k–$200k) pays for years of agent operation. The agent eliminates duplicate commissioning across divisions and surfaces existing research before any team defaults to gut instinct.
+        </div>
       </div>
       <div class="sl-box">
         <div class="sl-box-title">Pilot success metrics · 12 weeks</div>
