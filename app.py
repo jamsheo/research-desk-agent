@@ -770,10 +770,10 @@ with tab_run:
 <div style="margin:0 0 14px;color:#64748b;font-size:13px;line-height:1.9;">
   <span style="font-weight:600;text-transform:uppercase;font-size:11px;letter-spacing:0.07em;">
     e.g.</span>
-  &nbsp; What share of Canadians are financially stressed? &nbsp;·&nbsp;
-  Which bank leads on NPS among 18–34s? &nbsp;·&nbsp;
-  Is there research on trust in AI-driven banking? &nbsp;·&nbsp;
-  Are 18–34s more financially stressed than older Canadians, and is it growing?
+  &nbsp; What does J.D. Power say about banking satisfaction in Canada? &nbsp;·&nbsp;
+  Which bank leads on NPS among 18–34s, and is the gap statistically significant? &nbsp;·&nbsp;
+  Is there research on trust in AI-driven banking features? &nbsp;·&nbsp;
+  How has Rideau Bank's brand trust score changed over the past four quarters?
 </div>
 """, unsafe_allow_html=True)
 
