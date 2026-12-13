@@ -196,7 +196,7 @@ html, body { overflow-x: hidden; }
     border-color: #12304d !important; box-shadow: 0 0 0 3px rgba(18,48,77,0.1) !important;
 }
 .stSelectbox > div > div { border: 1px solid #dde3e7 !important; border-radius: 10px !important; background: #fff !important; }
-h1, h2 { color: #14202b !important; letter-spacing: -0.02em !important; }
+h1:not(.td-title):not(.cfg-band-title), h2 { color: #14202b !important; letter-spacing: -0.02em !important; }
 h3 { color: #14202b !important; font-size: 1rem !important; }
 hr { border-color: #dde3e7 !important; }
 .stSpinner > div { border-top-color: #12304d !important; }
@@ -241,7 +241,7 @@ hr { border-color: #dde3e7 !important; }
 /* Settings */
 .cfg-band { background:#12304d;border-radius:10px;padding:18px 24px 14px;margin:12px 0 24px; }
 .cfg-band-label { font-size:11px;text-transform:uppercase;letter-spacing:0.08em;color:#cfe0ea;margin:0 0 4px; }
-.cfg-band-title { margin:0;font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(18px,2vw,24px);line-height:1.2;color:#fff !important; }
+.cfg-band-title { margin:0 !important;font-family:Georgia,'Times New Roman',serif !important;font-weight:400 !important;font-size:clamp(18px,2vw,24px) !important;line-height:1.2 !important;color:#fff !important; }
 .cfg-card { background:#fff;border:1px solid #e5e7eb;border-radius:10px;padding:20px 24px;margin-bottom:16px; }
 .cfg-card-header { display:flex;align-items:center;gap:10px;margin-bottom:10px; }
 .cfg-card-icon { width:32px;height:32px;border-radius:8px;background:#eef3f7;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0; }
