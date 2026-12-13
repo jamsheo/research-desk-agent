@@ -115,12 +115,17 @@ section[data-testid="stSidebar"] { display: none !important; }
 [data-testid="stMain"],
 [data-testid="stMainBlockContainer"],
 .main .block-container,
-.block-container { padding-top: 0 !important; }
+.block-container {
+    padding-top: 0 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+    max-width: 100% !important;
+}
 div[data-testid="stVerticalBlock"] > div:first-child { padding-top: 0 !important; }
+[role="tabpanel"] { padding: 0 2.5rem !important; }
 .rbc-topbar {
     background: #12304d; padding: 11px 32px;
-    margin-top: 0; margin-left: calc(-50vw + 50%); margin-right: calc(-50vw + 50%);
-    width: 100vw; display: flex; align-items: center; gap: 12px;
+    margin: 0; width: 100%; display: flex; align-items: center; gap: 12px;
 }
 html, body { overflow-x: hidden; }
 .rbc-logo-mark {
@@ -132,24 +137,27 @@ html, body { overflow-x: hidden; }
 .rbc-topbar-sep { width: 1px; height: 14px; background: rgba(255,255,255,0.2); display: inline-block; margin: 0 4px; }
 .rbc-topbar-sub { font-size: 13px; color: rgba(255,255,255,0.55); }
 .stTabs [data-baseweb="tab-list"],
+.stTabs [role="tablist"],
 .stTabs > div[role="tablist"] {
     background: #12304d !important; border-bottom: 1px solid rgba(255,255,255,0.08) !important;
-    gap: 2px !important; padding: 0 24px !important;
-    margin-left: calc(-50vw + 50%) !important; margin-right: calc(-50vw + 50%) !important;
-    width: 100vw !important; padding-left: 24px !important; padding-right: 24px !important;
+    gap: 2px !important; margin: 0 !important;
+    width: 100% !important; padding: 0 2rem !important;
 }
-.stTabs [data-baseweb="tab"] {
+.stTabs [data-baseweb="tab"],
+.stTabs [role="tab"] {
     background: transparent !important; color: rgba(255,255,255,0.75) !important;
     border: none !important; border-radius: 0 !important; padding: 11px 18px !important;
     font-size: 14px !important; font-weight: 500 !important; border-bottom: 2px solid transparent !important;
 }
-.stTabs [data-baseweb="tab"]:hover { color: #fff !important; background: transparent !important; }
+.stTabs [data-baseweb="tab"]:hover,
+.stTabs [role="tab"]:hover { color: #fff !important; background: transparent !important; }
 .stTabs [aria-selected="true"] {
     background: transparent !important; color: #ffffff !important;
     font-weight: 600 !important; border-bottom: 2px solid #ffffff !important;
 }
 .stTabs [data-baseweb="tab-highlight"] { display: none !important; }
-.stTabs [data-baseweb="tab"]:nth-child(2) {
+.stTabs [data-baseweb="tab"]:nth-child(2),
+.stTabs [role="tab"]:nth-child(2) {
     background: rgba(255,255,255,0.18) !important;
     color: #fff !important;
     border-radius: 5px !important;
@@ -157,10 +165,12 @@ html, body { overflow-x: hidden; }
     margin: 4px 2px !important;
     padding: 7px 16px !important;
 }
-.stTabs [data-baseweb="tab"]:nth-child(2):hover {
+.stTabs [data-baseweb="tab"]:nth-child(2):hover,
+.stTabs [role="tab"]:nth-child(2):hover {
     background: rgba(255,255,255,0.28) !important;
 }
-.stTabs [aria-selected="true"][data-baseweb="tab"]:nth-child(2) {
+.stTabs [aria-selected="true"][data-baseweb="tab"]:nth-child(2),
+.stTabs [aria-selected="true"][role="tab"]:nth-child(2) {
     background: #fff !important;
     color: #12304d !important;
     border-bottom: 2px solid transparent !important;
