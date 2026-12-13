@@ -379,7 +379,7 @@ Financial services is one of the most research-intensive industries in the world
 <div class="td-sec">
 <h2>The problem this agent solves</h2>
 <p><strong>The user is the analyst.</strong> The beneficiary is the marketer. When a marketer or strategist asks a research question, an analyst has to remember whether relevant research exists, find the right file, pull the right cut, and write up a reply — usually within hours, often after a two-day wait. Each request takes 30–90 minutes of analyst time. The agent eliminates that time, so the marketer gets an answer the same day instead of end-of-week.</p>
-<p><strong>Avoidable cost:</strong> teams commission new research on questions that existing studies already answer, because nobody has time to search the full archive. <strong>Siloed insight:</strong> a question that spans two datasets rarely gets a joined-up answer because the analyst only has time to check one source.</p>
+<p><strong>Avoidable cost — duplicate procurement:</strong> large banks run separate research functions across marketing, product, risk, and strategy — and they routinely commission the same study more than once. Because there is no shared index, a team in one division has no practical way to know whether a sister team already paid for the same answer. A tracker wave or syndicated report costs $50,000–$200,000; across a large institution this duplication happens many times per year, making the aggregate waste far larger than any single-study estimate. <strong>Gut over evidence:</strong> a subtler but equally costly pattern — teams with smaller budgets assume they cannot afford a study, default to gut instinct, and never discover that the answer already exists in the archive. The agent eliminates both failure modes: it surfaces what is already known before anyone decides whether to commission something new. <strong>Siloed insight:</strong> a question that spans two datasets rarely gets a joined-up answer because the analyst only has time to check one source.</p>
 <p>The Research Desk Agent holds the full library and the internal tracker in one place, runs the query, checks its answer against sourcing rules, and routes a draft to the analyst for approval before anything reaches the requester. <strong>The analyst stays in the loop on every output — the agent makes them 10× faster, not redundant.</strong></p>
 </div>
 
@@ -1633,13 +1633,23 @@ conditions:</p>
       short to establish the trust that would justify any unsupervised use. Auto-approve should
       not be enabled until edit rate drops below 10% and is stable over at least four weeks.</li>
 </ul>
-<p><strong>Business case:</strong> if the agent reduces analyst handling time per request from
+<p><strong>Business case — analyst time:</strong> if the agent reduces analyst handling time per request from
 60 minutes to 10 minutes (plausible given the evaluation results), and the team handles 50
 ad-hoc requests per month, that is 42 analyst-hours per month freed for higher-value work.
 At a fully-loaded analyst cost of $100/hour, the monthly savings are approximately $4,200.
 API costs at current usage (20,000 input tokens per request × 50 requests × current Claude
-Sonnet pricing) are well under $50/month. The payback period is effectively immediate if the
-library expansion is treated as an existing curatorial task rather than new engineering work.</p>
+Sonnet pricing) are well under $50/month.</p>
+<p><strong>Business case — avoided duplication and gut-driven decisions:</strong> the larger opportunity is
+systemic. Large banks run separate research functions across marketing, product, risk, and strategy,
+with no shared index of what has already been studied. Two failure modes result. First,
+<em>duplicate procurement</em>: teams independently commission the same study — a tracker wave or syndicated
+report runs $50,000–$200,000 — without knowing a sister division already paid for it.
+Across a large institution this happens many times per year; the aggregate waste is substantial.
+Second, <em>evidence bypass</em>: teams with tighter budgets assume they cannot afford a study, conclude
+no data exists, and make the decision on gut instinct — never realising the answer was already
+in the archive. The agent eliminates both failure modes by surfacing existing evidence before
+anyone writes a brief or makes a call in the dark. The payback period is effectively immediate
+on analyst time alone; on avoided duplication, a single study prevents years of operating cost.</p>
 <p><strong>Success metrics for the pilot:</strong></p>
 <ul>
   <li><em>Library hit-rate:</em> share of requests answered from the library without a new
@@ -2383,7 +2393,8 @@ with tab_canvas:
   <div class="cv-body">
     <b>Task:</b> Triage and answer ad-hoc research questions from marketing, product and strategy colleagues at a fictional Canadian retail bank.<br><br>
     <b>User:</b> Consumer insights analyst. Today: manually searches for published studies or pulls a tracker cut, writes a reply with caveats. Around 15–45 min per request.<br><br>
-    <b>Worth:</b> ~50 requests/month × 30 min avg × C$80/hr = C$24,000/year of analyst time. If the agent drafts 70% of replies, estimated saving C$12,000–16,000/year.
+    <b>Worth (analyst time):</b> ~50 requests/month × 30 min avg × C$80/hr = C$24,000/year. Agent drafting 70% → estimated saving C$12,000–16,000/year.<br><br>
+    <b>Worth (avoided duplication + gut decisions):</b> Teams across divisions commission the same study independently ($50k–$200k each) because there is no shared index. Separately, budget-constrained teams default to gut instinct, unaware existing research already answers their question. Both failure modes are systemic — the aggregate cost across a large bank is far larger than any single-study figure. One avoided duplication pays for years of agent operation.
   </div>
 </div>
 
