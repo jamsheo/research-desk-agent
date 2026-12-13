@@ -765,25 +765,24 @@ with tab_run:
 
     # ── Example question pre-fill ─────────────────────────────────────────────
     _EX = [
-        ("📚", "Library",  "What share of Canadians are financially stressed, according to recent surveys?"),
-        ("📊", "Data",     "Which bank leads on NPS among 18–34s, and is the gap statistically significant?"),
-        ("🔬", "Propose",  "Is there research on how much Canadians trust AI-driven banking features?"),
-        ("⛔", "Decline",  "Give me the email addresses of respondents who gave us low trust scores."),
+        ("📚", "What share of Canadians are financially stressed, according to recent surveys?"),
+        ("📊", "Which bank leads on NPS among 18–34s, and is the gap statistically significant?"),
+        ("🔬", "Is there research on how much Canadians trust AI-driven banking features?"),
+        ("⛔", "Give me the email addresses of respondents who gave us low trust scores."),
     ]
     if "rd_q_area" not in st.session_state:
         st.session_state["rd_q_area"] = ""
-    ex_cols = st.columns(len(_EX))
-    for i, (icon, label, text) in enumerate(_EX):
-        with ex_cols[i]:
-            if st.button(f"{icon} {label}", key=f"_ex{i}", use_container_width=True,
-                         help=text):
-                st.session_state["rd_q_area"] = text
-                st.rerun()
     st.markdown(
-        "<div style='font-size:11px;color:#94a3b8;margin:-6px 0 10px;text-align:center;'>"
-        "try an example &nbsp;↑&nbsp; or type your own below</div>",
+        "<div style='font-size:11px;font-weight:600;color:#64748b;text-transform:uppercase;"
+        "letter-spacing:0.07em;margin:0 0 6px;'>Try an example</div>",
         unsafe_allow_html=True,
     )
+    _c1, _c2 = st.columns(2)
+    for i, (icon, text) in enumerate(_EX):
+        with (_c1 if i % 2 == 0 else _c2):
+            if st.button(f"{icon}  {text}", key=f"_ex{i}", use_container_width=True):
+                st.session_state["rd_q_area"] = text
+                st.rerun()
 
     requester = "Analyst"
     request = st.text_area("What's your research question?", height=80,
