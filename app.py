@@ -2097,18 +2097,17 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
     <div class="sl-2col">
       <div class="sl-box">
         <div class="sl-box-title">Change 1 · New route added mid-build</div>
-        <div class="sl-box-item"><span>What we found</span><span class="sl-box-val" style="font-size:11px;text-align:right;max-width:160px;">Baseline conflated "no data" with "out of scope"</span></div>
-        <div class="sl-box-item"><span>What broke</span><span class="sl-box-val" style="font-size:11px;text-align:right;max-width:160px;">Research gaps routed to human queue, not a brief</span></div>
-        <div class="sl-box-item"><span>Fix</span><span class="sl-box-val"><span class="sl-pill pass">New route</span></span></div>
-        <div class="sl-hl" style="margin-top:10px;font-size:12px;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route with its own tool. The baseline never handled this correctly.</div>
+        <div class="sl-hl" style="margin-bottom:10px;">Baseline conflated "no data" with "out of scope" — research gaps went to the human queue instead of producing a brief.</div>
+        <div class="sl-box-item"><span>Fix applied</span><span class="sl-box-val"><span class="sl-pill pass">New route</span></span></div>
+        <div style="font-size:12px;color:#0f172a;margin-top:8px;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route. The baseline never handled this correctly.</div>
       </div>
       <div class="sl-box">
         <div class="sl-box-title">Change 2 · P-value enforcement moved to code</div>
-        <div class="sl-box-item"><span>What we found</span><span class="sl-box-val" style="font-size:11px;text-align:right;max-width:160px;">Agent called p=0.19 "statistically significant"</span></div>
+        <div class="sl-hl" style="margin-bottom:10px;">Agent called p=0.19 "statistically significant" — a common LLM failure. Prompt-only fix was insufficient.</div>
         <div class="sl-box-item"><span>Attempted fix</span><span class="sl-box-val"><span class="sl-pill warn">Prompt</span></span></div>
         <div class="sl-box-item"><span>Actual fix</span><span class="sl-box-val"><span class="sl-pill pass">Code</span></span></div>
-        <div class="sl-hl" style="margin-top:10px;font-size:12px;">Post-processor <strong>auto-replaces the phrase</strong>. The constraint cannot be reasoned around by the model.</div>
-        <div style="font-size:11px;color:#64748b;margin-top:10px;font-style:italic;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
+        <div style="font-size:12px;color:#0f172a;margin-top:8px;">Post-processor <strong>auto-replaces the phrase</strong>. The model cannot reason around it.</div>
+        <div style="font-size:11px;color:#94a3b8;margin-top:8px;font-style:italic;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
       </div>
     </div>
   </div>
