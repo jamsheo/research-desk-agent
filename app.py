@@ -814,54 +814,62 @@ with tab_run:
         },
     ]
 
-    def _explore_link(query: str) -> str:
-        escaped = query.replace("'", "\\'")
-        js = (
-            f"(function(){{"
-            f"var ta=window.parent.document.querySelector('.stTextArea textarea');"
-            f"if(!ta)ta=window.parent.document.querySelector('textarea');"
-            f"if(ta){{"
-            f"var nv=Object.getOwnPropertyDescriptor(window.parent.HTMLTextAreaElement.prototype,'value').set;"
-            f"nv.call(ta,'{escaped}');"
-            f"ta.dispatchEvent(new window.parent.Event('input',{{bubbles:true}}));"
-            f"ta.scrollIntoView({{behavior:'smooth',block:'center'}});"
-            f"}}}})()"
-        )
-        return (
-            f'<a href="#" onclick="{js};return false;" '
-            f'style="font-size:11px;color:#0d9488;font-weight:600;text-decoration:none;'
-            f'display:inline-flex;align-items:center;gap:3px;margin-top:6px;">'
-            f'→ Explore in agent</a>'
+    # Build cards HTML (runs in _components.html so JS onclick works)
+    _insight_cards_html = ""
+    for c in _LATEST_INSIGHTS:
+        if c.get("explore_query"):
+            eq = c["explore_query"].replace("'", "\\'")
+            explore_html = (
+                '<a href="#" onclick="'
+                '(function(){'
+                'var ta=window.parent.document.querySelector(\'textarea[aria-label]\');'
+                'if(!ta)ta=window.parent.document.querySelector(\'textarea\');'
+                'if(ta){'
+                'var nv=Object.getOwnPropertyDescriptor(window.parent.HTMLTextAreaElement.prototype,\'value\').set;'
+                f"nv.call(ta,'{eq}');"
+                'ta.dispatchEvent(new window.parent.Event(\'input\',{bubbles:true}));'
+                'ta.scrollIntoView({behavior:\'smooth\',block:\'center\'});'
+                '}'
+                '})();return false;" '
+                'style="font-size:11px;color:#0d9488;font-weight:600;text-decoration:none;'
+                'display:inline-flex;align-items:center;gap:3px;">→ Explore in agent</a>'
+            )
+        else:
+            explore_html = ""
+        _insight_cards_html += (
+            f'<div style="flex:1;min-width:200px;background:#fff;border:1px solid #d4dfe8;'
+            f'border-top:3px solid {c["tag_color"]};border-radius:10px;padding:14px 16px;'
+            f'display:flex;flex-direction:column;gap:8px;">'
+            f'<span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;'
+            f'color:{c["tag_color"]};background:{c["tag_bg"]};border-radius:4px;padding:2px 8px;width:fit-content;">'
+            f'{c["tag"]}</span>'
+            f'<div style="font-size:13px;color:#1e293b;line-height:1.55;flex:1;">{c["text"]}</div>'
+            f'<div style="font-size:11px;color:#64748b;border-top:1px solid #e8eff5;padding-top:8px;'
+            f'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">'
+            f'<span>{c["source"]} &nbsp;·&nbsp; {c["date"]}</span>'
+            f'{explore_html}'
+            f'</div></div>'
         )
 
-    _insight_cards = "".join([
-        f"""<div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;
-          border-top:3px solid {c['tag_color']};border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
-          <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;
-            color:{c['tag_color']};background:{c['tag_bg']};border-radius:4px;padding:2px 8px;width:fit-content;">{c['tag']}</span>
-          <div style="font-size:13px;color:#1e293b;line-height:1.55;flex:1;">{c['text']}</div>
-          <div style="font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">
-            <span>{c['source']} &nbsp;·&nbsp; {c['date']}</span>
-            {_explore_link(c['explore_query']) if c.get('explore_query') else ''}
+    _components.html(
+        f"""<!DOCTYPE html><html><head><style>
+        *{{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}}
+        body{{background:transparent;padding:0 0 8px;}}
+        </style></head><body>
+        <div style="background:#1e3a52;border-radius:14px;padding:18px 22px 20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+            <div>
+              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;
+                color:#5eead4;margin-bottom:3px;">Latest Insights</div>
+              <div style="font-size:13px;color:rgba(255,255,255,0.65);">What your insights team is seeing right now</div>
+            </div>
+            <div style="font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;">Updated by team · Dec 2026</div>
           </div>
-        </div>"""
-        for c in _LATEST_INSIGHTS
-    ])
-    st.markdown(
-        f"""<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px 20px;margin:0 0 24px;">
-  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-    <div>
-      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;
-        color:#0d9488;margin-bottom:3px;">Latest Insights</div>
-      <div style="font-size:13px;color:#64748b;">What your insights team is seeing right now</div>
-    </div>
-    <div style="font-size:10px;color:#94a3b8;font-style:italic;">Updated by team · Dec 2026</div>
-  </div>
-  <div style="display:flex;gap:12px;flex-wrap:wrap;">
-    {_insight_cards}
-  </div>
-</div>""",
-        unsafe_allow_html=True,
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">{_insight_cards_html}</div>
+        </div>
+        </body></html>""",
+        height=220,
+        scrolling=False,
     )
 
     st.markdown("""
