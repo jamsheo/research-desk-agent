@@ -167,6 +167,8 @@ def _data() -> pd.DataFrame:
         d = pd.read_csv(DATA)
         d["age_band"] = d.age_group.map({"18-24": "18-34", "25-34": "18-34", "35-44": "35-54",
                                          "45-54": "35-54", "55-64": "55+", "65+": "55+"})
+        # Align the bank name in the data with the brand used throughout the app
+        d["primary_bank"] = d["primary_bank"].replace("Rideau Bank", "Polar Bank")
         _DF_CACHE = d
     return _DF_CACHE
 
