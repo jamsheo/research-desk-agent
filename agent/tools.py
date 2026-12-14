@@ -30,7 +30,7 @@ OUT_DIR = ROOT / "outputs"
 MIN_BASE = 50          # below this, suppress
 DIRECTIONAL_BASE = 100  # below this, label directional
 ALPHA = 0.05
-ROUTES = ["ANSWER_FROM_LIBRARY", "ANALYZE_DATA", "CLARIFY", "ESCALATE", "DECLINE"]
+ROUTES = ["ANSWER_FROM_LIBRARY", "ANALYZE_DATA", "CLARIFY", "ESCALATE", "DECLINE", "PROPOSE_NEW_STUDY"]
 
 BINARY = [
     # MDS Salient
