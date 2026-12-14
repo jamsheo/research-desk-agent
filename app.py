@@ -2070,10 +2070,17 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
       <div class="sl-hero-chip">Sherry</div>
       <div class="sl-hero-chip">Sreekanth</div>
     </div>
-    <div style="background:#f8fafc;border-left:4px solid #0d9488;padding:12px 20px;border-radius:0 8px 8px 0;max-width:580px;margin-top:18px;">
-      <div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">The question that started this</div>
-      <div style="font-size:13.5px;color:#334155;font-style:italic;line-height:1.55;">"Do we have anything on how 18–34s feel about AI banking features? I need a stat for the brief by Thursday."</div>
-      <div style="font-size:11px;color:#94a3b8;margin-top:5px;">→ 2-day wait &nbsp;·&nbsp; 45 min analyst time &nbsp;·&nbsp; the research already existed</div>
+    <div style="display:flex;gap:10px;margin-top:18px;max-width:680px;">
+      <div style="flex:1;background:#f8fafc;border-left:4px solid #0d9488;padding:11px 16px;border-radius:0 8px 8px 0;">
+        <div style="font-size:9px;color:#0d9488;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">Lost answer</div>
+        <div style="font-size:12.5px;color:#334155;font-style:italic;line-height:1.5;">"Do we have anything on 18–34s and AI banking? I need something for the brief by Thursday."</div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:6px;">2-day wait · 45 min analyst time · the research already existed</div>
+      </div>
+      <div style="flex:1;background:#fefce8;border-left:4px solid #d97706;padding:11px 16px;border-radius:0 8px 8px 0;">
+        <div style="font-size:9px;color:#d97706;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">Duplicate study</div>
+        <div style="font-size:12.5px;color:#334155;font-style:italic;line-height:1.5;">"We need a digital adoption study — budget approved, let's go to field."</div>
+        <div style="font-size:10.5px;color:#94a3b8;margin-top:6px;">$80k commissioned · almost identical work completed the year before</div>
+      </div>
     </div>
   </div>
   <div class="sl-infobar">
