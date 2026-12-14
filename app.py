@@ -368,7 +368,8 @@ with tab_about:
   <p class="td-to">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — with a human analyst approving every output.</p>
 </div>
 
-<div style="display:flex;gap:14px;margin:20px 0 4px;flex-wrap:wrap;">
+<div style="font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#94a3b8;margin:20px 0 6px;">The problem</div>
+<div style="display:flex;gap:14px;margin:0 0 16px;flex-wrap:wrap;">
   <div class="td-stat">
     <div class="td-stat-n">$10–30M</div>
     <div class="td-stat-l">annual research spend<br>at a major Canadian bank</div>
@@ -382,8 +383,27 @@ with tab_about:
     <div class="td-stat-l">per study re-commissioned<br>when the data already exists</div>
   </div>
   <div class="td-stat">
-    <div class="td-stat-n">30–90 min</div>
-    <div class="td-stat-l">analyst time per request<br>the agent eliminates</div>
+    <div class="td-stat-n">2+ days</div>
+    <div class="td-stat-l">typical wait for a research<br>question to be answered</div>
+  </div>
+</div>
+<div style="font-size:10px;font-weight:700;letter-spacing:0.09em;text-transform:uppercase;color:#0d9488;margin:0 0 6px;">What the agent delivers</div>
+<div style="display:flex;gap:14px;margin:0 0 4px;flex-wrap:wrap;">
+  <div class="td-stat" style="border-top-color:#16a34a;">
+    <div class="td-stat-n" style="color:#16a34a;">10×</div>
+    <div class="td-stat-l">faster analyst throughput —<br>minutes, not days</div>
+  </div>
+  <div class="td-stat" style="border-top-color:#16a34a;">
+    <div class="td-stat-n" style="color:#16a34a;">$0</div>
+    <div class="td-stat-l">re-commissioning cost when<br>the answer already exists</div>
+  </div>
+  <div class="td-stat" style="border-top-color:#16a34a;">
+    <div class="td-stat-n" style="color:#16a34a;">100%</div>
+    <div class="td-stat-l">of past research searchable —<br>one question, every source</div>
+  </div>
+  <div class="td-stat" style="border-top-color:#16a34a;">
+    <div class="td-stat-n" style="color:#16a34a;">Every team</div>
+    <div class="td-stat-l">gets research access — not just<br>those with a study budget</div>
   </div>
 </div>
 
