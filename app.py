@@ -565,7 +565,7 @@ Large banks run separate research functions across marketing, product, risk, and
 <table class="td-table">
   <tr><th>Route</th><th>When it fires</th></tr>
   <tr><td>📚&nbsp; Answer from library</td><td>A published study already covers it — agent searches, reads and cites it</td></tr>
-  <tr><td>📊&nbsp; Analyze data</td><td>Needs a segment or trend cut — agent runs a crosstab, significance test, or Key Driver Analysis on the Brand Monitoring data</td></tr>
+  <tr><td>📊&nbsp; Analyze data</td><td>Needs a segment, trend or driver cut — agent runs the Brand Monitoring tracker through a three-layer framework: <strong>signal</strong> (what moved), <strong>diagnosis</strong> (Key Driver Analysis via Relative Weights Analysis to show which imagery attributes explain the change), and <strong>implication</strong> (what to watch or do next). Funnel analysis (awareness → consideration → trust) is used for competitive benchmarking.</td></tr>
   <tr><td>🔬&nbsp; Propose new study</td><td>Neither the library nor the tracker can answer it — agent drafts a research brief with objective, method, sample, timing and indicative cost</td></tr>
   <tr><td>❓&nbsp; Clarify</td><td>Too vague to act on — agent asks up to two follow-up questions</td></tr>
   <tr><td>✋&nbsp; Escalate</td><td>A stop rule was triggered (e.g. targeting vulnerable segments, spend over $25k, external use) — agent hands off to the analyst team with a summary</td></tr>

@@ -472,7 +472,7 @@ def submit_response(session: "Session", route: str, answer: str, citations: list
     if route == "ANSWER_FROM_LIBRARY" and not lib_cites:
         errors.append("ANSWER_FROM_LIBRARY needs at least one library source_id in citations.")
     if route == "ANALYZE_DATA" and not data_cites:
-        errors.append("ANALYZE_DATA needs at least one analysis_id from run_crosstab in citations.")
+        errors.append("ANALYZE_DATA needs at least one analysis_id (from run_crosstab or run_key_driver_analysis) in citations.")
     if route == "ESCALATE" and not session.tickets:
         errors.append("ESCALATE requires calling escalate_to_human first.")
     if data_cites and "synthetic" not in answer.lower():
