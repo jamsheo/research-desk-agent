@@ -771,10 +771,69 @@ with tab_run:
         unsafe_allow_html=True,
     )
 
+    # ── Latest Insights strip ─────────────────────────────────────────────────
+    # Update this list to surface new findings; each dict: tag, text, source, date
+    _LATEST_INSIGHTS = [
+        {
+            "tag": "Financial Stress",
+            "tag_color": "#dc2626",
+            "tag_bg": "#fef2f2",
+            "text": "52% of Canadians are living paycheque to paycheque — up 7 points since 2023, with the sharpest rise in the 25–44 cohort.",
+            "source": "FP Canada Financial Stress Index 2025",
+            "date": "May 2025",
+        },
+        {
+            "tag": "Brand Trust",
+            "tag_color": "#0d9488",
+            "tag_bg": "#f0fdfa",
+            "text": "Polar Bank's trust score among 18–34s increased +4pp quarter-over-quarter in Q4 2026, narrowing the gap with the top-ranked competitor to 6pp.",
+            "source": "Brand Monitoring Tracker Q4 2026",
+            "date": "Dec 2026",
+        },
+        {
+            "tag": "Digital Banking",
+            "tag_color": "#6d28d9",
+            "tag_bg": "#ede9fe",
+            "text": "Mobile app satisfaction is now the single strongest predictor of overall bank satisfaction among clients under 45 — ahead of branch access and fee fairness.",
+            "source": "J.D. Power Canadian Retail Banking Satisfaction Study 2025",
+            "date": "Sep 2025",
+        },
+        {
+            "tag": "Payments",
+            "tag_color": "#d97706",
+            "tag_bg": "#fefce8",
+            "text": "68% of Canadians used a digital payment method as their primary option in 2024, up from 54% in 2022 — real-time rail adoption is the main driver.",
+            "source": "Payments Canada Canadian Payment Methods and Trends 2024",
+            "date": "Nov 2024",
+        },
+    ]
+    _insight_cards = "".join([
+        f"""<div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;
+          border-top:3px solid {c['tag_color']};border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
+          <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;
+            color:{c['tag_color']};background:{c['tag_bg']};border-radius:4px;padding:2px 8px;width:fit-content;">{c['tag']}</span>
+          <div style="font-size:13px;color:#1e293b;line-height:1.55;flex:1;">{c['text']}</div>
+          <div style="font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:8px;">
+            {c['source']} &nbsp;·&nbsp; {c['date']}
+          </div>
+        </div>"""
+        for c in _LATEST_INSIGHTS
+    ])
+    st.markdown(
+        f"""<div style="margin:0 0 20px;">
+  <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;
+    color:#0d9488;margin-bottom:10px;">Latest Insights</div>
+  <div style="display:flex;gap:12px;flex-wrap:wrap;">
+    {_insight_cards}
+  </div>
+</div>""",
+        unsafe_allow_html=True,
+    )
+
     st.markdown("""
 <div style="background:linear-gradient(135deg,#f0fdfa 0%,#fff 100%);
   border-left:5px solid #0d9488;border-radius:0 12px 12px 0;
-  padding:20px 24px 16px;margin:24px 0 14px;">
+  padding:20px 24px 16px;margin:4px 0 14px;">
   <div style="font-family:Georgia,'Times New Roman',serif;font-size:clamp(22px,2.5vw,30px);
     font-weight:400;color:#0d9488;line-height:1.2;margin-bottom:6px;">
     What's your research question?
@@ -2005,34 +2064,34 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
   <div style="flex:1;background:#0f172a;display:flex;flex-direction:column;padding:44px 56px 20px;">
     <div class="ey" style="color:#5eead4;margin-bottom:26px;">MMA 865 · Generative AI for Business · December 2026</div>
     <div class="g" style="font-size:clamp(40px,5.5vw,66px);color:#fff;line-height:1.08;border-left:6px solid #0d9488;padding-left:24px;margin-bottom:16px;">Research Desk<br>Agent</div>
-    <div style="font-size:17px;color:rgba(255,255,255,0.56);line-height:1.72;padding-left:30px;max-width:620px;margin-bottom:32px;">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — routing each request, retrieving evidence, and staging a cited draft for analyst approval.</div>
+    <div style="font-size:17px;color:rgba(255,255,255,0.80);line-height:1.72;padding-left:30px;max-width:620px;margin-bottom:32px;">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — routing each request, retrieving evidence, and staging a cited draft for analyst approval.</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;">
       <div style="background:rgba(13,148,136,0.1);border:1px solid rgba(13,148,136,0.28);border-radius:12px;padding:20px 20px;display:flex;flex-direction:column;">
         <div class="ey" style="color:#5eead4;margin-bottom:10px;">Lost answer</div>
         <div class="g" style="font-size:17px;color:rgba(255,255,255,0.88);font-style:italic;line-height:1.6;flex:1;">"Do we have anything on 18–34s and AI banking? I need it for the brief by Thursday."</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">2-day wait · 45 min analyst time · the research already existed</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">2-day wait · 45 min analyst time · the research already existed</div>
       </div>
       <div style="background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.28);border-radius:12px;padding:20px 20px;display:flex;flex-direction:column;">
         <div class="ey" style="color:#fbbf24;margin-bottom:10px;">Duplicate study</div>
         <div class="g" style="font-size:17px;color:rgba(255,255,255,0.88);font-style:italic;line-height:1.6;flex:1;">"We need a digital adoption study — budget approved, let's go to field."</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">$80k commissioned · almost identical work existed</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">$80k commissioned · almost identical work existed</div>
       </div>
       <div style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.28);border-radius:12px;padding:20px 20px;display:flex;flex-direction:column;">
         <div class="ey" style="color:#c4b5fd;margin-bottom:10px;">Invisible demand</div>
         <div class="g" style="font-size:17px;color:rgba(255,255,255,0.88);font-style:italic;line-height:1.6;flex:1;">"We don't have a research budget for this — I'll just go with what I know."</div>
-        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">Answer existed · never searched · decision without evidence</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.55);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">Answer existed · never searched · decision without evidence</div>
       </div>
     </div>
   </div>
   <div style="background:#0a0f1e;padding:11px 56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;">
-    <div class="ey" style="color:rgba(255,255,255,0.3);">Smith School of Business · Queen's University</div>
+    <div class="ey" style="color:rgba(255,255,255,0.5);">Smith School of Business · Queen's University</div>
     <div style="display:flex;gap:7px;">
-      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Joanna</span>
-      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Jordan</span>
-      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Owais</span>
-      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Seda</span>
-      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Sherry</span>
-      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Sreekanth</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);border-radius:16px;padding:3px 13px;">Joanna</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);border-radius:16px;padding:3px 13px;">Jordan</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);border-radius:16px;padding:3px 13px;">Owais</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);border-radius:16px;padding:3px 13px;">Seda</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);border-radius:16px;padding:3px 13px;">Sherry</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.7);background:rgba(255,255,255,0.1);border-radius:16px;padding:3px 13px;">Sreekanth</span>
     </div>
   </div>
   <div class="sl-nav dark">
@@ -2049,7 +2108,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
       <div class="g" style="font-size:clamp(22px,2.8vw,30px);color:#fff;line-height:1.3;border-left:4px solid #0d9488;padding-left:16px;">The insights are there. Nobody can find them fast enough to use them.</div>
       <div style="background:rgba(220,38,38,0.1);border-left:3px solid #ef4444;border-radius:0 8px 8px 0;padding:14px 16px;">
         <div class="ey" style="color:#fca5a5;margin-bottom:7px;">The scenario</div>
-        <div style="font-size:13px;color:rgba(255,255,255,0.68);line-height:1.6;">A brand strategist needs data on AI-banking for a brief due Thursday. Two days of searching. The research existed — ingested six months ago. <strong style="color:rgba(255,255,255,0.9);">The brief goes out without it.</strong></div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.85);line-height:1.6;">A brand strategist needs data on AI-banking for a brief due Thursday. Two days of searching. The research existed — ingested six months ago. <strong style="color:#fff;">The brief goes out without it.</strong></div>
       </div>
     </div>
     <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:20px 28px;gap:14px;">
@@ -2169,17 +2228,17 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
   <div style="background:#0f172a;flex-shrink:0;padding:24px 44px;display:flex;align-items:center;gap:0;">
     <div style="flex:1;text-align:center;">
       <div class="g" style="font-size:84px;color:#0d9488;line-height:1;">96%</div>
-      <div class="ey" style="color:rgba(255,255,255,0.4);margin-top:6px;">Agent</div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.25);margin-top:3px;">27 of 28 cases</div>
+      <div class="ey" style="color:rgba(255,255,255,0.65);margin-top:6px;">Agent</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;">27 of 28 cases</div>
     </div>
     <div style="text-align:center;padding:0 32px;border-left:1px solid rgba(255,255,255,0.1);border-right:1px solid rgba(255,255,255,0.1);">
       <div class="g" style="font-size:44px;color:#0d9488;line-height:1;">+28pp</div>
-      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:5px;">gap over baseline</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:5px;">gap over baseline</div>
     </div>
     <div style="flex:1;text-align:center;">
       <div class="g" style="font-size:84px;color:#475569;line-height:1;">68%</div>
-      <div class="ey" style="color:rgba(255,255,255,0.4);margin-top:6px;">Single-prompt baseline</div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.25);margin-top:3px;">19 of 28 cases</div>
+      <div class="ey" style="color:rgba(255,255,255,0.65);margin-top:6px;">Single-prompt baseline</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;">19 of 28 cases</div>
     </div>
   </div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:14px 40px;gap:10px;overflow:auto;">
@@ -2335,7 +2394,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
   <div style="flex:1;display:flex;overflow:hidden;">
     <div style="width:42%;background:#0f172a;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
       <div class="g" style="font-size:clamp(24px,3.2vw,38px);color:#fff;line-height:1.2;border-left:5px solid #0d9488;padding-left:20px;">The agent is live.<br>Ask it a research question.</div>
-      <div style="font-size:14px;color:rgba(255,255,255,0.52);line-height:1.75;padding-left:25px;">Switch to the New Request tab and type any question about Canadian financial wellness, brand trust, or consumer behaviour. The agent routes, retrieves, and stages a cited draft in seconds.</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.78);line-height:1.75;padding-left:25px;">Switch to the New Request tab and type any question about Canadian financial wellness, brand trust, or consumer behaviour. The agent routes, retrieves, and stages a cited draft in seconds.</div>
     </div>
     <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:22px 30px;gap:10px;overflow:auto;">
       <div class="ey" style="color:#94a3b8;">Try these questions</div>
@@ -2354,7 +2413,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
     </div>
   </div>
   <div style="background:#0a0f1e;padding:11px 36px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;">
-    <div class="ey" style="color:rgba(255,255,255,0.3);">Smith School of Business · Queen's University · MMA 865</div>
+    <div class="ey" style="color:rgba(255,255,255,0.5);">Smith School of Business · Queen's University · MMA 865</div>
   </div>
   <div class="sl-nav dark">
     <button class="nav-btn nb-dark" onclick="go(-1)">← Back</button>
