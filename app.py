@@ -820,9 +820,15 @@ with tab_run:
         for c in _LATEST_INSIGHTS
     ])
     st.markdown(
-        f"""<div style="margin:0 0 20px;">
-  <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.1em;font-weight:700;
-    color:#0d9488;margin-bottom:10px;">Latest Insights</div>
+        f"""<div style="background:#0f172a;border-radius:14px;padding:20px 24px 22px;margin:0 0 24px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
+    <div>
+      <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;
+        color:#5eead4;margin-bottom:3px;">Latest Insights</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.55);">What your insights team is seeing right now</div>
+    </div>
+    <div style="font-size:10px;color:rgba(255,255,255,0.3);font-style:italic;">Updated by team · Dec 2026</div>
+  </div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;">
     {_insight_cards}
   </div>
