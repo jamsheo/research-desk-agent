@@ -2153,10 +2153,10 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
           <div style="font-family:Georgia;font-size:68px;color:#0d9488;line-height:1;font-weight:400;">96%</div>
           <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Agent</div>
         </div>
-        <div style="font-family:Georgia;font-size:34px;color:#475569;line-height:1;">vs</div>
+        <div style="font-family:Georgia;font-size:34px;color:#64748b;line-height:1;">vs</div>
         <div style="text-align:center;">
-          <div style="font-family:Georgia;font-size:68px;color:#475569;line-height:1;font-weight:400;">68%</div>
-          <div style="font-size:11.5px;color:rgba(255,255,255,0.35);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Baseline GPT-4o</div>
+          <div style="font-family:Georgia;font-size:68px;color:#94a3b8;line-height:1;font-weight:400;">68%</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Baseline GPT-4o</div>
         </div>
         <div style="background:rgba(13,148,136,0.15);border-radius:8px;padding:12px 18px;text-align:center;border:1px solid rgba(13,148,136,0.3);">
           <div style="font-family:Georgia;font-size:34px;color:#0d9488;line-height:1;font-weight:400;">+28pp</div>
@@ -2197,19 +2197,44 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   <div class="sl-body">
     <div class="sl-title">Two design changes discovered through evaluation — before any agent code existed.</div>
     <div class="sl-2col">
-      <div class="sl-box">
-        <div class="sl-box-title">Change 1 · New route added mid-build</div>
-        <div class="sl-hl" style="margin-bottom:10px;">Baseline conflated "no data" with "out of scope" — research gaps went to the human queue instead of producing a brief.</div>
-        <div class="sl-box-item"><span>Fix applied</span><span class="sl-box-val"><span class="sl-pill pass">New route</span></span></div>
-        <div style="font-size:12px;color:#0f172a;margin-top:8px;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route. The baseline never handled this correctly.</div>
+      <!-- Change 1 -->
+      <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+        <div style="background:#0f172a;padding:14px 20px;display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;font-family:Georgia;font-size:20px;color:#fff;flex-shrink:0;">1</div>
+          <div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3;">New route added mid-build</div>
+        </div>
+        <div style="padding:14px 18px;background:#fff;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:#fef2f2;border-radius:7px;padding:10px 13px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#dc2626;margin-bottom:5px;">Before</div>
+              <div style="font-size:13px;color:#334155;line-height:1.5;">Baseline conflated "no data" with "out of scope" — research gaps routed to the human queue</div>
+            </div>
+            <div style="flex:1;background:#f0fdf4;border-radius:7px;padding:10px 13px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#16a34a;margin-bottom:5px;">After</div>
+              <div style="font-size:13px;color:#334155;line-height:1.5;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route — returns a scoped research brief instead</div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="sl-box">
-        <div class="sl-box-title">Change 2 · P-value enforcement moved to code</div>
-        <div class="sl-hl" style="margin-bottom:10px;">Agent called p=0.19 "statistically significant" — a common LLM failure. Prompt-only fix was insufficient.</div>
-        <div class="sl-box-item"><span>Attempted fix</span><span class="sl-box-val"><span class="sl-pill warn">Prompt</span></span></div>
-        <div class="sl-box-item"><span>Actual fix</span><span class="sl-box-val"><span class="sl-pill pass">Code</span></span></div>
-        <div style="font-size:12px;color:#0f172a;margin-top:8px;">Post-processor <strong>auto-replaces the phrase</strong>. The model cannot reason around it.</div>
-        <div style="font-size:11px;color:#94a3b8;margin-top:8px;font-style:italic;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
+      <!-- Change 2 -->
+      <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
+        <div style="background:#0f172a;padding:14px 20px;display:flex;align-items:center;gap:12px;">
+          <div style="width:36px;height:36px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;font-family:Georgia;font-size:20px;color:#fff;flex-shrink:0;">2</div>
+          <div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3;">P-value enforcement moved to code</div>
+        </div>
+        <div style="padding:14px 18px;background:#fff;display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:10px;">
+            <div style="flex:1;background:#fef2f2;border-radius:7px;padding:10px 13px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#dc2626;margin-bottom:5px;">Before</div>
+              <div style="font-size:13px;color:#334155;line-height:1.5;">Agent called p=0.19 "statistically significant" — a classic LLM failure, prompt-only fix did not hold</div>
+            </div>
+            <div style="flex:1;background:#f0fdf4;border-radius:7px;padding:10px 13px;">
+              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#16a34a;margin-bottom:5px;">After</div>
+              <div style="font-size:13px;color:#334155;line-height:1.5;">Post-processor <strong>auto-replaces the phrase</strong>. The model cannot reason around code.</div>
+            </div>
+          </div>
+          <div style="font-size:11.5px;color:#64748b;font-style:italic;border-top:1px solid #f1f5f9;padding-top:10px;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
+        </div>
       </div>
     </div>
   </div>
