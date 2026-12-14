@@ -419,11 +419,11 @@ Large banks run separate research functions across marketing, product, risk, and
      style="width:100%;max-width:980px;display:block;border-radius:14px;"
      font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
   <defs>
-    <marker id="ah" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#94a3b8"/></marker>
-    <marker id="at" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#0d9488"/></marker>
-    <marker id="aa" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#f59e0b"/></marker>
-    <marker id="ar" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="#dc2626"/></marker>
-    <marker id="av" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0,8 3,0 6" fill="white"/></marker>
+    <marker id="ah" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,10 3.5,0 7" fill="#94a3b8"/></marker>
+    <marker id="at" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,10 3.5,0 7" fill="#0d9488"/></marker>
+    <marker id="aa" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,10 3.5,0 7" fill="#f59e0b"/></marker>
+    <marker id="ar" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,10 3.5,0 7" fill="#dc2626"/></marker>
+    <marker id="av" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,10 3.5,0 7" fill="white"/></marker>
   </defs>
 
   <!-- Background -->
@@ -468,14 +468,14 @@ Large banks run separate research functions across marketing, product, risk, and
   <text x="178" y="296" fill="rgba(255,255,255,0.55)" font-size="10">search · analyze · escalate</text>
 
   <!-- Loop arc (right side of box, ACT back to OBSERVE) -->
-  <path d="M338 272 C352 272 352 96 338 96" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,3" fill="none" marker-end="url(#at)"/>
+  <path d="M338 272 C364 272 364 96 338 96" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,3" fill="none" marker-end="url(#at)"/>
 
   <!-- Arrow Agent → Outcomes: horizontal to vertical splitter, then branch into each row -->
-  <path d="M358 195 L372 195" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
-  <line x1="372" y1="77" x2="372" y2="297" stroke="#94a3b8" stroke-width="1.5"/>
-  <path d="M372 77 L384 77" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-  <path d="M372 202 L384 202" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
-  <path d="M372 297 L384 297" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+  <path d="M358 195 L370 195" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <line x1="370" y1="77" x2="370" y2="297" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M370 77 L383 77" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+  <path d="M370 202 L383 202" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+  <path d="M370 297 L383 297" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
 
   <!-- ══ OUTCOME ROWS ══ -->
 
