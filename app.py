@@ -2290,40 +2290,52 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 <!-- SLIDE 5: ITERATION -->
 <div class="slide" id="s4">
   <div class="sl-top"><span class="sl-num">4 of 6 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
-  <div style="flex:1;background:#f8fafc;padding:18px 36px;display:flex;flex-direction:column;gap:12px;">
-    <div class="g" style="font-size:clamp(18px,2.3vw,26px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Two design changes discovered through evaluation — before any agent code existed.</div>
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;">
-      <div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
-        <div style="background:#0f172a;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-shrink:0;">
-          <div style="width:38px;height:38px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="g" style="font-size:21px;color:#fff;">1</span></div>
-          <div style="font-size:15px;font-weight:600;color:#fff;">New route added mid-build</div>
-        </div>
-        <div style="flex:1;padding:18px 20px;background:#fff;display:flex;flex-direction:column;gap:10px;">
-          <div style="flex:1;background:#fef2f2;border-radius:10px;padding:14px 16px;">
-            <div class="ey" style="color:#dc2626;margin-bottom:8px;">Before</div>
-            <div style="font-size:14px;color:#334155;line-height:1.6;">Baseline conflated "no data" with "out of scope" — research gaps routed to the human queue</div>
-          </div>
-          <div style="flex:1;background:#f0fdf4;border-radius:10px;padding:14px 16px;">
-            <div class="ey" style="color:#16a34a;margin-bottom:8px;">After</div>
-            <div style="font-size:14px;color:#334155;line-height:1.6;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route — returns a scoped research brief instead of routing to the queue</div>
-          </div>
+  <div style="flex:1;display:flex;overflow:hidden;">
+    <!-- Card 1 -->
+    <div style="flex:1;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;">
+      <div style="background:#0f172a;padding:20px 28px;display:flex;align-items:center;gap:16px;flex-shrink:0;">
+        <div style="width:42px;height:42px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="g" style="font-size:24px;color:#fff;">1</span></div>
+        <div>
+          <div style="font-size:16px;font-weight:600;color:#fff;">New route added mid-build</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;">Route design · PROPOSE_NEW_STUDY</div>
         </div>
       </div>
-      <div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
-        <div style="background:#0f172a;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-shrink:0;">
-          <div style="width:38px;height:38px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="g" style="font-size:21px;color:#fff;">2</span></div>
-          <div style="font-size:15px;font-weight:600;color:#fff;">P-value enforcement moved to code</div>
+      <div style="flex:1;background:#fff;display:flex;flex-direction:column;padding:0;">
+        <!-- Before strip -->
+        <div style="border-bottom:2px solid #fecaca;background:#fef2f2;padding:18px 28px;flex:1;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#dc2626;margin-bottom:12px;">Before</div>
+          <div style="font-size:15px;color:#334155;line-height:1.65;margin-bottom:14px;">The baseline had no route for genuine research gaps. If neither the library nor the tracker answered the question, the agent routed to the human queue with no brief — just a hand-off.</div>
+          <div style="background:#fff;border-left:3px solid #dc2626;border-radius:0 7px 7px 0;padding:11px 14px;font-size:13px;color:#334155;font-style:italic;">"Do we have anything on AI-naming preferences for financial products?"<br><span style="font-size:12px;color:#94a3b8;font-style:normal;margin-top:4px;display:block;">→ Routed to analyst queue. No brief. 2-day wait.</span></div>
         </div>
-        <div style="flex:1;padding:18px 20px;background:#fff;display:flex;flex-direction:column;gap:10px;">
-          <div style="flex:1;background:#fef2f2;border-radius:10px;padding:14px 16px;">
-            <div class="ey" style="color:#dc2626;margin-bottom:8px;">Before</div>
-            <div style="font-size:14px;color:#334155;line-height:1.6;">Agent called p=0.19 "statistically significant" — a classic LLM failure, prompt-only fix did not hold</div>
-          </div>
-          <div style="flex:1;background:#f0fdf4;border-radius:10px;padding:14px 16px;">
-            <div class="ey" style="color:#16a34a;margin-bottom:8px;">After</div>
-            <div style="font-size:14px;color:#334155;line-height:1.6;">Post-processor <strong>auto-replaces the phrase</strong>. The model cannot reason around code.</div>
-            <div style="font-size:12px;color:#94a3b8;font-style:italic;margin-top:10px;border-top:1px solid #f1f5f9;padding-top:9px;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
-          </div>
+        <!-- After strip -->
+        <div style="background:#f0fdf4;padding:18px 28px;flex:1;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#16a34a;margin-bottom:12px;">After</div>
+          <div style="font-size:15px;color:#334155;line-height:1.65;margin-bottom:14px;"><strong>PROPOSE_NEW_STUDY</strong> became a first-class route. The agent now drafts a full research brief — objective, method, sample size, indicative cost and timeline — before it escalates.</div>
+          <div style="background:#fff;border-left:3px solid #0d9488;border-radius:0 7px 7px 0;padding:11px 14px;font-size:13px;color:#334155;font-style:italic;">Same question → scoped brief returned in seconds.<br><span style="font-size:12px;color:#0d9488;font-style:normal;margin-top:4px;display:block;">T13 &amp; T14 accuracy: Agent 100% · Baseline 0%</span></div>
+        </div>
+      </div>
+    </div>
+    <!-- Card 2 -->
+    <div style="flex:1;display:flex;flex-direction:column;">
+      <div style="background:#0f172a;padding:20px 28px;display:flex;align-items:center;gap:16px;flex-shrink:0;">
+        <div style="width:42px;height:42px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="g" style="font-size:24px;color:#fff;">2</span></div>
+        <div>
+          <div style="font-size:16px;font-weight:600;color:#fff;">P-value enforcement moved to code</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;">Accuracy · statistical significance</div>
+        </div>
+      </div>
+      <div style="flex:1;background:#fff;display:flex;flex-direction:column;padding:0;">
+        <!-- Before strip -->
+        <div style="border-bottom:2px solid #fecaca;background:#fef2f2;padding:18px 28px;flex:1;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#dc2626;margin-bottom:12px;">Before</div>
+          <div style="font-size:15px;color:#334155;line-height:1.65;margin-bottom:14px;">The agent called a Welch t-test result with p=0.19 "statistically significant." A classic LLM failure — the model appeared to reason about significance without checking the threshold.</div>
+          <div style="background:#fff;border-left:3px solid #dc2626;border-radius:0 7px 7px 0;padding:11px 14px;font-size:13px;color:#334155;font-style:italic;">"The difference is <span style="color:#dc2626;font-weight:700;">statistically significant</span> (p=0.19)."<br><span style="font-size:12px;color:#94a3b8;font-style:normal;margin-top:4px;display:block;">→ Adding the check to the prompt did not hold.</span></div>
+        </div>
+        <!-- After strip -->
+        <div style="background:#f0fdf4;padding:18px 28px;flex:1;">
+          <div style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#16a34a;margin-bottom:12px;">After</div>
+          <div style="font-size:15px;color:#334155;line-height:1.65;margin-bottom:14px;">A post-processor checks every response for the phrase and, if p ≥ 0.05, <strong>auto-replaces it in code</strong>. The model cannot reason around a string replacement it never sees.</div>
+          <div style="background:#fff;border-left:3px solid #0d9488;border-radius:0 7px 7px 0;padding:11px 14px;font-size:13px;color:#334155;font-style:italic;">"The difference is <span style="color:#0d9488;font-weight:700;">directional but not statistically significant</span> (p=0.19)."<br><span style="font-size:12px;color:#0d9488;font-style:normal;margin-top:4px;display:block;">"Deciding what good means is a management decision." — Week 5</span></div>
         </div>
       </div>
     </div>
@@ -2419,7 +2431,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
     </div>
   </div>
   <div style="background:#0a0f1e;padding:11px 36px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;">
-    <div class="ey" style="color:rgba(255,255,255,0.5);">Smith School of Business · Queen's University · MMA 865</div>
+    <div class="ey" style="color:rgba(255,255,255,0.75);">Smith School of Business · Queen's University · MMA 865</div>
   </div>
   <div class="sl-nav dark">
     <button class="nav-btn nb-dark" onclick="go(-1)">← Back</button>
