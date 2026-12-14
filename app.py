@@ -434,6 +434,15 @@ Large banks run separate research functions across marketing, product, risk, and
         "color:#5b6670;margin:8px 0 6px;'>How the agent handles a request</p>",
         unsafe_allow_html=True,
     )
+    _components.html("""<!DOCTYPE html><html><head><style>body{margin:0;padding:0;background:transparent;overflow:hidden;}</style></head><body>
+<svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg"
+     style="width:100%;max-width:980px;display:block;border-radius:16px;"
+     font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
+  <defs>
+    <marker id="ah" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,12 4.5,0 9" fill="#64748b"/></marker>
+    <marker id="at" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,12 4.5,0 9" fill="#0d9488"/></marker>
+    <marker id="aa" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,12 4.5,0 9" fill="#d97706"/></marker>
+    <marker id="ar" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,12 4.5,0 9" fill="#dc2626"/></marker>
     <marker id="av" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,10 4,0 8" fill="rgba(255,255,255,0.5)"/></marker>
   </defs>
 
