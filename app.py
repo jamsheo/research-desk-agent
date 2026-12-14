@@ -2067,6 +2067,11 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
       <div class="sl-hero-chip">Sherry</div>
       <div class="sl-hero-chip">Sreekanth</div>
     </div>
+    <div style="background:#f8fafc;border-left:4px solid #0d9488;padding:12px 20px;border-radius:0 8px 8px 0;max-width:580px;margin-top:18px;">
+      <div style="font-size:10px;color:#94a3b8;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">The question that started this</div>
+      <div style="font-size:13.5px;color:#334155;font-style:italic;line-height:1.55;">"Do we have anything on how 18–34s feel about AI banking features? I need a stat for the brief by Thursday."</div>
+      <div style="font-size:11px;color:#94a3b8;margin-top:5px;">→ 2-day wait &nbsp;·&nbsp; 45 min analyst time &nbsp;·&nbsp; the research already existed</div>
+    </div>
   </div>
   <div class="sl-infobar">
     <div class="sl-infobar-left">
@@ -2085,6 +2090,9 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   <div class="sl-top"><span class="sl-num">1 of 6 · The problem</span><span class="sl-tag">Context</span></div>
   <div class="sl-body">
     <div class="sl-title">The insights are there. Nobody can find them fast enough to use them.</div>
+    <div style="background:#fef2f2;border-left:4px solid #dc2626;padding:10px 16px;border-radius:0 7px 7px 0;font-size:13px;color:#334155;line-height:1.5;">
+      <span style="font-weight:700;color:#dc2626;">The scenario:</span> A brand strategist needs data on AI-banking attitudes for a brief due Thursday. The analyst searches shared drives for two days. The research already existed — a J.D. Power study ingested six months ago. <strong>The brief goes out without it.</strong>
+    </div>
     <div class="sl-cards" style="grid-template-columns:repeat(3,1fr);">
       <div class="sl-card"><div class="sl-card-n">$10–30M</div><div class="sl-card-l">spent annually on research</div><div class="sl-card-sub">per major Canadian retail bank</div></div>
       <div class="sl-card"><div class="sl-card-n">60–70%</div><div class="sl-card-l">goes unused within 12 months</div><div class="sl-card-sub">not because it's bad — because it can't be found</div></div>
@@ -2139,10 +2147,26 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   <div class="sl-top"><span class="sl-num">3 of 6 · The evaluation</span><span class="sl-tag">Results</span></div>
   <div class="sl-body">
     <div class="sl-title">28 test cases. Written before the agent was built. Run blind.</div>
-    <div class="sl-cards">
-      <div class="sl-card"><div class="sl-card-n">96%</div><div class="sl-card-l">Route accuracy — agent</div><div class="sl-card-sub">vs. 68% baseline · +28 pp</div></div>
-      <div class="sl-card"><div class="sl-card-n">100%</div><div class="sl-card-l">Stop-or-ask compliance</div><div class="sl-card-sub">Every hard rule caught</div></div>
-      <div class="sl-card"><div class="sl-card-n">100%</div><div class="sl-card-l">Corner &amp; must-stop cases</div><div class="sl-card-sub">vs. 50% baseline on data corners</div></div>
+    <div style="display:flex;gap:14px;align-items:stretch;">
+      <div style="flex:2;background:#0f172a;border-radius:10px;padding:18px 28px;display:flex;gap:28px;align-items:center;justify-content:center;">
+        <div style="text-align:center;">
+          <div style="font-family:Georgia;font-size:68px;color:#0d9488;line-height:1;font-weight:400;">96%</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Agent</div>
+        </div>
+        <div style="font-family:Georgia;font-size:34px;color:#475569;line-height:1;">vs</div>
+        <div style="text-align:center;">
+          <div style="font-family:Georgia;font-size:68px;color:#475569;line-height:1;font-weight:400;">68%</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,0.35);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Baseline GPT-4o</div>
+        </div>
+        <div style="background:rgba(13,148,136,0.15);border-radius:8px;padding:12px 18px;text-align:center;border:1px solid rgba(13,148,136,0.3);">
+          <div style="font-family:Georgia;font-size:34px;color:#0d9488;line-height:1;font-weight:400;">+28pp</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">improvement</div>
+        </div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;gap:9px;">
+        <div class="sl-card" style="flex:1;padding:12px 16px;"><div class="sl-card-n" style="font-size:28px;">100%</div><div class="sl-card-l">Stop &amp; must-stop compliance</div><div class="sl-card-sub">Every hard rule caught</div></div>
+        <div class="sl-card" style="flex:1;padding:12px 16px;"><div class="sl-card-n" style="font-size:28px;">100%</div><div class="sl-card-l">Corner cases</div><div class="sl-card-sub">vs. 50% baseline</div></div>
+      </div>
     </div>
     <div class="sl-2col">
       <div class="sl-box">
@@ -2235,6 +2259,10 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
         <div class="sl-box-item"><span>Hard-rule compliance</span><span class="sl-box-val">100%</span></div>
         <div class="sl-box-item"><span>Stakeholder wait time</span><span class="sl-box-val">&lt; 4 h</span></div>
       </div>
+    </div>
+    <div style="background:#0f172a;border-radius:10px;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
+      <div style="font-family:Georgia;font-size:19px;color:#fff;line-height:1.3;flex:1;">What we're asking: a 12-week supervised pilot with mandatory analyst review on every output.</div>
+      <div style="background:#0d9488;border-radius:7px;padding:8px 20px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;">One avoided study = years of operation</div>
     </div>
   </div>
   <div class="sl-nav">
