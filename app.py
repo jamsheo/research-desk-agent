@@ -772,7 +772,9 @@ with tab_run:
     )
 
     # ── Latest Insights strip ─────────────────────────────────────────────────
-    # Update this list to surface new findings; each dict: tag, text, source, date
+    # Update this list to surface new findings.
+    # explore_query: set a string to add an "Explore in agent" link (tracker/internal data only);
+    #                leave as None for syndicated research.
     _LATEST_INSIGHTS = [
         {
             "tag": "Financial Stress",
@@ -781,6 +783,7 @@ with tab_run:
             "text": "52% of Canadians are living paycheque to paycheque — up 7 points since 2023, with the sharpest rise in the 25–44 cohort.",
             "source": "FP Canada Financial Stress Index 2025",
             "date": "May 2025",
+            "explore_query": None,
         },
         {
             "tag": "Brand Trust",
@@ -789,6 +792,7 @@ with tab_run:
             "text": "Polar Bank's trust score among 18–34s increased +4pp quarter-over-quarter in Q4 2026, narrowing the gap with the top-ranked competitor to 6pp.",
             "source": "Brand Monitoring Tracker Q4 2026",
             "date": "Dec 2026",
+            "explore_query": "Show me Polar Bank brand trust scores by age segment and how they have trended over the past four quarters",
         },
         {
             "tag": "Digital Banking",
@@ -797,6 +801,7 @@ with tab_run:
             "text": "Mobile app satisfaction is now the single strongest predictor of overall bank satisfaction among clients under 45 — ahead of branch access and fee fairness.",
             "source": "J.D. Power Canadian Retail Banking Satisfaction Study 2025",
             "date": "Sep 2025",
+            "explore_query": None,
         },
         {
             "tag": "Payments",
@@ -805,29 +810,52 @@ with tab_run:
             "text": "68% of Canadians used a digital payment method as their primary option in 2024, up from 54% in 2022 — real-time rail adoption is the main driver.",
             "source": "Payments Canada Canadian Payment Methods and Trends 2024",
             "date": "Nov 2024",
+            "explore_query": None,
         },
     ]
+
+    def _explore_link(query: str) -> str:
+        escaped = query.replace("'", "\\'")
+        js = (
+            f"(function(){{"
+            f"var ta=window.parent.document.querySelector('.stTextArea textarea');"
+            f"if(!ta)ta=window.parent.document.querySelector('textarea');"
+            f"if(ta){{"
+            f"var nv=Object.getOwnPropertyDescriptor(window.parent.HTMLTextAreaElement.prototype,'value').set;"
+            f"nv.call(ta,'{escaped}');"
+            f"ta.dispatchEvent(new window.parent.Event('input',{{bubbles:true}}));"
+            f"ta.scrollIntoView({{behavior:'smooth',block:'center'}});"
+            f"}}}})()"
+        )
+        return (
+            f'<a href="#" onclick="{js};return false;" '
+            f'style="font-size:11px;color:#0d9488;font-weight:600;text-decoration:none;'
+            f'display:inline-flex;align-items:center;gap:3px;margin-top:6px;">'
+            f'→ Explore in agent</a>'
+        )
+
     _insight_cards = "".join([
         f"""<div style="flex:1;min-width:200px;background:#fff;border:1px solid #e2e8f0;
           border-top:3px solid {c['tag_color']};border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:8px;">
           <span style="font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.09em;
             color:{c['tag_color']};background:{c['tag_bg']};border-radius:4px;padding:2px 8px;width:fit-content;">{c['tag']}</span>
           <div style="font-size:13px;color:#1e293b;line-height:1.55;flex:1;">{c['text']}</div>
-          <div style="font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:8px;">
-            {c['source']} &nbsp;·&nbsp; {c['date']}
+          <div style="font-size:11px;color:#94a3b8;border-top:1px solid #f1f5f9;padding-top:8px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">
+            <span>{c['source']} &nbsp;·&nbsp; {c['date']}</span>
+            {_explore_link(c['explore_query']) if c.get('explore_query') else ''}
           </div>
         </div>"""
         for c in _LATEST_INSIGHTS
     ])
     st.markdown(
-        f"""<div style="background:#0f172a;border-radius:14px;padding:20px 24px 22px;margin:0 0 24px;">
+        f"""<div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:14px;padding:18px 22px 20px;margin:0 0 24px;">
   <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
     <div>
       <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;
-        color:#5eead4;margin-bottom:3px;">Latest Insights</div>
-      <div style="font-size:13px;color:rgba(255,255,255,0.55);">What your insights team is seeing right now</div>
+        color:#0d9488;margin-bottom:3px;">Latest Insights</div>
+      <div style="font-size:13px;color:#64748b;">What your insights team is seeing right now</div>
     </div>
-    <div style="font-size:10px;color:rgba(255,255,255,0.3);font-style:italic;">Updated by team · Dec 2026</div>
+    <div style="font-size:10px;color:#94a3b8;font-style:italic;">Updated by team · Dec 2026</div>
   </div>
   <div style="display:flex;gap:12px;flex-wrap:wrap;">
     {_insight_cards}
