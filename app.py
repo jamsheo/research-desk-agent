@@ -439,8 +439,9 @@ Large banks run separate research functions across marketing, product, risk, and
   <!-- ══ AGENT LOOP BOX ══ -->
   <rect x="150" y="12" width="208" height="366" rx="13" fill="#1e293b"/>
   <!-- Header -->
-  <text x="254" y="40" text-anchor="middle" fill="white" font-size="15" font-weight="700">Claude Agent</text>
-  <line x1="166" y1="52" x2="342" y2="52" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
+  <text x="254" y="37" text-anchor="middle" fill="white" font-size="15" font-weight="700">Claude Agent</text>
+  <text x="254" y="50" text-anchor="middle" fill="#5eead4" font-size="9" font-style="italic">loops until ready</text>
+  <line x1="166" y1="57" x2="342" y2="57" stroke="rgba(255,255,255,0.1)" stroke-width="1"/>
 
   <!-- Step 1: OBSERVE -->
   <rect x="166" y="62" width="172" height="68" rx="8" fill="rgba(255,255,255,0.07)"/>
@@ -467,13 +468,14 @@ Large banks run separate research functions across marketing, product, risk, and
   <text x="178" y="296" fill="rgba(255,255,255,0.55)" font-size="10">search · analyze · escalate</text>
 
   <!-- Loop arc (right side of box, ACT back to OBSERVE) -->
-  <path d="M338 272 C360 272 360 96 338 96" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,3" fill="none" marker-end="url(#at)"/>
-  <text x="368" y="175" fill="#0d9488" font-size="10" font-weight="600" text-anchor="middle">repeats</text>
-  <text x="368" y="189" fill="#0d9488" font-size="10" font-weight="600" text-anchor="middle">until</text>
-  <text x="368" y="203" fill="#0d9488" font-size="10" font-weight="600" text-anchor="middle">ready</text>
+  <path d="M338 272 C352 272 352 96 338 96" stroke="#0d9488" stroke-width="2" stroke-dasharray="6,3" fill="none" marker-end="url(#at)"/>
 
-  <!-- Arrow Agent → Outcomes (exits right at y=195) -->
-  <path d="M358 195 L382 195" stroke="#94a3b8" stroke-width="2" fill="none" marker-end="url(#ah)"/>
+  <!-- Arrow Agent → Outcomes: horizontal to vertical splitter, then branch into each row -->
+  <path d="M358 195 L372 195" stroke="#94a3b8" stroke-width="1.5" fill="none"/>
+  <line x1="372" y1="77" x2="372" y2="297" stroke="#94a3b8" stroke-width="1.5"/>
+  <path d="M372 77 L384 77" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+  <path d="M372 202 L384 202" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
+  <path d="M372 297 L384 297" stroke="#94a3b8" stroke-width="1.5" fill="none" marker-end="url(#ah)"/>
 
   <!-- ══ OUTCOME ROWS ══ -->
 
@@ -1233,6 +1235,12 @@ with tab_review:
     st.markdown("<br>", unsafe_allow_html=True)
     st.subheader("⚠️ Analyst Queue")
 
+    # Session state for claim / resolve workflow
+    if "aq_claimed" not in st.session_state:
+        st.session_state["aq_claimed"] = {}   # tid → {"analyst": str, "ts": str}
+    if "aq_resolved" not in st.session_state:
+        st.session_state["aq_resolved"] = set()
+
     # ── Flagged section ───────────────────────────────────────────────────────
     q = OUT_DIR / "review_queue.jsonl"
     tickets = []
@@ -1240,32 +1248,90 @@ with tab_review:
         tickets = [json.loads(l) for l in q.read_text(encoding="utf-8").splitlines() if l.strip()]
 
     if tickets:
-        st.markdown("""
+        open_count = sum(1 for t in tickets if str(t.get("ticket_id","")) not in st.session_state["aq_resolved"])
+        st.markdown(f"""
 <div style="background:#fff5f5;border-left:4px solid #c0392b;padding:12px 16px;
      border-radius:2px;margin-bottom:16px;font-size:0.88rem;color:#555B61;">
-  <strong style="color:#c0392b;">⚠️ Flagged — needs a human call before anything is sent.</strong><br>
+  <strong style="color:#c0392b;">⚠️ {open_count} open ticket{"s" if open_count != 1 else ""} — needs a human call before anything is sent.</strong><br>
   These requests triggered a hard rule and were stopped automatically.
-  Review each one and decide whether to approve, redirect, or decline.
+  Claim a ticket to own it, then reply to the requester or decline.
 </div>""", unsafe_allow_html=True)
         for t in reversed(tickets):
-            _cat     = str(t.get("category", "")).replace("_", " ").title()
-            _reason  = str(t.get("reason", ""))
-            _request = str(t.get("request", ""))
-            _requester = str(t.get("requester", ""))
-            _created = str(t.get("created", ""))[:16].replace("T", " ")
-            _tid     = str(t.get("ticket_id", ""))
+            _tid       = str(t.get("ticket_id", ""))
+            _cat       = str(t.get("category", "")).replace("_", " ").title()
+            _reason    = str(t.get("reason", ""))
+            _summary   = str(t.get("summary", ""))
+            _request   = str(t.get("request", ""))
+            _requester = str(t.get("requester", "Unknown"))
+            _created   = str(t.get("created", ""))[:16].replace("T", " ")
+
+            _resolved = _tid in st.session_state["aq_resolved"]
+            _claimed  = _tid in st.session_state["aq_claimed"]
+            _claim_info = st.session_state["aq_claimed"].get(_tid, {})
+
+            if _resolved:
+                _status_badge = "<span style='font-size:0.72rem;font-weight:700;color:#16a34a;'>✓ Resolved</span>"
+                _border_color = "#d1fae5"
+                _bg = "#f0fdf4"
+            elif _claimed:
+                _status_badge = f"<span style='font-size:0.72rem;font-weight:700;color:#0d9488;'>⚑ Claimed · {_claim_info.get('analyst','Analyst')} {_claim_info.get('ts','')}</span>"
+                _border_color = "#99f6e4"
+                _bg = "#f0fdfa"
+            else:
+                _status_badge = "<span style='font-size:0.72rem;font-weight:700;color:#c0392b;'>● Open</span>"
+                _border_color = "#fde8e8"
+                _bg = "#fff"
+
             st.markdown(f"""
-<div style="border:1px solid #fde8e8;border-radius:14px;padding:18px 22px;margin-bottom:12px;
-     background:#fff;box-shadow:0 2px 8px rgba(192,57,43,0.08);">
-  <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;">
-    <span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#c0392b;flex-shrink:0;"></span>
+<div style="border:1px solid {_border_color};border-radius:14px;padding:18px 22px;margin-bottom:6px;
+     background:{_bg};box-shadow:0 2px 8px rgba(0,0,0,0.05);">
+  <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;flex-wrap:wrap;">
     <span style="font-size:0.72rem;font-weight:700;letter-spacing:0.04em;color:#c0392b;">✋ {_cat}</span>
-    <span style="margin-left:auto;font-size:0.72rem;color:#9CA3AF;">{_created} · {_tid}</span>
+    {_status_badge}
+    <span style="margin-left:auto;font-size:0.72rem;color:#9CA3AF;">{_created} &nbsp;·&nbsp; {_tid}</span>
   </div>
   <div style="font-size:0.93rem;color:#1C1B20;font-weight:600;margin-bottom:4px;">"{_request}"</div>
   <div style="font-size:0.84rem;color:#6B7280;margin-bottom:6px;line-height:1.5;">{_reason}</div>
-  <div style="font-size:0.76rem;color:#9CA3AF;">From: {_requester}</div>
+  {"<div style='font-size:0.82rem;color:#374151;background:#f8fafc;border-radius:6px;padding:8px 12px;margin-bottom:8px;line-height:1.5;'><strong>Agent summary:</strong> " + _summary + "</div>" if _summary else ""}
+  <div style="font-size:0.78rem;color:#9CA3AF;">
+    <strong>From:</strong> {_requester}
+  </div>
 </div>""", unsafe_allow_html=True)
+
+            # Action row
+            if not _resolved:
+                if not _claimed:
+                    if st.button("🙋 Claim this request", key=f"claim_{_tid}"):
+                        st.session_state["aq_claimed"][_tid] = {
+                            "analyst": "Analyst",
+                            "ts": datetime.now().strftime("%H:%M"),
+                        }
+                        st.rerun()
+                else:
+                    st.text_area(
+                        "Reply to requester",
+                        key=f"reply_{_tid}",
+                        height=80,
+                        placeholder=f"Draft a reply to {_requester}...",
+                        label_visibility="collapsed",
+                    )
+                    _rc1, _rc2 = st.columns(2)
+                    if _rc1.button("✅ Send reply", key=f"send_{_tid}", type="primary"):
+                        _reply_text = st.session_state.get(f"reply_{_tid}", "")
+                        _sent_dir = OUT_DIR / "sent"
+                        _sent_dir.mkdir(parents=True, exist_ok=True)
+                        (_sent_dir / f"esc-{datetime.now():%Y%m%d-%H%M%S}.md").write_text(
+                            f"To: {_requester}\nRe: {_request}\nTicket: {_tid}\n\n{_reply_text}\n",
+                            encoding="utf-8",
+                        )
+                        st.session_state["aq_resolved"].add(_tid)
+                        st.rerun()
+                    if _rc2.button("↩ Decline / hold", key=f"decline_{_tid}"):
+                        st.session_state["aq_resolved"].add(_tid)
+                        st.rerun()
+            else:
+                st.caption("Resolved — no further action needed.")
+            st.markdown("<div style='margin-bottom:8px;'></div>", unsafe_allow_html=True)
     else:
         st.markdown("**Flagged requests**")
         st.caption("No flagged requests yet this session.")
