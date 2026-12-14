@@ -868,7 +868,7 @@ with tab_run:
           <div style="display:flex;gap:12px;flex-wrap:wrap;">{_insight_cards_html}</div>
         </div>
         </body></html>""",
-        height=220,
+        height=250,
         scrolling=False,
     )
 
