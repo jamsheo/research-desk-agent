@@ -939,6 +939,11 @@ with tab_run:
                     "base_n": "Base (n)",
                 })
 
+                # Format value to 1dp for clean display (avoids float noise like -75.400000)
+                disp[val_col] = disp[val_col].apply(
+                    lambda v: f"{v:.1f}" if pd.notna(v) and v is not None else "—"
+                )
+
                 # Style: highlight best/worst, dim Total
                 group_col = group_label.replace("_", " ").title()
 
@@ -965,7 +970,13 @@ with tab_run:
                 st.dataframe(
                     disp[display_cols].style.apply(_style_row, axis=1),
                     hide_index=True,
-                    use_container_width=True,
+                    use_container_width=False,
+                    column_config={
+                        group_col: st.column_config.TextColumn(width="medium"),
+                        val_col: st.column_config.TextColumn(width="small"),
+                        "vs. total": st.column_config.TextColumn(width="small"),
+                        "Base (n)": st.column_config.NumberColumn(format="%d", width="small"),
+                    },
                 )
 
                 # Flag warnings
