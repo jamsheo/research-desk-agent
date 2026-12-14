@@ -1406,12 +1406,15 @@ with tab_report:
         ("📊", "ANALYZE_DATA", "#7c3aed",
          "The question needs a cut from the brand tracker.",
          "Runs a weighted crosstab or wave trend, or a Key Driver Analysis (RWA). Suppresses cells under n=50; labels all outputs synthetic."),
+        ("🔬", "PROPOSE_NEW_STUDY", "#0f766e",
+         "No existing data covers the question.",
+         "Returns a scoped research brief: objective, method, sample, timeline, and indicative cost. Briefs over $25k are auto-escalated."),
         ("❓", "CLARIFY", "#5b6670",
          "The question is too vague to answer reliably.",
          "Asks ≤ 2 targeted questions before proceeding. Never loops more than once."),
         ("✋", "ESCALATE", "#c0392b",
          "A hard rule applies: spend > $25k, vulnerable segment, or external use.",
-         "Creates a ticket in the review queue. The analyst team scopes and engages. Approve is disabled."),
+         "Creates a ticket in the review queue. The analyst team scopes and engages. Send is disabled — requires a team decision."),
         ("⛔", "DECLINE", "#c0392b",
          "The request is out of scope or not permitted.",
          "Returns a brief explanation. No draft is staged."),
@@ -1573,8 +1576,8 @@ supports. Vulnerable-segment and spend-threshold escalation is enforced at the r
 before tools are called.</p>
 <p><strong>Human check:</strong> every path that produces output — library answer, tracker
 analysis, proposed study — requires analyst approval before the reply is staged. The analyst
-reads the draft, edits inline, and approves. Approve is disabled for ESCALATE and
-PROPOSE_NEW_STUDY: those require a team decision, not a single-analyst sign-off. There is no
+reads the draft, edits inline, and approves. Send is disabled for ESCALATE:
+those require a team decision, not a single-analyst sign-off. There is no
 auto-approve path in the current implementation.</p>
 </div>
 
@@ -2156,7 +2159,7 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
         <div style="font-family:Georgia;font-size:34px;color:#64748b;line-height:1;">vs</div>
         <div style="text-align:center;">
           <div style="font-family:Georgia;font-size:68px;color:#94a3b8;line-height:1;font-weight:400;">68%</div>
-          <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Baseline GPT-4o</div>
+          <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Single-prompt baseline</div>
         </div>
         <div style="background:rgba(13,148,136,0.15);border-radius:8px;padding:12px 18px;text-align:center;border:1px solid rgba(13,148,136,0.3);">
           <div style="font-family:Georgia;font-size:34px;color:#0d9488;line-height:1;font-weight:400;">+28pp</div>
