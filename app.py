@@ -434,9 +434,9 @@ Large banks run separate research functions across marketing, product, risk, and
         "color:#5b6670;margin:8px 0 6px;'>How the agent handles a request</p>",
         unsafe_allow_html=True,
     )
-    _components.html("""<!DOCTYPE html><html><head><style>body{margin:0;padding:0;background:transparent;overflow:hidden;}</style></head><body>
+    _components.html("""<!DOCTYPE html><html><head><style>body{margin:0;padding:0;background:transparent;overflow-x:auto;overflow-y:hidden;}</style></head><body>
 <svg viewBox="0 0 980 520" xmlns="http://www.w3.org/2000/svg"
-     style="width:100%;max-width:980px;display:block;border-radius:16px;"
+     style="width:100%;min-width:600px;max-width:980px;display:block;border-radius:16px;"
      font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif">
   <defs>
     <marker id="ah" markerWidth="12" markerHeight="9" refX="11" refY="4.5" orient="auto" markerUnits="userSpaceOnUse"><polygon points="0 0,12 4.5,0 9" fill="#64748b"/></marker>
@@ -880,17 +880,23 @@ with tab_run:
         f"""<!DOCTYPE html><html><head><style>
         *{{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;}}
         body{{background:transparent;padding:0 0 8px;}}
+        .cards{{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}}
+        @media(max-width:520px){{
+          .cards{{grid-template-columns:repeat(2,1fr);}}
+          .hdr-sub{{display:none;}}
+          .hdr-date{{display:none;}}
+        }}
         </style></head><body>
-        <div style="background:#1e3a52;border-radius:14px;padding:18px 22px 20px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+        <div style="background:#1e3a52;border-radius:14px;padding:14px 16px 16px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;">
             <div style="display:flex;align-items:center;gap:10px;">
               <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;color:#5eead4;">Latest Insights</span>
-              <span style="color:rgba(255,255,255,0.3);font-size:13px;">|</span>
-              <span style="font-size:12px;color:rgba(255,255,255,0.6);">What your insights team is seeing right now</span>
+              <span class="hdr-sub" style="color:rgba(255,255,255,0.3);font-size:13px;">|</span>
+              <span class="hdr-sub" style="font-size:12px;color:rgba(255,255,255,0.6);">What your insights team is seeing right now</span>
             </div>
-            <div style="font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;">Updated by team · Dec 2026</div>
+            <div class="hdr-date" style="font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;">Updated by team · Dec 2026</div>
           </div>
-          <div style="display:flex;gap:12px;flex-wrap:wrap;">{_insight_cards_html}</div>
+          <div class="cards">{_insight_cards_html}</div>
         </div>
         </body></html>""",
         height=240,
@@ -921,7 +927,7 @@ with tab_run:
   &nbsp; What does J.D. Power say about banking satisfaction in Canada? &nbsp;·&nbsp;
   Which bank leads on NPS among 18–34s, and is the gap statistically significant? &nbsp;·&nbsp;
   Is there research on trust in AI-driven banking features? &nbsp;·&nbsp;
-  How has Rideau Bank's brand trust score changed over the past four quarters?
+  How has Polar Bank's brand trust score changed over the past four quarters?
 </div>
 """, unsafe_allow_html=True)
 
