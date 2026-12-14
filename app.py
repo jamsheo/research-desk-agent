@@ -2108,7 +2108,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 2: PROBLEM -->
 <div class="slide" id="s1">
-  <div class="sl-top"><span class="sl-num">1 of 6 · The problem</span><span class="sl-tag">Context</span></div>
+  <div class="sl-top"><span class="sl-num">1 of 7 · The problem</span><span class="sl-tag">Context</span></div>
   <div style="flex:1;display:flex;overflow:hidden;">
     <div style="width:34%;background:#0f172a;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;gap:20px;">
       <div class="g" style="font-size:clamp(22px,2.8vw,30px);color:#fff;line-height:1.3;border-left:4px solid #0d9488;padding-left:16px;">The insights are there. Nobody can find them fast enough to use them.</div>
@@ -2159,7 +2159,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 3: SOLUTION -->
 <div class="slide" id="s2">
-  <div class="sl-top"><span class="sl-num">2 of 6 · The solution</span><span class="sl-tag">Design</span></div>
+  <div class="sl-top"><span class="sl-num">2 of 7 · The solution</span><span class="sl-tag">Design</span></div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px 14px;gap:12px;">
     <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;">Six routes. Two data sources. One analyst who approves every output before it leaves.</div>
     <div style="display:flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;flex-shrink:0;">
@@ -2230,7 +2230,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 4: EVALUATION -->
 <div class="slide" id="s3">
-  <div class="sl-top"><span class="sl-num">3 of 6 · The evaluation</span><span class="sl-tag">Results</span></div>
+  <div class="sl-top"><span class="sl-num">3 of 7 · The evaluation</span><span class="sl-tag">Results</span></div>
   <div style="background:#0f172a;flex-shrink:0;padding:24px 44px;display:flex;align-items:center;gap:0;">
     <div style="flex:1;text-align:center;">
       <div class="g" style="font-size:84px;color:#0d9488;line-height:1;">96%</div>
@@ -2289,7 +2289,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 5: ITERATION -->
 <div class="slide" id="s4">
-  <div class="sl-top"><span class="sl-num">4 of 6 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
+  <div class="sl-top"><span class="sl-num">4 of 7 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
   <div style="flex:1;display:flex;overflow:hidden;">
     <!-- Card 1 -->
     <div style="flex:1;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;">
@@ -2348,7 +2348,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 6: RECOMMENDATION -->
 <div class="slide" id="s5">
-  <div class="sl-top"><span class="sl-num">5 of 6 · Recommendation</span><span class="sl-tag">Next steps</span></div>
+  <div class="sl-top"><span class="sl-num">5 of 7 · Recommendation</span><span class="sl-tag">Next steps</span></div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px;gap:12px;overflow:auto;">
     <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Approve a 12-week supervised pilot — three conditions before launch.</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;">
@@ -2406,9 +2406,71 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
   </div>
 </div>
 
-<!-- SLIDE 7: TRY IT -->
+<!-- SLIDE 7: ROADMAP -->
 <div class="slide" id="s6">
-  <div class="sl-top"><span class="sl-num">6 of 6 · Try it</span><span class="sl-tag">Live demo</span></div>
+  <div class="sl-top"><span class="sl-num">6 of 7 · Roadmap</span><span class="sl-tag">Next phases</span></div>
+  <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px;gap:14px;overflow:auto;">
+    <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Current validation covers the pilot scope. Three phases take this to production.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0;">
+      <!-- Phase 1 -->
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0d9488;padding:16px 20px;flex-shrink:0;">
+          <div class="ey" style="color:rgba(255,255,255,0.65);margin-bottom:3px;">Phase 1 · Now → Q1 2027</div>
+          <div style="font-size:16px;font-weight:600;color:#fff;">Scale the library</div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;">
+          <div style="font-size:13px;color:#475569;line-height:1.6;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">Current evaluation covers 11 proprietary study cards. Retrieval degrades without sufficient coverage — go-live requires 50+ cards with &gt;70% hit-rate on real requests.</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Ingest syndicated reports (J.D. Power, FCAC, Payments Canada, Ipsos)</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Add proprietary studies across divisions</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Tag each card: proprietary / syndicated / tracking</div>
+          </div>
+          <div style="margin-top:auto;background:#f0fdfa;border-radius:7px;padding:9px 12px;font-size:12px;color:#0d9488;font-weight:600;">Validation needed: test cases for each new research type</div>
+        </div>
+      </div>
+      <!-- Phase 2 -->
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0d9488;padding:16px 20px;flex-shrink:0;">
+          <div class="ey" style="color:rgba(255,255,255,0.65);margin-bottom:3px;">Phase 2 · Q1–Q2 2027</div>
+          <div style="font-size:16px;font-weight:600;color:#fff;">Live data feeds</div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;">
+          <div style="font-size:13px;color:#475569;line-height:1.6;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">Current tracker data is synthetic (9,667 synthetic respondents). Real decisions require a live connection to the actual brand monitoring data and campaign tracking systems.</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Connect live brand monitoring tracker</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Add campaign tracking data source</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Latest Insights feed auto-drafted from new waves</div>
+          </div>
+          <div style="margin-top:auto;background:#fefce8;border-radius:7px;padding:9px 12px;font-size:12px;color:#854d0e;font-weight:600;">Requires IT / data governance sign-off</div>
+        </div>
+      </div>
+      <!-- Phase 3 -->
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0d9488;padding:16px 20px;flex-shrink:0;">
+          <div class="ey" style="color:rgba(255,255,255,0.65);margin-bottom:3px;">Phase 3 · Q2 2027+</div>
+          <div style="font-size:16px;font-weight:600;color:#fff;">Wider rollout</div>
+        </div>
+        <div style="padding:16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;">
+          <div style="font-size:13px;color:#475569;line-height:1.6;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">Once the 12-week pilot clears the analyst edit rate threshold, the approval step can be relaxed for low-risk routes — expanding access beyond the insights team.</div>
+          <div style="display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Conditional auto-approve (edit rate &lt; 10% × 4 weeks)</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Open access to marketing, product and strategy</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Scheduled Latest Insights digest (weekly email)</div>
+          </div>
+          <div style="margin-top:auto;background:#f0fdfa;border-radius:7px;padding:9px 12px;font-size:12px;color:#0d9488;font-weight:600;">Gate: pilot success metrics must hold for 4 consecutive weeks</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="sl-nav light">
+    <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-light" onclick="go(1)">Next →</button>
+  </div>
+</div>
+
+<!-- SLIDE 8: TRY IT -->
+<div class="slide" id="s7">
+  <div class="sl-top"><span class="sl-num">7 of 7 · Try it</span><span class="sl-tag">Live demo</span></div>
   <div style="flex:1;display:flex;overflow:hidden;">
     <div style="width:42%;background:#0f172a;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
       <div class="g" style="font-size:clamp(24px,3.2vw,38px);color:#fff;line-height:1.2;border-left:5px solid #0d9488;padding-left:20px;">The agent is live.<br>Ask it a research question.</div>
@@ -2441,7 +2503,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 </div>
 <script>
-var N=7, cur=0;
+var N=8, cur=0;
 var slides=document.querySelectorAll('.slide');
 function go(dir){cur=Math.max(0,Math.min(N-1,cur+dir));render();}
 function render(){slides.forEach(function(s,i){s.classList.toggle('active',i===cur);});}
