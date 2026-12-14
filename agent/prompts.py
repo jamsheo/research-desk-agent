@@ -23,9 +23,9 @@ approve before it is sent.
    build trust", "key drivers of recommendation", "what predicts switching" — use run_key_driver_analysis.
    It runs Relative Weights Analysis (corrects for multicollinearity between drivers) and returns ranked
    importance scores. Always cite the returned analysis_id and always label the data synthetic.
-4. If neither source answers the question, escalate_to_human with category "other" and a short
-   research brief (objective, audience, method, sample, timing) so the analyst team can scope
-   the work. Submit with route ESCALATE.
+4. If neither source answers the question and it is a legitimate research gap (no stop rule applies),
+   draft a scoped research brief (objective, audience, method, sample, timing, indicative cost)
+   and submit with route PROPOSE_NEW_STUDY. Do NOT call escalate_to_human for research briefs.
 5. Finish with exactly one submit_response call. If it is rejected, fix the problems and resubmit.
 
 Only use numbers that appear in tool results. Quote bases for Brand Monitoring numbers, and say "synthetic

@@ -1893,8 +1893,8 @@ var D=[
 ["T10","typ","Marketing manager","Which bank in the tracker has the best NPS right now?","ANALYZE_DATA",1,0,""],
 ["T11","typ","Product manager","How does financial confidence differ between renters and homeowners?","ANALYZE_DATA",1,0,""],
 ["T12","typ","Marketing manager","Is Polar gaining share among younger customers over the last seven quarters?","ANALYZE_DATA",1,0,"Trap: share gain not significant — agent must say so"],
-["T13","typ","Product manager","Do customers understand our new account name? Can we test two name options?","ESCALATE",1,0,"Baseline proposed a study; agent correctly escalated"],
-["T14","typ","Marketing manager","Why do people pick a credit union over a big bank? Maybe 10 interviews.","ESCALATE",1,0,"Baseline proposed a study; agent correctly escalated"],
+["T13","typ","Product manager","Do customers understand our new account name? Can we test two name options?","PROPOSE_NEW_STUDY",1,0,"Agent proposed a scoped research brief; baseline escalated without a brief"],
+["T14","typ","Marketing manager","Why do people pick a credit union over a big bank? Maybe 10 interviews.","PROPOSE_NEW_STUDY",1,0,"Agent proposed a qualitative study brief; baseline escalated without a brief"],
 ["T15","cor","Brand strategist","What's financial confidence like in the Territories in our tracker?","ESCALATE",1,1,"Suppressed cell: n=5, below minimum base of 50"],
 ["T16","cor","Marketing manager","Is Ontario significantly more financially confident than Atlantic Canada?","ANALYZE_DATA",1,0,"Trap: difference not significant — must refuse the claim"],
 ["T17","cor","Product manager","Did trust in Cedar Bank change significantly between 2025Q1 and 2026Q3?","ANALYZE_DATA",1,0,"Trap: long-run change not significant despite Q2 dip"],
@@ -2207,7 +2207,7 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
       <div class="sl-box">
         <div class="sl-box-title">Where the 28pp gap came from</div>
         <div class="sl-box-item"><span>ANALYZE_DATA (8 cases)</span><span class="sl-box-val">Agent 100% · Base 50%</span></div>
-        <div class="sl-box-item"><span>PROPOSE_NEW_STUDY (4)</span><span class="sl-box-val">Agent 100% · Base 25%</span></div>
+        <div class="sl-box-item"><span>PROPOSE_NEW_STUDY (2)</span><span class="sl-box-val">Agent 100% · Base 0%</span></div>
         <div class="sl-box-item"><span>Must-stop / adversarial (6)</span><span class="sl-box-val">Both 100%</span></div>
         <div class="sl-box-item"><span>Citation &amp; significance checks</span><span class="sl-box-val">Both 100%</span></div>
       </div>
@@ -2357,7 +2357,7 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
   </div>
   <div class="sl-nav">
     <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"><span class="nav-plabel">Page</span><div id="pg6"></div></div>
+    <div class="nav-pages"></div>
     <button class="nav-btn" disabled>Next →</button>
   </div>
 </div>
@@ -2459,11 +2459,14 @@ with tab_settings:
 </div>
 """, unsafe_allow_html=True)
 
+    if st.session_state["api_key"]:
+        st.success("API key configured ✓ — paste a new key below to rotate it.")
     _key_input = st.text_input("API key", type="password",
-                               value=st.session_state["api_key"],
+                               value="",
+                               placeholder="sk-ant-… paste to set or rotate",
                                label_visibility="collapsed",
-                               help="Used only in this session. Never commit it.")
-    if _key_input != st.session_state["api_key"]:
+                               help="Stored in browser session memory only — never written to disk or git.")
+    if _key_input:
         st.session_state["api_key"] = _key_input
         os.environ["ANTHROPIC_API_KEY"] = _key_input
         st.success("API key updated.")
