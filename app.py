@@ -867,18 +867,18 @@ with tab_run:
         body{{background:transparent;padding:0 0 8px;}}
         </style></head><body>
         <div style="background:#1e3a52;border-radius:14px;padding:18px 22px 20px;">
-          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-            <div>
-              <div style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;
-                color:#5eead4;margin-bottom:3px;">Latest Insights</div>
-              <div style="font-size:13px;color:rgba(255,255,255,0.65);">What your insights team is seeing right now</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;color:#5eead4;">Latest Insights</span>
+              <span style="color:rgba(255,255,255,0.3);font-size:13px;">|</span>
+              <span style="font-size:12px;color:rgba(255,255,255,0.6);">What your insights team is seeing right now</span>
             </div>
             <div style="font-size:10px;color:rgba(255,255,255,0.4);font-style:italic;">Updated by team · Dec 2026</div>
           </div>
           <div style="display:flex;gap:12px;flex-wrap:wrap;">{_insight_cards_html}</div>
         </div>
         </body></html>""",
-        height=250,
+        height=240,
         scrolling=False,
     )
 
