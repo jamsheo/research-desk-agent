@@ -2446,31 +2446,6 @@ with tab_settings:
                 "It will appear in the Library tab on next rerun."
             )
 
-    # ── API key ───────────────────────────────────────────────────────────────
-    st.markdown("""
-<div class="cfg-card" style="margin-top:8px;">
-  <div class="cfg-card-header">
-    <div class="cfg-card-icon">🔑</div>
-    <div>
-      <p class="cfg-card-title">API key</p>
-      <p class="cfg-card-desc">Anthropic API key for this session. Stored in browser memory only — never written to disk or committed to git.</p>
-    </div>
-  </div>
-</div>
-""", unsafe_allow_html=True)
-
-    if st.session_state["api_key"]:
-        st.success("API key configured ✓ — paste a new key below to rotate it.")
-    _key_input = st.text_input("API key", type="password",
-                               value="",
-                               placeholder="sk-ant-… paste to set or rotate",
-                               label_visibility="collapsed",
-                               help="Stored in browser session memory only — never written to disk or git.")
-    if _key_input:
-        st.session_state["api_key"] = _key_input
-        os.environ["ANTHROPIC_API_KEY"] = _key_input
-        st.success("API key updated.")
-
     # ── Model ─────────────────────────────────────────────────────────────────
     st.markdown("""
 <div class="cfg-card" style="margin-top:8px;">
