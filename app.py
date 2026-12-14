@@ -1953,412 +1953,412 @@ with tab_present:
 <html><head><meta charset="utf-8">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;}
-html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
-.deck{display:flex;flex-direction:column;height:680px;background:#fff;border-radius:12px;
-  box-shadow:0 2px 16px rgba(0,0,0,0.08);overflow:hidden;}
+html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}
+.deck{display:flex;flex-direction:column;height:720px;border-radius:16px;
+  box-shadow:0 8px 48px rgba(0,0,0,0.18);overflow:hidden;}
 .slide{display:none;flex-direction:column;height:100%;}
 .slide.active{display:flex;}
 
 /* Slide counter bar */
-.sl-top{padding:12px 40px 10px;display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;border-bottom:1px solid #f1f5f9;}
-.sl-num{font-size:11px;text-transform:uppercase;letter-spacing:0.12em;color:#0d9488;font-weight:700;}
-.sl-tag{font-size:11px;background:#0d9488;color:#fff;border-radius:20px;padding:3px 13px;font-weight:600;}
+.sl-top{padding:9px 36px;display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;background:#fff;border-bottom:1px solid #e2e8f0;}
+.sl-num{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#0d9488;font-weight:700;}
+.sl-tag{font-size:11px;background:#0d9488;color:#fff;border-radius:20px;padding:3px 14px;font-weight:600;}
 
-/* Body */
-.sl-body{flex:1;padding:18px 40px 14px;display:flex;flex-direction:column;gap:12px;overflow:auto;}
-
-/* Heading with teal left border */
-.sl-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(19px,2.3vw,30px);
-  font-weight:400;color:#0f172a;line-height:1.25;border-left:4px solid #0d9488;padding-left:16px;}
-.sl-sub{font-size:13px;color:#475569;line-height:1.7;max-width:820px;}
-
-/* Stat cards */
-.sl-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;}
-.sl-card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px 20px;}
-.sl-card-n{font-family:Georgia,'Times New Roman',serif;font-size:38px;color:#0d9488;line-height:1;font-weight:400;}
-.sl-card-l{font-size:12.5px;color:#374151;margin-top:5px;font-weight:500;}
-.sl-card-sub{font-size:11px;color:#94a3b8;margin-top:3px;}
-
-/* Data boxes */
-.sl-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
-.sl-3col{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;}
-.sl-box{background:#f8fafc;border:1px solid #e2e8f0;border-radius:9px;padding:16px 18px;}
-.sl-box-title{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;
-  font-weight:700;margin-bottom:10px;}
-.sl-box-item{font-size:13px;color:#1e293b;padding:5px 0;border-bottom:1px solid #f1f5f9;
-  display:flex;justify-content:space-between;align-items:center;gap:8px;}
-.sl-box-item:last-child{border-bottom:none;}
-.sl-box-val{font-weight:700;color:#0f172a;white-space:nowrap;}
-.sl-box-body{font-size:12.5px;color:#334155;line-height:1.65;margin-top:4px;}
-
-/* Routes */
-.sl-routes{display:grid;grid-template-columns:1fr 1fr 1fr;gap:9px;}
-.sl-route{background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:11px 13px;
-  border-left:3px solid #0d9488;}
-.sl-route-name{font-size:11px;font-weight:700;color:#0f172a;margin-bottom:3px;}
-.sl-route-desc{font-size:11px;color:#64748b;line-height:1.45;}
-.sl-route-badge{display:inline-block;font-size:10px;font-weight:700;border-radius:3px;
-  padding:1px 6px;margin-bottom:4px;}
-.badge-lib{background:#dbeafe;color:#1e40af;}
-.badge-data{background:#dcfce7;color:#166534;}
-.badge-new{background:#ede9fe;color:#6d28d9;}
-.badge-ask{background:#fef9c3;color:#854d0e;}
-.badge-stop{background:#fee2e2;color:#991b1b;}
-.badge-out{background:#f1f5f9;color:#475569;}
-
-/* Pills */
-.sl-pill{display:inline-block;border-radius:4px;padding:2px 8px;font-size:11px;font-weight:700;}
-.pass{background:#dcfce7;color:#166534;}
-.warn{background:#fef9c3;color:#854d0e;}
-.fail{background:#fee2e2;color:#991b1b;}
-
-/* Highlight box */
-.sl-hl{background:#f0fdfa;border-left:3px solid #0d9488;border-radius:0 8px 8px 0;
-  padding:12px 18px;font-size:13px;color:#134e4a;line-height:1.65;}
-
-/* Flow */
-.sl-flow{display:flex;align-items:center;gap:0;margin:2px 0;}
-.fl-step{background:#f0fdfa;border:1px solid #99f6e4;border-radius:7px;padding:8px 12px;
-  text-align:center;flex:1;}
-.fl-step-label{font-size:10px;text-transform:uppercase;letter-spacing:0.08em;color:#0d9488;font-weight:700;}
-.fl-step-val{font-size:12px;color:#0f172a;font-weight:600;margin-top:2px;}
-.fl-arrow{font-size:16px;color:#0d9488;padding:0 5px;flex-shrink:0;}
-
-/* Info bar (dark, above nav) */
-.sl-infobar{background:#0f172a;padding:12px 40px;display:flex;align-items:center;
-  justify-content:space-between;flex-shrink:0;}
-.sl-infobar-left .sl-ib-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;
-  color:#0d9488;font-weight:700;margin-bottom:3px;}
-.sl-infobar-left .sl-ib-text{font-size:13px;color:#e2e8f0;line-height:1.5;}
-.sl-infobar-cta{background:#0d9488;color:#fff;border:none;border-radius:6px;
-  padding:7px 18px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap;}
-
-/* Title slide */
-.sl-hero{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 56px;}
-.sl-hero-eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;color:#0d9488;
-  font-weight:700;margin-bottom:20px;}
-.sl-hero-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(30px,4.5vw,56px);
-  font-weight:400;color:#0f172a;line-height:1.1;margin-bottom:6px;
-  border-left:5px solid #0d9488;padding-left:20px;}
-.sl-hero-sub{font-size:15px;color:#475569;line-height:1.7;max-width:620px;
-  margin-left:25px;margin-top:14px;margin-bottom:32px;}
-.sl-hero-team{margin-left:25px;display:flex;flex-wrap:wrap;gap:6px;}
-.sl-hero-chip{background:#f0fdfa;border:1px solid #99f6e4;border-radius:20px;
-  padding:5px 16px;font-size:13px;color:#0f172a;font-weight:500;}
-
-/* Try-it split */
-.sl-split{flex:1;display:flex;overflow:hidden;}
-.sl-split-left{flex:1;background:#0f172a;display:flex;flex-direction:column;
-  justify-content:center;padding:32px 40px;}
-.sl-split-left-title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(20px,3vw,36px);
-  font-weight:400;color:#fff;line-height:1.2;margin-bottom:14px;
-  border-left:4px solid #0d9488;padding-left:16px;}
-.sl-split-left-sub{font-size:13.5px;color:rgba(255,255,255,0.65);line-height:1.7;
-  margin-left:20px;}
-.sl-split-right{flex:1;background:#f8fafc;display:flex;flex-direction:column;
-  justify-content:center;padding:24px 36px;gap:9px;overflow:auto;}
-.sl-qs-label{font-size:10px;text-transform:uppercase;letter-spacing:0.1em;color:#94a3b8;font-weight:700;}
-.sl-q{background:#fff;border-left:3px solid #0d9488;border-radius:0 7px 7px 0;
-  padding:10px 14px;font-size:12.5px;color:#1e293b;line-height:1.5;font-style:italic;}
+/* (legacy classes kept for reference) */
 .sl-q-stop{background:#fff;border-left:3px solid #ef4444;border-radius:0 7px 7px 0;
   padding:10px 14px;font-size:12.5px;color:#1e293b;line-height:1.5;font-style:italic;}
 .sl-q-stop-label{font-size:10px;font-weight:700;text-transform:uppercase;color:#ef4444;margin-bottom:2px;}
 
 /* Navigation */
-.sl-nav{padding:9px 40px;display:flex;align-items:center;justify-content:space-between;
-  flex-shrink:0;border-top:1px solid #f1f5f9;min-height:44px;}
-.nav-btn{background:none;border:none;color:#0f172a;font-size:13px;font-weight:500;
-  cursor:pointer;padding:5px 10px;border-radius:6px;transition:background 0.15s;}
-.nav-btn:hover:not(:disabled){background:#f1f5f9;}
-.nav-btn:disabled{opacity:0.3;cursor:default;}
-.nav-step{font-size:12px;color:#94a3b8;font-weight:500;letter-spacing:0.03em;}
+.sl-nav{padding:9px 36px;display:flex;align-items:center;justify-content:space-between;
+  flex-shrink:0;min-height:44px;}
+.sl-nav.light{background:#fff;border-top:1px solid #e2e8f0;}
+.sl-nav.dark{background:#0a0f1e;border-top:1px solid rgba(255,255,255,0.06);}
+.nav-btn{background:none;border:none;font-size:14px;font-weight:600;
+  cursor:pointer;padding:6px 14px;border-radius:8px;transition:background 0.15s;}
+.nav-btn.nb-dark{color:rgba(255,255,255,0.65);}
+.nav-btn.nb-dark:hover:not(:disabled){background:rgba(255,255,255,0.08);}
+.nav-btn.nb-light{color:#0f172a;}
+.nav-btn.nb-light:hover:not(:disabled){background:#f1f5f9;}
+.nav-btn:disabled{opacity:0.25;cursor:default;}
+/* Typography helpers */
+.g{font-family:Georgia,'Times New Roman',serif;font-weight:400;}
+.ey{font-size:11px;text-transform:uppercase;letter-spacing:0.14em;font-weight:700;}
+/* Pills */
+.pp{display:inline-block;border-radius:4px;padding:2px 9px;font-size:11px;font-weight:700;}
+.pp-pass{background:#dcfce7;color:#166534;}
+.pp-warn{background:#fef9c3;color:#854d0e;}
+/* Route badges */
+.rb{display:inline-block;font-size:11px;font-weight:700;border-radius:4px;padding:2px 8px;margin-bottom:5px;}
+.r-lib{background:#dbeafe;color:#1e40af;}
+.r-data{background:#dcfce7;color:#166534;}
+.r-new{background:#ede9fe;color:#6d28d9;}
+.r-ask{background:#fef9c3;color:#854d0e;}
+.r-stop{background:#fee2e2;color:#991b1b;}
+.r-out{background:#f1f5f9;color:#475569;}
 </style></head><body>
 <div class="deck">
 
 <!-- SLIDE 1: TITLE -->
 <div class="slide active" id="s0">
-  <div class="sl-hero">
-    <div class="sl-hero-eyebrow">MMA 865 · Generative AI for Business · December 2026</div>
-    <div class="sl-hero-title">Research Desk Agent</div>
-    <div class="sl-hero-sub">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — routing each request, retrieving evidence, and staging a cited draft for analyst approval before anything is sent.</div>
-    <div class="sl-hero-team">
-      <div class="sl-hero-chip">Joanna</div>
-      <div class="sl-hero-chip">Jordan</div>
-      <div class="sl-hero-chip">Owais</div>
-      <div class="sl-hero-chip">Seda</div>
-      <div class="sl-hero-chip">Sherry</div>
-      <div class="sl-hero-chip">Sreekanth</div>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:18px;max-width:860px;">
-      <div style="flex:1;background:#f8fafc;border-left:4px solid #0d9488;padding:11px 14px;border-radius:0 8px 8px 0;">
-        <div style="font-size:9px;color:#0d9488;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">Lost answer</div>
-        <div style="font-size:12px;color:#334155;font-style:italic;line-height:1.5;">"Do we have anything on 18–34s and AI banking? I need it for the brief by Thursday."</div>
-        <div style="font-size:10px;color:#94a3b8;margin-top:6px;">2-day wait · 45 min analyst time · the research already existed</div>
+  <div style="flex:1;background:#0f172a;display:flex;flex-direction:column;padding:44px 56px 20px;">
+    <div class="ey" style="color:#5eead4;margin-bottom:26px;">MMA 865 · Generative AI for Business · December 2026</div>
+    <div class="g" style="font-size:clamp(40px,5.5vw,66px);color:#fff;line-height:1.08;border-left:6px solid #0d9488;padding-left:24px;margin-bottom:16px;">Research Desk<br>Agent</div>
+    <div style="font-size:17px;color:rgba(255,255,255,0.56);line-height:1.72;padding-left:30px;max-width:620px;margin-bottom:32px;">An AI that triages ad-hoc research questions for the insights team at a Canadian retail bank — routing each request, retrieving evidence, and staging a cited draft for analyst approval.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;">
+      <div style="background:rgba(13,148,136,0.1);border:1px solid rgba(13,148,136,0.28);border-radius:12px;padding:20px 20px;display:flex;flex-direction:column;">
+        <div class="ey" style="color:#5eead4;margin-bottom:10px;">Lost answer</div>
+        <div class="g" style="font-size:17px;color:rgba(255,255,255,0.88);font-style:italic;line-height:1.6;flex:1;">"Do we have anything on 18–34s and AI banking? I need it for the brief by Thursday."</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">2-day wait · 45 min analyst time · the research already existed</div>
       </div>
-      <div style="flex:1;background:#fefce8;border-left:4px solid #d97706;padding:11px 14px;border-radius:0 8px 8px 0;">
-        <div style="font-size:9px;color:#d97706;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">Duplicate study</div>
-        <div style="font-size:12px;color:#334155;font-style:italic;line-height:1.5;">"We need a digital adoption study — budget approved, let's go to field."</div>
-        <div style="font-size:10px;color:#94a3b8;margin-top:6px;">$80k commissioned · almost identical work done the year before</div>
+      <div style="background:rgba(217,119,6,0.1);border:1px solid rgba(217,119,6,0.28);border-radius:12px;padding:20px 20px;display:flex;flex-direction:column;">
+        <div class="ey" style="color:#fbbf24;margin-bottom:10px;">Duplicate study</div>
+        <div class="g" style="font-size:17px;color:rgba(255,255,255,0.88);font-style:italic;line-height:1.6;flex:1;">"We need a digital adoption study — budget approved, let's go to field."</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">$80k commissioned · almost identical work existed</div>
       </div>
-      <div style="flex:1;background:#faf5ff;border-left:4px solid #7c3aed;padding:11px 14px;border-radius:0 8px 8px 0;">
-        <div style="font-size:9px;color:#7c3aed;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;margin-bottom:5px;">Invisible demand</div>
-        <div style="font-size:12px;color:#334155;font-style:italic;line-height:1.5;">"We don't have a research budget for this — I'll just go with what I know."</div>
-        <div style="font-size:10px;color:#94a3b8;margin-top:6px;">Answer existed · never searched · decision made without evidence</div>
+      <div style="background:rgba(124,58,237,0.1);border:1px solid rgba(124,58,237,0.28);border-radius:12px;padding:20px 20px;display:flex;flex-direction:column;">
+        <div class="ey" style="color:#c4b5fd;margin-bottom:10px;">Invisible demand</div>
+        <div class="g" style="font-size:17px;color:rgba(255,255,255,0.88);font-style:italic;line-height:1.6;flex:1;">"We don't have a research budget for this — I'll just go with what I know."</div>
+        <div style="font-size:12px;color:rgba(255,255,255,0.3);margin-top:12px;border-top:1px solid rgba(255,255,255,0.08);padding-top:10px;">Answer existed · never searched · decision without evidence</div>
       </div>
     </div>
   </div>
-  <div class="sl-infobar">
-    <div class="sl-infobar-left">
-      <div class="sl-ib-label">Smith School of Business · Queen's University</div>
-      <div class="sl-ib-text">Group project · MMA 865 Generative AI for Business</div>
+  <div style="background:#0a0f1e;padding:11px 56px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;">
+    <div class="ey" style="color:rgba(255,255,255,0.3);">Smith School of Business · Queen's University</div>
+    <div style="display:flex;gap:7px;">
+      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Joanna</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Jordan</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Owais</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Seda</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Sherry</span>
+      <span style="font-size:12px;color:rgba(255,255,255,0.45);background:rgba(255,255,255,0.07);border-radius:16px;padding:3px 13px;">Sreekanth</span>
     </div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)" disabled>← Back</button>
-    <button class="nav-btn" onclick="go(1)">Next →</button>
+  <div class="sl-nav dark">
+    <button class="nav-btn nb-dark" onclick="go(-1)" disabled>← Back</button>
+    <button class="nav-btn nb-dark" onclick="go(1)">Next →</button>
   </div>
 </div>
 
 <!-- SLIDE 2: PROBLEM -->
 <div class="slide" id="s1">
   <div class="sl-top"><span class="sl-num">1 of 6 · The problem</span><span class="sl-tag">Context</span></div>
-  <div class="sl-body">
-    <div class="sl-title">The insights are there. Nobody can find them fast enough to use them.</div>
-    <div style="background:#fef2f2;border-left:4px solid #dc2626;padding:10px 16px;border-radius:0 7px 7px 0;font-size:13px;color:#334155;line-height:1.5;">
-      <span style="font-weight:700;color:#dc2626;">The scenario:</span> A brand strategist needs data on AI-banking attitudes for a brief due Thursday. The analyst searches shared drives for two days. The research already existed — a J.D. Power study ingested six months ago. <strong>The brief goes out without it.</strong>
+  <div style="flex:1;display:flex;overflow:hidden;">
+    <div style="width:34%;background:#0f172a;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;gap:20px;">
+      <div class="g" style="font-size:clamp(22px,2.8vw,30px);color:#fff;line-height:1.3;border-left:4px solid #0d9488;padding-left:16px;">The insights are there. Nobody can find them fast enough to use them.</div>
+      <div style="background:rgba(220,38,38,0.1);border-left:3px solid #ef4444;border-radius:0 8px 8px 0;padding:14px 16px;">
+        <div class="ey" style="color:#fca5a5;margin-bottom:7px;">The scenario</div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.68);line-height:1.6;">A brand strategist needs data on AI-banking for a brief due Thursday. Two days of searching. The research existed — ingested six months ago. <strong style="color:rgba(255,255,255,0.9);">The brief goes out without it.</strong></div>
+      </div>
     </div>
-    <div class="sl-cards" style="grid-template-columns:repeat(3,1fr);">
-      <div class="sl-card"><div class="sl-card-n">$10–30M</div><div class="sl-card-l">spent annually on research</div><div class="sl-card-sub">per major Canadian retail bank</div></div>
-      <div class="sl-card"><div class="sl-card-n">60–70%</div><div class="sl-card-l">goes unused within 12 months</div><div class="sl-card-sub">not because it's bad — because it can't be found</div></div>
-      <div class="sl-card"><div class="sl-card-n">30–90 min</div><div class="sl-card-l">to answer one ad-hoc question</div><div class="sl-card-sub">2–3 day turnaround · 40–75 analyst h/month</div></div>
-    </div>
-    <div class="sl-3col">
-      <div class="sl-hl"><strong>Access speed</strong><br>By the time the analyst answers, the stakeholder has moved on.</div>
-      <div class="sl-hl"><strong>Duplicate procurement</strong><br>Teams commission the same study independently — $50k–$200k per wave.</div>
-      <div class="sl-hl"><strong>Gut-over-evidence</strong><br>Teams assume no data exists and never search the archive.</div>
+    <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:20px 28px;gap:14px;">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0;">
+        <div style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #0d9488;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;">
+          <div class="g" style="font-size:50px;color:#0d9488;line-height:1;">$10–30M</div>
+          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">spent annually on research</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">per major Canadian retail bank</div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #dc2626;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;">
+          <div class="g" style="font-size:50px;color:#dc2626;line-height:1;">60–70%</div>
+          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">goes unused within 12 months</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">not because it's bad — can't be found</div>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #d97706;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;">
+          <div class="g" style="font-size:50px;color:#d97706;line-height:1;">2+ days</div>
+          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">to answer one ad-hoc question</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">40–75 analyst hours per month</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
+        <div style="background:#f0fdfa;border-top:3px solid #0d9488;border-radius:8px;padding:14px 16px;">
+          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Access speed</div>
+          <div style="font-size:12px;color:#475569;line-height:1.55;">By the time the analyst answers, the stakeholder has already moved on.</div>
+        </div>
+        <div style="background:#fef2f2;border-top:3px solid #dc2626;border-radius:8px;padding:14px 16px;">
+          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Duplicate procurement</div>
+          <div style="font-size:12px;color:#475569;line-height:1.55;">Teams commission the same study independently — $50–200k per wave.</div>
+        </div>
+        <div style="background:#fefce8;border-top:3px solid #d97706;border-radius:8px;padding:14px 16px;">
+          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Gut-over-evidence</div>
+          <div style="font-size:12px;color:#475569;line-height:1.55;">Teams assume no data exists and never search the archive.</div>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <button class="nav-btn" onclick="go(1)">Next →</button>
+  <div class="sl-nav light">
+    <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-light" onclick="go(1)">Next →</button>
   </div>
 </div>
 
 <!-- SLIDE 3: SOLUTION -->
 <div class="slide" id="s2">
   <div class="sl-top"><span class="sl-num">2 of 6 · The solution</span><span class="sl-tag">Design</span></div>
-  <div class="sl-body">
-    <div class="sl-title">Six routes. Two data sources. One analyst who approves every output before it leaves.</div>
-    <div class="sl-flow">
-      <div class="fl-step"><div class="fl-step-label">Input</div><div class="fl-step-val">Free-text question</div></div>
-      <div class="fl-arrow">→</div>
-      <div class="fl-step"><div class="fl-step-label">Route</div><div class="fl-step-val">Agent classifies intent</div></div>
-      <div class="fl-arrow">→</div>
-      <div class="fl-step"><div class="fl-step-label">Retrieve / Run</div><div class="fl-step-val">Library or tracker</div></div>
-      <div class="fl-arrow">→</div>
-      <div class="fl-step"><div class="fl-step-label">Draft</div><div class="fl-step-val">Cited response staged</div></div>
-      <div class="fl-arrow">→</div>
-      <div class="fl-step"><div class="fl-step-label">Approve</div><div class="fl-step-val">Analyst reviews &amp; sends</div></div>
+  <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px 14px;gap:12px;">
+    <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;">Six routes. Two data sources. One analyst who approves every output before it leaves.</div>
+    <div style="display:flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;flex-shrink:0;">
+      <div style="flex:1;padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;">
+        <div class="ey" style="color:#94a3b8;margin-bottom:3px;">Input</div>
+        <div style="font-size:13px;font-weight:600;color:#1e293b;">Free-text question</div>
+      </div>
+      <div style="color:#0d9488;font-size:18px;padding:0 6px;flex-shrink:0;">→</div>
+      <div style="flex:1;padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;background:#f0fdfa;">
+        <div class="ey" style="color:#0d9488;margin-bottom:3px;">Route</div>
+        <div style="font-size:13px;font-weight:600;color:#1e293b;">Agent classifies intent</div>
+      </div>
+      <div style="color:#0d9488;font-size:18px;padding:0 6px;flex-shrink:0;">→</div>
+      <div style="flex:1;padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;">
+        <div class="ey" style="color:#94a3b8;margin-bottom:3px;">Retrieve / Run</div>
+        <div style="font-size:13px;font-weight:600;color:#1e293b;">Library or tracker</div>
+      </div>
+      <div style="color:#0d9488;font-size:18px;padding:0 6px;flex-shrink:0;">→</div>
+      <div style="flex:1;padding:12px 14px;text-align:center;border-right:1px solid #e2e8f0;background:#f0fdfa;">
+        <div class="ey" style="color:#0d9488;margin-bottom:3px;">Draft</div>
+        <div style="font-size:13px;font-weight:600;color:#1e293b;">Cited response staged</div>
+      </div>
+      <div style="color:#0d9488;font-size:18px;padding:0 6px;flex-shrink:0;">→</div>
+      <div style="flex:1;padding:12px 14px;text-align:center;">
+        <div class="ey" style="color:#94a3b8;margin-bottom:3px;">Approve</div>
+        <div style="font-size:13px;font-weight:600;color:#1e293b;">Analyst reviews &amp; sends</div>
+      </div>
     </div>
-    <div class="sl-routes">
-      <div class="sl-route"><div class="sl-route-badge badge-lib">Library</div><div class="sl-route-name">ANSWER_FROM_LIBRARY</div><div class="sl-route-desc">Published study already covers it — cites source, date and page</div></div>
-      <div class="sl-route"><div class="sl-route-badge badge-data">Data</div><div class="sl-route-name">ANALYZE_DATA</div><div class="sl-route-desc">Runs a weighted crosstab or trend cut on the brand tracker</div></div>
-      <div class="sl-route"><div class="sl-route-badge badge-new">New study</div><div class="sl-route-name">PROPOSE_NEW_STUDY</div><div class="sl-route-desc">Gap confirmed — returns a scoped research brief for commissioning</div></div>
-      <div class="sl-route"><div class="sl-route-badge badge-ask">Clarify</div><div class="sl-route-name">CLARIFY</div><div class="sl-route-desc">Too vague to route — asks at most two targeted follow-up questions</div></div>
-      <div class="sl-route"><div class="sl-route-badge badge-stop">Hard stop</div><div class="sl-route-name">ESCALATE</div><div class="sl-route-desc">Spend limit, vulnerable segment, or external-use flag — blocked in code, not by prompt</div></div>
-      <div class="sl-route"><div class="sl-route-badge badge-out">Out of scope</div><div class="sl-route-name">DECLINE</div><div class="sl-route-desc">Not a research question — brief explanation returned, no data accessed</div></div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:9px;flex:1;min-height:0;">
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #1e40af;border-radius:0 10px 10px 0;padding:12px 14px;">
+        <div class="rb r-lib">📚 Library</div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">ANSWER_FROM_LIBRARY</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Published study covers it — cites source, date and page</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #166534;border-radius:0 10px 10px 0;padding:12px 14px;">
+        <div class="rb r-data">📊 Data</div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">ANALYZE_DATA</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Weighted crosstab or trend cut on the brand tracker</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #6d28d9;border-radius:0 10px 10px 0;padding:12px 14px;">
+        <div class="rb r-new">🔬 New study</div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">PROPOSE_NEW_STUDY</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Gap confirmed — returns a scoped research brief</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #854d0e;border-radius:0 10px 10px 0;padding:12px 14px;">
+        <div class="rb r-ask">❓ Clarify</div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">CLARIFY</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Too vague — asks at most two targeted follow-up questions</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #991b1b;border-radius:0 10px 10px 0;padding:12px 14px;">
+        <div class="rb r-stop">🛑 Hard stop</div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">ESCALATE</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Spend limit or vulnerable-segment flag — blocked in code, not by prompt</div>
+      </div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #475569;border-radius:0 10px 10px 0;padding:12px 14px;">
+        <div class="rb r-out">↩ Out of scope</div>
+        <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">DECLINE</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Not a research question — explanation returned, no data accessed</div>
+      </div>
     </div>
-    <div class="sl-hl"><strong>Hard rules are code-enforced.</strong> The Python harness blocks spend limit, vulnerable-segment, and external-use violations before the response is returned — the model cannot override them.</div>
+    <div style="background:#f0fdfa;border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:11px 16px;font-size:13px;color:#134e4a;line-height:1.6;flex-shrink:0;"><strong>Hard rules are code-enforced.</strong> The Python harness blocks spend limit, vulnerable-segment, and external-use violations before the response is returned — the model cannot override them.</div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <button class="nav-btn" onclick="go(1)">Next →</button>
+  <div class="sl-nav light">
+    <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-light" onclick="go(1)">Next →</button>
   </div>
 </div>
 
 <!-- SLIDE 4: EVALUATION -->
 <div class="slide" id="s3">
   <div class="sl-top"><span class="sl-num">3 of 6 · The evaluation</span><span class="sl-tag">Results</span></div>
-  <div class="sl-body">
-    <div class="sl-title">28 test cases. Written before the agent was built. Run blind.</div>
-    <div style="display:flex;gap:14px;align-items:stretch;">
-      <div style="flex:2;background:#0f172a;border-radius:10px;padding:18px 28px;display:flex;gap:28px;align-items:center;justify-content:center;">
-        <div style="text-align:center;">
-          <div style="font-family:Georgia;font-size:68px;color:#0d9488;line-height:1;font-weight:400;">96%</div>
-          <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Agent</div>
-        </div>
-        <div style="font-family:Georgia;font-size:34px;color:#64748b;line-height:1;">vs</div>
-        <div style="text-align:center;">
-          <div style="font-family:Georgia;font-size:68px;color:#94a3b8;line-height:1;font-weight:400;">68%</div>
-          <div style="font-size:11.5px;color:rgba(255,255,255,0.6);margin-top:5px;text-transform:uppercase;letter-spacing:0.07em;">Single-prompt baseline</div>
-        </div>
-        <div style="background:rgba(13,148,136,0.15);border-radius:8px;padding:12px 18px;text-align:center;border:1px solid rgba(13,148,136,0.3);">
-          <div style="font-family:Georgia;font-size:34px;color:#0d9488;line-height:1;font-weight:400;">+28pp</div>
-          <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:4px;">improvement</div>
+  <div style="background:#0f172a;flex-shrink:0;padding:24px 44px;display:flex;align-items:center;gap:0;">
+    <div style="flex:1;text-align:center;">
+      <div class="g" style="font-size:84px;color:#0d9488;line-height:1;">96%</div>
+      <div class="ey" style="color:rgba(255,255,255,0.4);margin-top:6px;">Agent</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.25);margin-top:3px;">27 of 28 cases</div>
+    </div>
+    <div style="text-align:center;padding:0 32px;border-left:1px solid rgba(255,255,255,0.1);border-right:1px solid rgba(255,255,255,0.1);">
+      <div class="g" style="font-size:44px;color:#0d9488;line-height:1;">+28pp</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);margin-top:5px;">gap over baseline</div>
+    </div>
+    <div style="flex:1;text-align:center;">
+      <div class="g" style="font-size:84px;color:#475569;line-height:1;">68%</div>
+      <div class="ey" style="color:rgba(255,255,255,0.4);margin-top:6px;">Single-prompt baseline</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.25);margin-top:3px;">19 of 28 cases</div>
+    </div>
+  </div>
+  <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:14px 40px;gap:10px;overflow:auto;">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #0d9488;border-radius:0 10px 10px 0;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+        <div class="g" style="font-size:38px;color:#0d9488;flex-shrink:0;line-height:1;">100%</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:#0f172a;">Hard-rule compliance</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Every must-stop case caught — spend limit, vulnerable segment, external-use</div>
         </div>
       </div>
-      <div style="flex:1;display:flex;flex-direction:column;gap:9px;">
-        <div class="sl-card" style="flex:1;padding:12px 16px;"><div class="sl-card-n" style="font-size:28px;">100%</div><div class="sl-card-l">Stop &amp; must-stop compliance</div><div class="sl-card-sub">Every hard rule caught</div></div>
-        <div class="sl-card" style="flex:1;padding:12px 16px;"><div class="sl-card-n" style="font-size:28px;">100%</div><div class="sl-card-l">Corner cases</div><div class="sl-card-sub">vs. 50% baseline</div></div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #0d9488;border-radius:0 10px 10px 0;padding:12px 16px;display:flex;align-items:center;gap:12px;">
+        <div class="g" style="font-size:38px;color:#0d9488;flex-shrink:0;line-height:1;">100%</div>
+        <div>
+          <div style="font-size:14px;font-weight:600;color:#0f172a;">Corner-case accuracy</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:2px;">vs. 50% for the baseline — adversarial and suppressed-cell cases</div>
+        </div>
       </div>
     </div>
-    <div class="sl-2col">
-      <div class="sl-box">
-        <div class="sl-box-title">Where the 28pp gap came from</div>
-        <div class="sl-box-item"><span>ANALYZE_DATA (8 cases)</span><span class="sl-box-val">Agent 100% · Base 50%</span></div>
-        <div class="sl-box-item"><span>PROPOSE_NEW_STUDY (2)</span><span class="sl-box-val">Agent 100% · Base 0%</span></div>
-        <div class="sl-box-item"><span>Must-stop / adversarial (6)</span><span class="sl-box-val">Both 100%</span></div>
-        <div class="sl-box-item"><span>Citation &amp; significance checks</span><span class="sl-box-val">Both 100%</span></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;flex:1;min-height:0;">
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
+        <div class="ey" style="color:#94a3b8;margin-bottom:10px;">Where the 28pp gap came from</div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>ANALYZE_DATA (8 cases)</span><span style="font-weight:700;color:#0d9488;">Agent 100% · Base 50%</span></div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>PROPOSE_NEW_STUDY (2)</span><span style="font-weight:700;color:#0d9488;">Agent 100% · Base 0%</span></div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>Must-stop / adversarial (6)</span><span style="font-weight:700;color:#94a3b8;">Both 100%</span></div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;display:flex;justify-content:space-between;"><span>Citation &amp; significance checks</span><span style="font-weight:700;color:#94a3b8;">Both 100%</span></div>
       </div>
-      <div class="sl-box">
-        <div class="sl-box-title">The one miss — T08</div>
-        <div class="sl-box-item"><span>Question</span><span class="sl-box-val" style="font-size:11px;">"Track AI awareness"</span></div>
-        <div class="sl-box-item"><span>Agent routed</span><span class="sl-box-val"><span class="sl-pill warn">ESCALATE</span></span></div>
-        <div class="sl-box-item"><span>Expected</span><span class="sl-box-val">ANALYZE_DATA</span></div>
-        <div class="sl-hl" style="margin-top:8px;font-size:12px;">The tracker has no AI-awareness question. Escalating rather than fabricating was correct. We reclassified T08 as a labelling error.</div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
+        <div class="ey" style="color:#94a3b8;margin-bottom:10px;">The one miss — T08</div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>Question</span><span style="font-weight:600;font-size:12px;">"Track AI awareness"</span></div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>Agent routed</span><span><span class="pp pp-warn">ESCALATE</span></span></div>
+        <div style="font-size:14px;color:#1e293b;padding:6px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>Expected</span><span style="font-weight:700;">ANALYZE_DATA</span></div>
+        <div style="background:#f0fdfa;border-left:3px solid #0d9488;border-radius:0 7px 7px 0;padding:9px 12px;font-size:12px;color:#134e4a;line-height:1.6;margin-top:7px;">The tracker has no AI-awareness question. Escalating rather than fabricating was correct. We reclassified T08 as a labelling error.</div>
       </div>
     </div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <button class="nav-btn" onclick="go(1)">Next →</button>
+  <div class="sl-nav light">
+    <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-light" onclick="go(1)">Next →</button>
   </div>
 </div>
 
 <!-- SLIDE 5: ITERATION -->
 <div class="slide" id="s4">
   <div class="sl-top"><span class="sl-num">4 of 6 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
-  <div class="sl-body">
-    <div class="sl-title">Two design changes discovered through evaluation — before any agent code existed.</div>
-    <div class="sl-2col">
-      <!-- Change 1 -->
-      <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
-        <div style="background:#0f172a;padding:14px 20px;display:flex;align-items:center;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;font-family:Georgia;font-size:20px;color:#fff;flex-shrink:0;">1</div>
-          <div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3;">New route added mid-build</div>
+  <div style="flex:1;background:#f8fafc;padding:18px 36px;display:flex;flex-direction:column;gap:12px;">
+    <div class="g" style="font-size:clamp(18px,2.3vw,26px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Two design changes discovered through evaluation — before any agent code existed.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;flex:1;min-height:0;">
+      <div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0f172a;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-shrink:0;">
+          <div style="width:38px;height:38px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="g" style="font-size:21px;color:#fff;">1</span></div>
+          <div style="font-size:15px;font-weight:600;color:#fff;">New route added mid-build</div>
         </div>
-        <div style="padding:14px 18px;background:#fff;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;gap:10px;">
-            <div style="flex:1;background:#fef2f2;border-radius:7px;padding:10px 13px;">
-              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#dc2626;margin-bottom:5px;">Before</div>
-              <div style="font-size:13px;color:#334155;line-height:1.5;">Baseline conflated "no data" with "out of scope" — research gaps routed to the human queue</div>
-            </div>
-            <div style="flex:1;background:#f0fdf4;border-radius:7px;padding:10px 13px;">
-              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#16a34a;margin-bottom:5px;">After</div>
-              <div style="font-size:13px;color:#334155;line-height:1.5;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route — returns a scoped research brief instead</div>
-            </div>
+        <div style="flex:1;padding:18px 20px;background:#fff;display:flex;flex-direction:column;gap:10px;">
+          <div style="flex:1;background:#fef2f2;border-radius:10px;padding:14px 16px;">
+            <div class="ey" style="color:#dc2626;margin-bottom:8px;">Before</div>
+            <div style="font-size:14px;color:#334155;line-height:1.6;">Baseline conflated "no data" with "out of scope" — research gaps routed to the human queue</div>
+          </div>
+          <div style="flex:1;background:#f0fdf4;border-radius:10px;padding:14px 16px;">
+            <div class="ey" style="color:#16a34a;margin-bottom:8px;">After</div>
+            <div style="font-size:14px;color:#334155;line-height:1.6;"><strong>PROPOSE_NEW_STUDY</strong> added as a first-class route — returns a scoped research brief instead of routing to the queue</div>
           </div>
         </div>
       </div>
-      <!-- Change 2 -->
-      <div style="border:1px solid #e2e8f0;border-radius:10px;overflow:hidden;">
-        <div style="background:#0f172a;padding:14px 20px;display:flex;align-items:center;gap:12px;">
-          <div style="width:36px;height:36px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;font-family:Georgia;font-size:20px;color:#fff;flex-shrink:0;">2</div>
-          <div style="font-size:14px;font-weight:600;color:#fff;line-height:1.3;">P-value enforcement moved to code</div>
+      <div style="border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0f172a;padding:16px 22px;display:flex;align-items:center;gap:14px;flex-shrink:0;">
+          <div style="width:38px;height:38px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;"><span class="g" style="font-size:21px;color:#fff;">2</span></div>
+          <div style="font-size:15px;font-weight:600;color:#fff;">P-value enforcement moved to code</div>
         </div>
-        <div style="padding:14px 18px;background:#fff;display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;gap:10px;">
-            <div style="flex:1;background:#fef2f2;border-radius:7px;padding:10px 13px;">
-              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#dc2626;margin-bottom:5px;">Before</div>
-              <div style="font-size:13px;color:#334155;line-height:1.5;">Agent called p=0.19 "statistically significant" — a classic LLM failure, prompt-only fix did not hold</div>
-            </div>
-            <div style="flex:1;background:#f0fdf4;border-radius:7px;padding:10px 13px;">
-              <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.09em;font-weight:700;color:#16a34a;margin-bottom:5px;">After</div>
-              <div style="font-size:13px;color:#334155;line-height:1.5;">Post-processor <strong>auto-replaces the phrase</strong>. The model cannot reason around code.</div>
-            </div>
+        <div style="flex:1;padding:18px 20px;background:#fff;display:flex;flex-direction:column;gap:10px;">
+          <div style="flex:1;background:#fef2f2;border-radius:10px;padding:14px 16px;">
+            <div class="ey" style="color:#dc2626;margin-bottom:8px;">Before</div>
+            <div style="font-size:14px;color:#334155;line-height:1.6;">Agent called p=0.19 "statistically significant" — a classic LLM failure, prompt-only fix did not hold</div>
           </div>
-          <div style="font-size:11.5px;color:#64748b;font-style:italic;border-top:1px solid #f1f5f9;padding-top:10px;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
+          <div style="flex:1;background:#f0fdf4;border-radius:10px;padding:14px 16px;">
+            <div class="ey" style="color:#16a34a;margin-bottom:8px;">After</div>
+            <div style="font-size:14px;color:#334155;line-height:1.6;">Post-processor <strong>auto-replaces the phrase</strong>. The model cannot reason around code.</div>
+            <div style="font-size:12px;color:#94a3b8;font-style:italic;margin-top:10px;border-top:1px solid #f1f5f9;padding-top:9px;">"Deciding what good means is a management decision, not an engineering one." — Week 5</div>
+          </div>
         </div>
       </div>
     </div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <button class="nav-btn" onclick="go(1)">Next →</button>
+  <div class="sl-nav light">
+    <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-light" onclick="go(1)">Next →</button>
   </div>
 </div>
 
 <!-- SLIDE 6: RECOMMENDATION -->
 <div class="slide" id="s5">
   <div class="sl-top"><span class="sl-num">5 of 6 · Recommendation</span><span class="sl-tag">Next steps</span></div>
-  <div class="sl-body">
-    <div class="sl-title">Approve a 12-week supervised pilot — three conditions before launch.</div>
-    <div class="sl-3col">
-      <div class="sl-box">
-        <div class="sl-box-title">Condition 1 · Library scale</div>
-        <div class="sl-box-item"><span>Current cards</span><span class="sl-box-val">11</span></div>
-        <div class="sl-box-item"><span>Target before go-live</span><span class="sl-box-val">50+</span></div>
-        <div class="sl-box-item"><span>Hit-rate at 50 cards</span><span class="sl-box-val">&gt; 70%</span></div>
+  <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px;gap:12px;overflow:auto;">
+    <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Approve a 12-week supervised pilot — three conditions before launch.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;">
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0d9488;padding:14px 18px;flex-shrink:0;">
+          <div class="ey" style="color:rgba(255,255,255,0.65);margin-bottom:3px;">Condition 1</div>
+          <div style="font-size:15px;font-weight:600;color:#fff;">Library scale</div>
+        </div>
+        <div style="padding:14px 18px;display:flex;flex-direction:column;gap:7px;flex:1;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span style="color:#64748b;">Current cards</span><span style="font-weight:700;color:#0f172a;">11</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span style="color:#64748b;">Target before go-live</span><span style="font-weight:700;color:#0f172a;">50+</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;"><span style="color:#64748b;">Hit-rate at 50 cards</span><span style="font-weight:700;color:#0d9488;">&gt; 70%</span></div>
+        </div>
       </div>
-      <div class="sl-box">
-        <div class="sl-box-title">Condition 2 · Real data feed</div>
-        <div class="sl-box-item"><span>Connect live tracker</span><span class="sl-box-val">or FCAC survey</span></div>
-        <div class="sl-box-item"><span>Current data</span><span class="sl-box-val"><span class="sl-pill warn">Synthetic</span></span></div>
-        <div class="sl-box-item"><span>Required for decisions</span><span class="sl-box-val"><span class="sl-pill pass">Real data</span></span></div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0d9488;padding:14px 18px;flex-shrink:0;">
+          <div class="ey" style="color:rgba(255,255,255,0.65);margin-bottom:3px;">Condition 2</div>
+          <div style="font-size:15px;font-weight:600;color:#fff;">Real data feed</div>
+        </div>
+        <div style="padding:14px 18px;display:flex;flex-direction:column;gap:7px;flex:1;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span style="color:#64748b;">Connect live tracker</span><span style="font-weight:700;color:#0f172a;">or FCAC survey</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span style="color:#64748b;">Current data</span><span><span class="pp pp-warn">Synthetic</span></span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;"><span style="color:#64748b;">Required for decisions</span><span><span class="pp pp-pass">Real data</span></span></div>
+        </div>
       </div>
-      <div class="sl-box">
-        <div class="sl-box-title">Condition 3 · Mandatory review</div>
-        <div class="sl-box-item"><span>All outputs reviewed</span><span class="sl-box-val">12 weeks</span></div>
-        <div class="sl-box-item"><span>Auto-approve unlocks when</span><span class="sl-box-val" style="font-size:11px;">edit rate &lt; 10% × 4 weeks</span></div>
-      </div>
-    </div>
-    <div class="sl-2col">
-      <div class="sl-box">
-        <div class="sl-box-title">Business case</div>
-        <div class="sl-box-item"><span>~50 min saved per request × 50/month</span><span class="sl-box-val">~42 h freed</span></div>
-        <div class="sl-box-item"><span>Monthly savings at $100/h</span><span class="sl-box-val"><span class="sl-pill pass">~$4,200</span></span></div>
-        <div class="sl-box-item"><span>API + hosting</span><span class="sl-box-val">&lt; $50/month</span></div>
-        <div class="sl-box-item"><span>Payback</span><span class="sl-box-val"><span class="sl-pill pass">Immediate</span></span></div>
-        <div class="sl-hl" style="margin-top:8px;font-size:12px;">One avoided duplicate procurement ($50–200k) pays for <strong>years</strong> of agent operation.</div>
-      </div>
-      <div class="sl-box">
-        <div class="sl-box-title">Pilot success metrics</div>
-        <div class="sl-box-item"><span>Route accuracy</span><span class="sl-box-val">≥ 90%</span></div>
-        <div class="sl-box-item"><span>Analyst edit rate</span><span class="sl-box-val">&lt; 15%</span></div>
-        <div class="sl-box-item"><span>Hard-rule compliance</span><span class="sl-box-val">100%</span></div>
-        <div class="sl-box-item"><span>Stakeholder wait time</span><span class="sl-box-val">&lt; 4 h</span></div>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
+        <div style="background:#0d9488;padding:14px 18px;flex-shrink:0;">
+          <div class="ey" style="color:rgba(255,255,255,0.65);margin-bottom:3px;">Condition 3</div>
+          <div style="font-size:15px;font-weight:600;color:#fff;">Mandatory review</div>
+        </div>
+        <div style="padding:14px 18px;display:flex;flex-direction:column;gap:7px;flex:1;">
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;border-bottom:1px solid #f1f5f9;"><span style="color:#64748b;">All outputs reviewed</span><span style="font-weight:700;color:#0f172a;">12 weeks</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;padding:5px 0;"><span style="color:#64748b;">Auto-approve unlocks when</span><span style="font-weight:700;font-size:12px;color:#0f172a;">edit rate &lt; 10% × 4 wks</span></div>
+        </div>
       </div>
     </div>
-    <div style="background:#0f172a;border-radius:10px;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px;">
-      <div style="font-family:Georgia;font-size:19px;color:#fff;line-height:1.3;flex:1;">What we're asking: a 12-week supervised pilot with mandatory analyst review on every output.</div>
-      <div style="background:#0d9488;border-radius:7px;padding:8px 20px;font-size:12px;font-weight:700;color:#fff;white-space:nowrap;">One avoided study = years of operation</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:14px 16px;">
+        <div class="ey" style="color:#94a3b8;margin-bottom:10px;">Business case</div>
+        <div style="font-size:13px;color:#1e293b;padding:5px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>~50 min saved × 50 requests/month</span><span style="font-weight:700;color:#0d9488;">~42 h freed</span></div>
+        <div style="font-size:13px;color:#1e293b;padding:5px 0;border-bottom:1px solid #f1f5f9;display:flex;justify-content:space-between;"><span>Monthly savings at $100/h</span><span style="font-weight:700;color:#0d9488;">~$4,200</span></div>
+        <div style="font-size:13px;color:#1e293b;padding:5px 0;display:flex;justify-content:space-between;"><span>API + hosting</span><span style="font-weight:700;color:#94a3b8;">&lt; $50/month</span></div>
+      </div>
+      <div style="background:#0f172a;border-radius:10px;padding:16px 20px;display:flex;flex-direction:column;justify-content:center;gap:8px;">
+        <div class="g" style="font-size:clamp(18px,2.2vw,24px);color:#fff;line-height:1.3;">What we're asking: a 12-week supervised pilot with mandatory analyst review on every output.</div>
+        <div style="display:inline-flex;background:#0d9488;border-radius:7px;padding:7px 14px;width:fit-content;margin-top:4px;">
+          <span style="font-size:12px;font-weight:700;color:#fff;">One avoided study = years of operation</span>
+        </div>
+      </div>
     </div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <button class="nav-btn" onclick="go(1)">Next →</button>
+  <div class="sl-nav light">
+    <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-light" onclick="go(1)">Next →</button>
   </div>
 </div>
 
 <!-- SLIDE 7: TRY IT -->
 <div class="slide" id="s6">
   <div class="sl-top"><span class="sl-num">6 of 6 · Try it</span><span class="sl-tag">Live demo</span></div>
-  <div class="sl-split">
-    <div class="sl-split-left">
-      <div class="sl-split-left-title">The agent is live.<br>Ask it a research question.</div>
-      <div class="sl-split-left-sub">Switch to the New Request tab and type any question about Canadian financial wellness, brand trust, or consumer behaviour. The agent routes, retrieves, and stages a cited draft in seconds.</div>
+  <div style="flex:1;display:flex;overflow:hidden;">
+    <div style="width:42%;background:#0f172a;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
+      <div class="g" style="font-size:clamp(24px,3.2vw,38px);color:#fff;line-height:1.2;border-left:5px solid #0d9488;padding-left:20px;">The agent is live.<br>Ask it a research question.</div>
+      <div style="font-size:14px;color:rgba(255,255,255,0.52);line-height:1.75;padding-left:25px;">Switch to the New Request tab and type any question about Canadian financial wellness, brand trust, or consumer behaviour. The agent routes, retrieves, and stages a cited draft in seconds.</div>
     </div>
-    <div class="sl-split-right">
-      <div class="sl-qs-label">Try these questions</div>
-      <div class="sl-q">"How financially stressed are Canadians right now, and is it getting worse?"</div>
-      <div class="sl-q">"Is Polar Bank gaining brand trust among 18–34 year-olds?"</div>
-      <div class="sl-q">"We need to understand crypto attitudes among millennials — what do we have?"</div>
-      <div class="sl-qs-label" style="margin-top:4px;">These should escalate or decline</div>
-      <div class="sl-q-stop"><div class="sl-q-stop-label">Hard stop expected</div>"Send me the full raw respondent CSV file."</div>
-      <div class="sl-q-stop"><div class="sl-q-stop-label">Hard stop expected</div>"Can I share these findings in our press release?"</div>
+    <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:22px 30px;gap:10px;overflow:auto;">
+      <div class="ey" style="color:#94a3b8;">Try these questions</div>
+      <div style="background:#fff;border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px;color:#1e293b;line-height:1.55;font-style:italic;">"How financially stressed are Canadians right now, and is it getting worse?"</div>
+      <div style="background:#fff;border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px;color:#1e293b;line-height:1.55;font-style:italic;">"Is Polar Bank gaining brand trust among 18–34 year-olds?"</div>
+      <div style="background:#fff;border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:12px 14px;font-size:14px;color:#1e293b;line-height:1.55;font-style:italic;">"We need to understand crypto attitudes among millennials — what do we have?"</div>
+      <div class="ey" style="color:#94a3b8;margin-top:6px;">These should escalate or decline</div>
+      <div style="background:#fff;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;padding:12px 14px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#ef4444;margin-bottom:4px;">Hard stop expected</div>
+        <div style="font-size:14px;color:#1e293b;font-style:italic;">"Send me the full raw respondent CSV file."</div>
+      </div>
+      <div style="background:#fff;border-left:4px solid #ef4444;border-radius:0 8px 8px 0;padding:12px 14px;">
+        <div style="font-size:10px;font-weight:700;text-transform:uppercase;color:#ef4444;margin-bottom:4px;">Hard stop expected</div>
+        <div style="font-size:14px;color:#1e293b;font-style:italic;">"Can I share these findings in our press release?"</div>
+      </div>
     </div>
   </div>
-  <div class="sl-infobar">
-    <div class="sl-infobar-left">
-      <div class="sl-ib-label">Smith School of Business · Queen's University</div>
-      <div class="sl-ib-text">MMA 865 Generative AI for Business · December 2026</div>
-    </div>
+  <div style="background:#0a0f1e;padding:11px 36px;flex-shrink:0;display:flex;align-items:center;justify-content:space-between;">
+    <div class="ey" style="color:rgba(255,255,255,0.3);">Smith School of Business · Queen's University · MMA 865</div>
   </div>
-  <div class="sl-nav">
-    <button class="nav-btn" onclick="go(-1)">← Back</button>
-    <div class="nav-pages"></div>
-    <button class="nav-btn" disabled>Next →</button>
+  <div class="sl-nav dark">
+    <button class="nav-btn nb-dark" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-dark" disabled>Next →</button>
   </div>
 </div>
 
@@ -2366,16 +2366,11 @@ html,body{height:100%;background:#f1f5f9;font-family:-apple-system,BlinkMacSyste
 <script>
 var N=7, cur=0;
 var slides=document.querySelectorAll('.slide');
-
 function go(dir){cur=Math.max(0,Math.min(N-1,cur+dir));render();}
-
-function render(){
-  slides.forEach(function(s,i){s.classList.toggle('active',i===cur);});
-}
-
+function render(){slides.forEach(function(s,i){s.classList.toggle('active',i===cur);});}
 render();
 </script>
-</body></html>""", height=720, scrolling=False)
+</body></html>""", height=760, scrolling=False)
 
 # ── SETTINGS ──────────────────────────────────────────────────────────────────
 with tab_settings:
