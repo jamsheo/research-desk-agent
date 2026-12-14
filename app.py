@@ -784,6 +784,7 @@ with tab_run:
             "source": "FP Canada Financial Stress Index 2025",
             "date": "May 2025",
             "explore_query": None,
+            "report_url": "https://www.fpcanada.ca/planners/resources/research",
         },
         {
             "tag": "Brand Trust",
@@ -793,6 +794,7 @@ with tab_run:
             "source": "Brand Monitoring Tracker Q4 2026",
             "date": "Dec 2026",
             "explore_query": "Show me Polar Bank brand trust scores by age segment and how they have trended over the past four quarters",
+            "report_url": None,
         },
         {
             "tag": "Digital Banking",
@@ -802,6 +804,7 @@ with tab_run:
             "source": "J.D. Power Canadian Retail Banking Satisfaction Study 2025",
             "date": "Sep 2025",
             "explore_query": None,
+            "report_url": "https://www.jdpower.com/business/resources/jd-power-2025-canada-retail-banking-satisfaction-study",
         },
         {
             "tag": "Payments",
@@ -811,6 +814,7 @@ with tab_run:
             "source": "Payments Canada Canadian Payment Methods and Trends 2024",
             "date": "Nov 2024",
             "explore_query": None,
+            "report_url": "https://www.payments.ca/resources/research-insights/canadian-payment-methods-and-trends",
         },
     ]
 
@@ -819,7 +823,7 @@ with tab_run:
     for c in _LATEST_INSIGHTS:
         if c.get("explore_query"):
             eq = c["explore_query"].replace("'", "\\'")
-            explore_html = (
+            action_html = (
                 '<a href="#" onclick="'
                 '(function(){'
                 'var ta=window.parent.document.querySelector(\'textarea[aria-label]\');'
@@ -834,8 +838,14 @@ with tab_run:
                 'style="font-size:11px;color:#0d9488;font-weight:600;text-decoration:none;'
                 'display:inline-flex;align-items:center;gap:3px;">→ Explore in agent</a>'
             )
+        elif c.get("report_url"):
+            action_html = (
+                f'<a href="{c["report_url"]}" target="_blank" '
+                f'style="font-size:11px;color:#6d28d9;font-weight:600;text-decoration:none;'
+                f'display:inline-flex;align-items:center;gap:3px;">→ Read report</a>'
+            )
         else:
-            explore_html = ""
+            action_html = ""
         _insight_cards_html += (
             f'<div style="flex:1;min-width:200px;background:#fff;border:1px solid #d4dfe8;'
             f'border-top:3px solid {c["tag_color"]};border-radius:10px;padding:14px 16px;'
@@ -847,7 +857,7 @@ with tab_run:
             f'<div style="font-size:11px;color:#64748b;border-top:1px solid #e8eff5;padding-top:8px;'
             f'display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;">'
             f'<span>{c["source"]} &nbsp;·&nbsp; {c["date"]}</span>'
-            f'{explore_html}'
+            f'{action_html}'
             f'</div></div>'
         )
 
