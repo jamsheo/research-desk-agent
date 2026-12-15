@@ -2194,7 +2194,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 2: PROBLEM -->
 <div class="slide" id="s1">
-  <div class="sl-top"><span class="sl-num">1 of 7 · The problem</span><span class="sl-tag">Context</span></div>
+  <div class="sl-top"><span class="sl-num">1 of 8 · The problem</span><span class="sl-tag">Context</span></div>
   <div style="flex:1;display:flex;overflow:hidden;">
     <div style="width:34%;background:#0f172a;padding:28px 32px;display:flex;flex-direction:column;justify-content:center;gap:20px;">
       <div class="g" style="font-size:clamp(22px,2.8vw,30px);color:#fff;line-height:1.3;border-left:4px solid #0d9488;padding-left:16px;">The insights are there. Nobody can find them fast enough to use them.</div>
@@ -2243,9 +2243,54 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
   </div>
 </div>
 
+<!-- SLIDE NEW: HOW IT WORKS -->
+<div class="slide" id="s_flow">
+  <div class="sl-top"><span class="sl-num">2 of 8 · How it works</span><span class="sl-tag">The flow</span></div>
+  <div style="flex:1;background:#0f172a;display:flex;flex-direction:column;padding:28px 44px 20px;gap:18px;">
+    <div class="g" style="font-size:clamp(20px,2.5vw,30px);color:#fff;line-height:1.2;border-left:5px solid #0d9488;padding-left:18px;flex-shrink:0;">From passive signal to deep analysis — in one system.</div>
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0;">
+      <div style="background:rgba(13,148,136,0.08);border:1px solid rgba(13,148,136,0.3);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">📡</div>
+          <div><div class="ey" style="color:#5eead4;margin-bottom:2px;">Step 1 · Push</div><div style="font-size:18px;font-weight:700;color:#fff;">Surface</div></div>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;">Latest Insights automatically surfaces the most important movements from each new tracker wave. You don't need to know what to ask — the system tells you what changed.</div>
+        <div style="background:rgba(255,255,255,0.06);border-left:3px solid #0d9488;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6;font-style:italic;">"Polar Bank trust fell 4pp among 25–34s last quarter — below the market average."</div>
+        <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.45);">Solves the 60–70% of insights that go unused because nobody searches</div>
+      </div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#1e40af;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">💬</div>
+          <div><div class="ey" style="color:#93c5fd;margin-bottom:2px;">Step 2 · Pull</div><div style="font-size:18px;font-weight:700;color:#fff;">Query</div></div>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;">Ask a plain-language question. The agent classifies intent, decides whether the answer lives in the research library or the brand tracker, and retrieves the evidence.</div>
+        <div style="background:rgba(255,255,255,0.06);border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6;font-style:italic;">"Is Polar Bank gaining brand trust among 18–34 year-olds?"</div>
+        <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.45);">6 routes · library search or tracker analysis · cited draft staged for analyst approval</div>
+      </div>
+      <div style="background:rgba(22,101,52,0.12);border:1px solid rgba(22,101,52,0.4);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <div style="width:40px;height:40px;border-radius:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">📊</div>
+          <div><div class="ey" style="color:#86efac;margin-bottom:2px;">Step 3 · Depth</div><div style="font-size:18px;font-weight:700;color:#fff;">Analyze</div></div>
+        </div>
+        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;">For tracker questions, full brand science on demand: trend analysis, competitor benchmarking across all 6 banks, and key driver analysis — structured as Signal → Diagnosis → Implication.</div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.8);"><strong style="color:#86efac;">Signal</strong> · what moved, benchmarked against all 6 competitors</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.8);"><strong style="color:#86efac;">Diagnosis</strong> · funnel drill-down: awareness → consideration → trust</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.8);"><strong style="color:#86efac;">Implication</strong> · verdict sentence + one actionable recommendation</div>
+        </div>
+        <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.45);">Statistical significance enforced in code · suppression at n &lt; 50</div>
+      </div>
+    </div>
+  </div>
+  <div class="sl-nav dark">
+    <button class="nav-btn nb-dark" onclick="go(-1)">← Back</button>
+    <button class="nav-btn nb-dark" onclick="go(1)">Next →</button>
+  </div>
+</div>
+
 <!-- SLIDE 3: SOLUTION -->
 <div class="slide" id="s2">
-  <div class="sl-top"><span class="sl-num">2 of 7 · The solution</span><span class="sl-tag">Design</span></div>
+  <div class="sl-top"><span class="sl-num">3 of 8 · The solution</span><span class="sl-tag">Design</span></div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px 14px;gap:12px;">
     <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;">Six routes. Two data sources. One analyst who approves every output before it leaves.</div>
     <div style="display:flex;align-items:center;background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;flex-shrink:0;">
@@ -2319,7 +2364,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 4: EVALUATION -->
 <div class="slide" id="s3">
-  <div class="sl-top"><span class="sl-num">3 of 7 · The evaluation</span><span class="sl-tag">Results</span></div>
+  <div class="sl-top"><span class="sl-num">4 of 8 · The evaluation</span><span class="sl-tag">Results</span></div>
   <div style="background:#0f172a;flex-shrink:0;padding:24px 44px;display:flex;align-items:center;gap:0;">
     <div style="flex:1;text-align:center;">
       <div class="g" style="font-size:84px;color:#0d9488;line-height:1;">96%</div>
@@ -2378,7 +2423,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 5: ITERATION -->
 <div class="slide" id="s4">
-  <div class="sl-top"><span class="sl-num">4 of 7 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
+  <div class="sl-top"><span class="sl-num">5 of 8 · What evaluation changed</span><span class="sl-tag">Iteration</span></div>
   <div style="flex:1;display:flex;overflow:hidden;">
     <!-- Card 1 -->
     <div style="flex:1;border-right:1px solid #e2e8f0;display:flex;flex-direction:column;">
@@ -2437,7 +2482,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 6: RECOMMENDATION -->
 <div class="slide" id="s5">
-  <div class="sl-top"><span class="sl-num">5 of 7 · Recommendation</span><span class="sl-tag">Next steps</span></div>
+  <div class="sl-top"><span class="sl-num">6 of 8 · Recommendation</span><span class="sl-tag">Next steps</span></div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px;gap:12px;overflow:auto;">
     <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Approve a 12-week supervised pilot — three conditions before launch.</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;flex:1;min-height:0;">
@@ -2497,7 +2542,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 7: ROADMAP -->
 <div class="slide" id="s6">
-  <div class="sl-top"><span class="sl-num">6 of 7 · Roadmap</span><span class="sl-tag">Next phases</span></div>
+  <div class="sl-top"><span class="sl-num">7 of 8 · Roadmap</span><span class="sl-tag">Next phases</span></div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px;gap:14px;overflow:auto;">
     <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Three phases move from validated pilot to a system that surfaces brand signals before anyone asks.</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0;">
@@ -2560,7 +2605,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 <!-- SLIDE 8: TRY IT -->
 <div class="slide" id="s7">
-  <div class="sl-top"><span class="sl-num">7 of 7 · Try it</span><span class="sl-tag">Live demo</span></div>
+  <div class="sl-top"><span class="sl-num">8 of 8 · Try it</span><span class="sl-tag">Live demo</span></div>
   <div style="flex:1;display:flex;overflow:hidden;">
     <div style="width:42%;background:#0f172a;padding:36px 40px;display:flex;flex-direction:column;justify-content:center;gap:18px;">
       <div class="g" style="font-size:clamp(24px,3.2vw,38px);color:#fff;line-height:1.2;border-left:5px solid #0d9488;padding-left:20px;">The agent is live.<br>Ask it a research question.</div>
@@ -2593,7 +2638,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 
 </div>
 <script>
-var N=8, cur=0;
+var N=9, cur=0;
 var slides=document.querySelectorAll('.slide');
 function go(dir){cur=Math.max(0,Math.min(N-1,cur+dir));render();}
 function render(){slides.forEach(function(s,i){s.classList.toggle('active',i===cur);});}
