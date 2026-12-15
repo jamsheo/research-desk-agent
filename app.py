@@ -2249,36 +2249,41 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
   <div style="flex:1;background:#0f172a;display:flex;flex-direction:column;padding:28px 44px 20px;gap:18px;">
     <div class="g" style="font-size:clamp(20px,2.5vw,30px);color:#fff;line-height:1.2;border-left:5px solid #0d9488;padding-left:18px;flex-shrink:0;">From passive signal to deep analysis — in one system.</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px;flex:1;min-height:0;">
-      <div style="background:rgba(13,148,136,0.08);border:1px solid rgba(13,148,136,0.3);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">📡</div>
-          <div><div class="ey" style="color:#5eead4;margin-bottom:2px;">Step 1 · Push</div><div style="font-size:18px;font-weight:700;color:#fff;">Surface</div></div>
+      <div style="background:rgba(13,148,136,0.08);border:1px solid rgba(13,148,136,0.3);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#0d9488;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;">📡</div>
+          <div><div class="ey" style="color:#5eead4;margin-bottom:3px;font-size:0.75rem;">Step 1 · Push</div><div style="font-size:22px;font-weight:700;color:#fff;">Surface</div></div>
         </div>
-        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;">Latest Insights automatically surfaces the most important movements from each new tracker wave. You don't need to know what to ask — the system tells you what changed.</div>
-        <div style="background:rgba(255,255,255,0.06);border-left:3px solid #0d9488;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6;font-style:italic;">"Polar Bank trust fell 4pp among 25–34s last quarter — below the market average."</div>
-        <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.45);">Solves the 60–70% of insights that go unused because nobody searches</div>
+        <div style="font-size:15px;color:rgba(255,255,255,0.80);line-height:1.7;">Latest Insights automatically surfaces the most important movements from each new tracker wave. You don't need to know what to ask — the system tells you what changed.</div>
+        <div style="background:rgba(255,255,255,0.07);border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:14px 16px;font-size:14px;color:rgba(255,255,255,0.90);line-height:1.65;font-style:italic;">"Polar Bank trust fell 4pp among 25–34s last quarter — below the market average."</div>
+        <div style="margin-top:auto;font-size:13px;color:rgba(255,255,255,0.50);">Solves the 60–70% of insights that go unused because nobody searches</div>
       </div>
-      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:#1e40af;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">💬</div>
-          <div><div class="ey" style="color:#93c5fd;margin-bottom:2px;">Step 2 · Pull</div><div style="font-size:18px;font-weight:700;color:#fff;">Query</div></div>
+      <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.12);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#1e40af;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;">💬</div>
+          <div><div class="ey" style="color:#93c5fd;margin-bottom:3px;font-size:0.75rem;">Step 2 · Pull</div><div style="font-size:22px;font-weight:700;color:#fff;">Query</div></div>
         </div>
-        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;">Ask a plain-language question. The agent classifies intent, decides whether the answer lives in the research library or the brand tracker, and retrieves the evidence.</div>
-        <div style="background:rgba(255,255,255,0.06);border-left:3px solid #3b82f6;border-radius:0 8px 8px 0;padding:11px 14px;font-size:12px;color:rgba(255,255,255,0.85);line-height:1.6;font-style:italic;">"Is Polar Bank gaining brand trust among 18–34 year-olds?"</div>
-        <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.45);">6 routes · library search or tracker analysis · cited draft staged for analyst approval</div>
+        <div style="font-size:15px;color:rgba(255,255,255,0.80);line-height:1.7;">Ask a plain-language question. The agent classifies intent, decides whether the answer lives in the research library or the brand tracker, and retrieves the evidence.</div>
+        <div style="background:rgba(255,255,255,0.07);border-left:4px solid #3b82f6;border-radius:0 8px 8px 0;padding:14px 16px;font-size:14px;color:rgba(255,255,255,0.90);line-height:1.65;font-style:italic;">"Is Polar Bank gaining brand trust among 18–34 year-olds?"</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(255,255,255,0.05);border-radius:7px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,0.75);">📚 Routes to <strong style="color:#fff;">library</strong> for published studies</div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:7px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,0.75);">📊 Routes to <strong style="color:#fff;">tracker</strong> for brand data</div>
+          <div style="background:rgba(255,255,255,0.05);border-radius:7px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,0.75);">✅ Cited draft <strong style="color:#fff;">staged for analyst approval</strong></div>
+        </div>
+        <div style="margin-top:auto;font-size:13px;color:rgba(255,255,255,0.50);">6 routes · no question is left unanswered</div>
       </div>
-      <div style="background:rgba(22,101,52,0.12);border:1px solid rgba(22,101,52,0.4);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:14px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <div style="width:40px;height:40px;border-radius:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:20px;">📊</div>
-          <div><div class="ey" style="color:#86efac;margin-bottom:2px;">Step 3 · Depth</div><div style="font-size:18px;font-weight:700;color:#fff;">Analyze</div></div>
+      <div style="background:rgba(22,101,52,0.12);border:1px solid rgba(22,101,52,0.4);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:16px;">
+        <div style="display:flex;align-items:center;gap:14px;">
+          <div style="width:48px;height:48px;border-radius:50%;background:#166534;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:24px;">📊</div>
+          <div><div class="ey" style="color:#86efac;margin-bottom:3px;font-size:0.75rem;">Step 3 · Depth</div><div style="font-size:22px;font-weight:700;color:#fff;">Analyze</div></div>
         </div>
-        <div style="font-size:13px;color:rgba(255,255,255,0.75);line-height:1.65;">For tracker questions, full brand science on demand: trend analysis, competitor benchmarking across all 6 banks, and key driver analysis — structured as Signal → Diagnosis → Implication.</div>
-        <div style="display:flex;flex-direction:column;gap:6px;">
-          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.8);"><strong style="color:#86efac;">Signal</strong> · what moved, benchmarked against all 6 competitors</div>
-          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.8);"><strong style="color:#86efac;">Diagnosis</strong> · funnel drill-down: awareness → consideration → trust</div>
-          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:8px 12px;font-size:11px;color:rgba(255,255,255,0.8);"><strong style="color:#86efac;">Implication</strong> · verdict sentence + one actionable recommendation</div>
+        <div style="font-size:15px;color:rgba(255,255,255,0.80);line-height:1.7;">For tracker questions, full brand science on demand: trend analysis, competitor benchmarking across all 6 banks, and key driver analysis.</div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,0.85);"><strong style="color:#86efac;">Signal</strong> · what moved, benchmarked against all 6 competitors</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,0.85);"><strong style="color:#86efac;">Diagnosis</strong> · funnel drill-down: awareness → consideration → trust</div>
+          <div style="background:rgba(255,255,255,0.06);border-radius:7px;padding:10px 14px;font-size:13px;color:rgba(255,255,255,0.85);"><strong style="color:#86efac;">Implication</strong> · verdict sentence + one actionable recommendation</div>
         </div>
-        <div style="margin-top:auto;font-size:11px;color:rgba(255,255,255,0.45);">Statistical significance enforced in code · suppression at n &lt; 50</div>
+        <div style="margin-top:auto;font-size:13px;color:rgba(255,255,255,0.50);">Statistical significance enforced in code · suppression at n &lt; 50</div>
       </div>
     </div>
   </div>
