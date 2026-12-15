@@ -2208,31 +2208,31 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
         <div style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #0d9488;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;">
           <div class="g" style="font-size:50px;color:#0d9488;line-height:1;">$10–30M</div>
           <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">spent annually on research</div>
-          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">per major Canadian retail bank</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">per major Canadian retail bank — brand tracking, syndicated studies, bespoke surveys</div>
         </div>
         <div style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #dc2626;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;">
           <div class="g" style="font-size:50px;color:#dc2626;line-height:1;">60–70%</div>
-          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">goes unused within 12 months</div>
-          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">not because it's bad — can't be found</div>
+          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">of insights go unused within 12 months</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">not because the work is bad — nobody can find it fast enough to use it</div>
         </div>
         <div style="background:#fff;border:1px solid #e2e8f0;border-top:4px solid #d97706;border-radius:12px;padding:24px 20px;display:flex;flex-direction:column;">
-          <div class="g" style="font-size:50px;color:#d97706;line-height:1;">2+ days</div>
-          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">to answer one ad-hoc question</div>
-          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">40–75 analyst hours per month</div>
+          <div class="g" style="font-size:50px;color:#d97706;line-height:1;">$50–200k</div>
+          <div style="font-size:15px;font-weight:600;color:#1e293b;margin-top:10px;">per duplicate study commissioned</div>
+          <div style="font-size:12px;color:#94a3b8;margin-top:5px;">teams buy research that already exists — one avoided study pays for years of operation</div>
         </div>
       </div>
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
         <div style="background:#f0fdfa;border-top:3px solid #0d9488;border-radius:8px;padding:14px 16px;">
-          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Access speed</div>
-          <div style="font-size:12px;color:#475569;line-height:1.55;">By the time the analyst answers, the stakeholder has already moved on.</div>
+          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">2+ days · 40–75 h/month</div>
+          <div style="font-size:12px;color:#475569;line-height:1.55;">Analyst time spent locating decks, re-running tracker cuts, and verifying base sizes — before writing a single word.</div>
         </div>
         <div style="background:#fef2f2;border-top:3px solid #dc2626;border-radius:8px;padding:14px 16px;">
           <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Duplicate procurement</div>
-          <div style="font-size:12px;color:#475569;line-height:1.55;">Teams commission the same study independently — $50–200k per wave.</div>
+          <div style="font-size:12px;color:#475569;line-height:1.55;">Marketing and strategy teams commission identical studies independently. The research already existed.</div>
         </div>
         <div style="background:#fefce8;border-top:3px solid #d97706;border-radius:8px;padding:14px 16px;">
-          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Gut-over-evidence</div>
-          <div style="font-size:12px;color:#475569;line-height:1.55;">Teams assume no data exists and never search the archive.</div>
+          <div style="font-size:14px;font-weight:700;color:#0f172a;margin-bottom:5px;">Decisions without evidence</div>
+          <div style="font-size:12px;color:#475569;line-height:1.55;">Teams assume no data exists and act on intuition. The archive had the answer — it was never searched.</div>
         </div>
       </div>
     </div>
@@ -2283,7 +2283,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
       <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #166534;border-radius:0 10px 10px 0;padding:12px 14px;">
         <div class="rb r-data">📊 Data</div>
         <div style="font-size:13px;font-weight:700;color:#0f172a;margin-bottom:3px;">ANALYZE_DATA</div>
-        <div style="font-size:12px;color:#64748b;line-height:1.5;">Weighted crosstab or trend cut on the brand tracker</div>
+        <div style="font-size:12px;color:#64748b;line-height:1.5;">Trend analysis, competitor benchmarking, and key driver analysis on the brand tracker — statistical significance enforced in code</div>
       </div>
       <div style="background:#fff;border:1px solid #e2e8f0;border-left:4px solid #6d28d9;border-radius:0 10px 10px 0;padding:12px 14px;">
         <div class="rb r-new">🔬 New study</div>
@@ -2306,7 +2306,10 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
         <div style="font-size:12px;color:#64748b;line-height:1.5;">Not a research question — explanation returned, no data accessed</div>
       </div>
     </div>
-    <div style="background:#f0fdfa;border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:11px 16px;font-size:13px;color:#134e4a;line-height:1.6;flex-shrink:0;"><strong>Hard rules are code-enforced.</strong> The Python harness blocks spend limit, vulnerable-segment, and external-use violations before the response is returned — the model cannot override them.</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:9px;flex-shrink:0;">
+      <div style="background:#f0fdfa;border-left:4px solid #0d9488;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:#134e4a;line-height:1.6;"><strong>Hard rules are code-enforced.</strong> The Python harness blocks spend limit, vulnerable-segment, and external-use violations before the response is returned — the model cannot override them.</div>
+      <div style="background:#f8fafc;border-left:4px solid #475569;border-radius:0 8px 8px 0;padding:10px 14px;font-size:12px;color:#334155;line-height:1.6;"><strong>Brand tracker:</strong> 9,667 synthetic respondents · 8 quarterly waves · 6 banks · awareness → consideration → trust funnel. <strong>Latest Insights</strong> surface pre-computed wave signals automatically — no question required.</div>
+    </div>
   </div>
   <div class="sl-nav light">
     <button class="nav-btn nb-light" onclick="go(-1)">← Back</button>
@@ -2324,13 +2327,13 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
       <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;">27 of 28 cases</div>
     </div>
     <div style="text-align:center;padding:0 32px;border-left:1px solid rgba(255,255,255,0.1);border-right:1px solid rgba(255,255,255,0.1);">
-      <div class="g" style="font-size:44px;color:#0d9488;line-height:1;">+28pp</div>
+      <div class="g" style="font-size:44px;color:#0d9488;line-height:1;">+32pp</div>
       <div style="font-size:11px;color:rgba(255,255,255,0.55);margin-top:5px;">gap over baseline</div>
     </div>
     <div style="flex:1;text-align:center;">
-      <div class="g" style="font-size:84px;color:#475569;line-height:1;">68%</div>
+      <div class="g" style="font-size:84px;color:#475569;line-height:1;">64%</div>
       <div class="ey" style="color:rgba(255,255,255,0.65);margin-top:6px;">Single-prompt baseline</div>
-      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;">19 of 28 cases</div>
+      <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:3px;">18 of 28 cases</div>
     </div>
   </div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:14px 40px;gap:10px;overflow:auto;">
@@ -2496,7 +2499,7 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
 <div class="slide" id="s6">
   <div class="sl-top"><span class="sl-num">6 of 7 · Roadmap</span><span class="sl-tag">Next phases</span></div>
   <div style="flex:1;background:#f8fafc;display:flex;flex-direction:column;padding:18px 36px;gap:14px;overflow:auto;">
-    <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Current validation covers the pilot scope. Three phases take this to production.</div>
+    <div class="g" style="font-size:clamp(18px,2.3vw,27px);color:#0f172a;line-height:1.2;border-left:5px solid #0d9488;padding-left:16px;flex-shrink:0;">Three phases move from validated pilot to a system that surfaces brand signals before anyone asks.</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;flex:1;min-height:0;">
       <!-- Phase 1 -->
       <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;">
@@ -2537,11 +2540,12 @@ html,body{height:100%;background:#cbd5e1;font-family:-apple-system,BlinkMacSyste
           <div style="font-size:16px;font-weight:600;color:#fff;">Wider rollout</div>
         </div>
         <div style="padding:16px 18px;display:flex;flex-direction:column;gap:9px;flex:1;">
-          <div style="font-size:13px;color:#475569;line-height:1.6;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">Once the 12-week pilot clears the analyst edit rate threshold, the approval step can be relaxed for low-risk routes — expanding access beyond the insights team.</div>
+          <div style="font-size:13px;color:#475569;line-height:1.6;border-bottom:1px solid #f1f5f9;padding-bottom:10px;">Once the pilot clears the edit rate threshold, expand access and shift from reactive Q&amp;A to proactive brand intelligence — the system surfaces signals before anyone asks.</div>
           <div style="display:flex;flex-direction:column;gap:7px;">
             <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Conditional auto-approve (edit rate &lt; 10% × 4 weeks)</div>
             <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Open access to marketing, product and strategy</div>
-            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Scheduled Latest Insights digest (weekly email)</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Weekly digest: auto-drafted brand signals flagged from each new wave</div>
+            <div style="display:flex;align-items:flex-start;gap:9px;font-size:13px;color:#1e293b;"><span style="color:#0d9488;font-weight:700;flex-shrink:0;">→</span>Predictive flagging: identify at-risk segments before the next tracker wave</div>
           </div>
           <div style="margin-top:auto;background:#f0fdfa;border-radius:7px;padding:9px 12px;font-size:12px;color:#0d9488;font-weight:600;">Gate: pilot success metrics must hold for 4 consecutive weeks</div>
         </div>
