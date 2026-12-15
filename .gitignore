@@ -1,7 +1,6 @@
 .env
 __pycache__/
 outputs/
-eval/results/
 .streamlit/secrets.toml
 .claude/
 0.40
