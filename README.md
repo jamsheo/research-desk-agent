@@ -1,4 +1,4 @@
-# Research Desk agent — MMA 865 group project (Team Danforth)
+# Research Desk agent — MMA 865 group project (Team Northstar)
 
 An agent that handles the research requests an insights team gets every week. A colleague asks a business question. The agent decides how to handle it, does the work with tools, and drafts a reply that an analyst approves before it is sent.
 
